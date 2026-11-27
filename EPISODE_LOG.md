@@ -105,6 +105,17 @@ Owner quotes are verbatim. Times are 2026, Europe/Tunis local.
   - The men gasp and lean back in unison on "S#X?".
 - **Premiere:** `C:\Users\ma267\Desktop\POLYMARKET\04_PREMIERE\joke tribe.prproj`. V1 = P01-P10 butt-joined (0-97.2 s, video-only renders), A1 = the VO. Rendering each part adds about 1 frame of rounding loss, so the last parts drift up to about 0.08 s early (not visible).
 
+- **Owner review 1 (fixed):** grass went to the forehead; scoop hand didn't reach the mud; awkward drink; see-through mule muzzle; walked through the chief; weird dropped pants that followed him; odd end hands; wants tinier underwear and a meme shock sound.
+  - New `eat` / `cup` / `drink` / `nape` / `reachDown` poses, fitted numerically (grip within about 2 cm of the target).
+  - A **squat** for the chief: thigh -θ, shin +2θ, root dropped by legLen·(1-cos θ). This rig's foot bones hang off Root, so the feet are pinned in world space.
+  - Mule materials forced to DoubleSide and opaque.
+  - Two-leg walk around the chief.
+  - Pants = his own trouser mesh frozen in bind pose plus a morph target that slides it into a heap. The noise comes from a position hash so split vertices stay welded. The heap stays where it fell.
+  - Beach shorts reshaped into tiny briefs (thigh skin stretched up, shorts squeezed into a band).
+  - Shock beat: snap push-in plus shake, then the mule glances over, with the CC0 sting "Dun-dun-duuuuun" by notKlaatu on A2 at 89.36 (https://freesound.org/people/notKlaatu/sounds/668130).
+  - **Declined:** staging him behind the mule "in position", and full nudity with blur (both sexualise the animal gag).
+  - Gotcha: re-laying P01 with `overwriteClip` put its embedded audio on A1 again. Re-lay the VO after placing.
+
 ## Pending / ideas
 - Caveman "How Blocking Your Ex Was Invented" (script ready).
 - A NuRise-style recurring nemesis series.
