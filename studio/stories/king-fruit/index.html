@@ -1,0 +1,501 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The King's Fruit Test</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800;900&display=block" rel="stylesheet">
+<style>
+  :root { --ink: #f3efe6; --bar: #14171c; --accent: #ffd23f; --ar: 0.5625; }
+  html, body { height: 100%; margin: 0; background: #07080a; color: var(--ink); font-family: "Segoe UI", system-ui, sans-serif; overflow: hidden; }
+  #frame { position: fixed; left: 50%; top: 50%; transform: translate(-50%, -50%); aspect-ratio: var(--ar); height: min(calc(100vh - var(--ui, 0px)), calc(100vw / var(--ar))); container-type: size; --u: min(1cqw, 0.5625cqh); }
+  body.ui #frame { top: calc(50% - 24px); --ui: 48px; }
+  #frame canvas { width: 100%; height: 100%; display: block; }
+  #overlay { position: absolute; inset: 0; pointer-events: none; font-family: "Montserrat", "Arial Black", "Segoe UI", sans-serif; }
+  .fade { position: absolute; inset: 0; background: #000; opacity: 0; }
+  .card { position: absolute; left: 0; right: 0; top: 12%; display: flex; flex-direction: column; align-items: center; gap: calc(1.5 * var(--u)); opacity: 0; text-align: center; }
+  .card-title { font-size: calc(14 * var(--u)); font-weight: 900; line-height: 0.95; white-space: pre-line; text-transform: uppercase; color: #fff;
+                -webkit-text-stroke: calc(1.5 * var(--u)) #101216; paint-order: stroke fill; text-shadow: 0 calc(1 * var(--u)) 0 #101216, 0 calc(2.4 * var(--u)) calc(4 * var(--u)) rgba(0, 0, 0, 0.55); }
+  .card-sub { display: none; }
+  .card[data-style="black"] { top: 50%; translate: 0 -50%; }
+  .card[data-style="black"] .card-title { color: var(--accent); }
+  .cap { position: absolute; left: 50%; top: 70%; width: 90%; transform: translate(-50%, -50%); display: flex; flex-direction: column; align-items: center; gap: calc(1.6 * var(--u)); opacity: 0; text-align: center; --spk: #ffd23f; }
+  .cap-who { font-size: calc(3.1 * var(--u)); font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; color: #101216; background: var(--spk); padding: calc(0.55 * var(--u)) calc(1.8 * var(--u)); border-radius: calc(5 * var(--u)); }
+  .cap-line { display: flex; flex-wrap: wrap; justify-content: center; gap: calc(0.6 * var(--u)) calc(3.6 * var(--u)); font-size: calc(9.2 * var(--u)); font-weight: 900; line-height: 1.04; text-transform: uppercase; }
+  .cap-line .w { display: inline-block; color: #fff; -webkit-text-stroke: calc(1.5 * var(--u)) #101216; paint-order: stroke fill;
+                 text-shadow: 0 calc(0.8 * var(--u)) 0 #101216, 0 calc(1.8 * var(--u)) calc(3 * var(--u)) rgba(0, 0, 0, 0.6); }
+  .cap-line .w.now { color: var(--spk); transform: scale(1.1) rotate(-1.5deg); }
+  .cap-line .w.strong { font-size: 1.16em; }
+  .cap-line .w.strong.now, .cap-line .w.strong.said { color: var(--spk); }
+  .cap[data-kind="narration"] .cap-line { font-size: calc(7.6 * var(--u)); font-weight: 800; }
+  #bar { position: fixed; left: 0; right: 0; bottom: 0; height: 48px; display: none; align-items: center; gap: 12px; padding: 0 16px; background: var(--bar); font-size: 13px; }
+  body.ui #bar { display: flex; }
+  #bar button { background: #2a3038; color: var(--ink); border: 0; border-radius: 6px; padding: 7px 14px; cursor: pointer; font: inherit; }
+  #bar input[type=range] { flex: 1; accent-color: var(--accent); }
+  #clock { font-variant-numeric: tabular-nums; min-width: 92px; text-align: right; }
+  #loading { position: fixed; inset: 0; display: grid; place-items: center; font-size: 15px; color: #9aa3ad; }
+</style>
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.186.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.186.0/examples/jsm/"
+} }
+</script>
+</head>
+<body class="ui">
+<div id="frame"><canvas id="c"></canvas><div id="overlay"></div></div>
+<div id="bar">
+  <button id="play" type="button">Play</button>
+  <button id="restart" type="button">Restart</button>
+  <input id="scrub" type="range" min="0" max="1" step="0.001" value="0" aria-label="Timeline">
+  <span id="clock">0:00 / 0:00</span>
+</div>
+<audio id="vo" src="../../audio/kingjoke/vo.mp3" preload="auto"></audio>
+<div id="loading">Loading the cast…</div>
+<script type="module">
+// THE KING'S FRUIT TEST — vertical 9:16 Reel, timed to audio/kingjoke/vo.mp3 (word timings in audio/kingjoke/words.json).
+import * as THREE from "three";
+import { createStage } from "../../engine/stage.js";
+import { loadActor, HAIR } from "../../engine/actor.js";
+import { Film, createOverlay } from "../../engine/film.js";
+import { buildThrone } from "../../engine/sets/throne.js";
+import { createHands, makeBanana } from "../../engine/hands.js";
+
+const params = new URLSearchParams(location.search);
+const canvas = document.getElementById("c");
+if (params.get("ui") === "0") document.body.classList.remove("ui");
+const [WORDS, ENV] = await Promise.all([fetch("../../audio/kingjoke/words.json").then((r) => r.json()), fetch("../../audio/kingjoke/env.json").then((r) => r.json())]);
+try { await Promise.all([document.fonts.load("900 40px Montserrat"), document.fonts.load("800 40px Montserrat")]); } catch {}
+
+const stage = createStage(canvas);
+const room = buildThrone(stage);
+
+/* ---------- cast ---------- */
+const specs = {
+  king:     { model: "man-king", name: "King", height: 1.78, colors: { Blue: "#5b1a6e", Hair_White: HAIR.white } },
+  princess: { model: "woman-dress-lite", name: "Princess", height: 1.62, clip: "Idle", face: false, colors: { Dress: "#e58fb5", Hair: HAIR.blond } },
+  guardL:   { model: "man-swat", name: "GuardL", height: 1.98, colors: { Swat: "#5a616b", Swat_Black: "#7a1820", Visor: "#1e2228" } },
+  guardR:   { model: "man-swat", name: "GuardR", height: 1.98, colors: { Swat: "#5a616b", Swat_Black: "#7a1820", Visor: "#1e2228" } },
+  american: { model: "man-casual", name: "American", height: 1.8, colors: { LightBrown: "#c1272d", White: "#f2f2f2", LightBlue: "#2f4f86" } },
+  irishman: { model: "man-hoodie", name: "Irishman", height: 1.76, colors: { Purple: "#1f8a43", Hair: HAIR.red, Eyebrows: "#8a3a18" } },
+  canadian: { model: "man-farmer", name: "Canadian", height: 1.84, colors: { Red: "#b3262c", LightBlue: "#3a3f47" } }
+};
+// the queue of hopeful suitors behind our three (they all leave after the announcement)
+const queue = [["man-business", 1.8], ["man-astronaut", 1.8], ["man-suit-lite", 1.78], ["man-punk", 1.84], ["man-plain-lite", 1.75], ["man-adventurer", 1.86], ["man-long-sleeves-lite", 1.76], ["man-beach", 1.72], ["man-plain-lite-2", 1.74]];
+queue.forEach(([model, height], i) => { specs["q" + i] = { model, name: "q" + i, height, face: false }; });
+
+const actors = {};
+await Promise.all(Object.entries(specs).map(async ([key, spec]) => { actors[key] = await loadActor(spec); }));
+for (const key of Object.keys(specs)) stage.scene.add(actors[key].root);
+const Q = queue.map((_, i) => "q" + i);
+const trio = ["american", "irishman", "canadian"];
+const BOWL = [2.15, -4.35];
+const DAIS = 0.6;
+const KINGPOS = [0, -5.25];
+const LINE = { american: [0, 0.4], irishman: [0, 1.35], canadian: [0, 2.3] };   // waiting single file on the carpet
+const FRONT = [0, -1.6];                                                           // where you present your fruit
+const CRATE = [0.62, 2.4];
+// inside the punishment room: prisoner bent over the barrel facing the door, one guard behind, one holding his arm
+const BENT = [-7.82, -1.9], BEHIND = [-8.4, -1.9], HOLDER = [-7.86, -2.62];
+
+// king: royal robe and fur collar
+(() => {
+  const k = actors.king, s = k.height / 1.75;
+  const robe = new THREE.Mesh(new THREE.CylinderGeometry(0.2 * s, 0.5 * s, 1.35 * s, 18, 1, true, Math.PI * 0.62, Math.PI * 0.76), new THREE.MeshStandardMaterial({ color: "#8e1b22", roughness: 0.95, side: THREE.DoubleSide }));
+  robe.position.set(0, 0.78 * s, -0.04 * s); robe.castShadow = true; k.root.add(robe);
+  const fur = new THREE.Mesh(new THREE.TorusGeometry(0.17 * s, 0.05 * s, 8, 20), new THREE.MeshStandardMaterial({ color: "#f2ede4", roughness: 1 }));
+  fur.rotation.x = Math.PI / 2; fur.position.set(0, 1.44 * s, -0.02 * s); fur.scale.set(1.1, 0.85, 1); k.root.add(fur);
+})();
+// princess tiara
+(() => {
+  const p = actors.princess; p.model.updateMatrixWorld(true);
+  const top = new THREE.Box3().setFromObject(p.model).max.y;
+  const t = new THREE.Mesh(new THREE.ConeGeometry(0.05, 0.08, 5), new THREE.MeshStandardMaterial({ color: "#e8c25a", metalness: 0.9, roughness: 0.25 }));
+  t.position.set(0, top - 0.01, 0.03); p.root.add(t); p.root.updateMatrixWorld(true); if (p.head) p.head.attach(t);
+})();
+
+/* ---------- hands: relaxed fingers for everyone, real fists around whatever they hold ---------- */
+const hands = createHands(() => Object.values(actors));
+window.__hands = hands; window.__actors = actors;
+// bending over the barrel: an extra forward bend at the spine, applied after the animation and undone after each render
+const BENT_KEYS = ["american", "irishman"];
+const bendSaved = [];
+const BW = new THREE.Vector3(), BQ = new THREE.Quaternion(), PQ = new THREE.Quaternion();
+function restoreBends() { while (bendSaved.length) { const [bone, q] = bendSaved.pop(); bone.quaternion.copy(q); } }
+function applyBends() {
+  restoreBends();
+  for (const key of BENT_KEYS) {
+    const a = actors[key], amt = a.bendNow || 0;
+    if (amt < 0.01 || !a.root.visible) continue;
+    const ry = a.root.rotation.y;
+    for (const [name, share] of [["Abdomen", 0.55], ["Torso", 0.45]]) {
+      const bone = a.bones[name]; if (!bone) continue;
+      bendSaved.push([bone, bone.quaternion.clone()]);
+      bone.parent.getWorldQuaternion(PQ);
+      BW.set(Math.cos(ry), 0, -Math.sin(ry)).applyQuaternion(PQ.invert());
+      bone.quaternion.premultiply(BQ.setFromAxisAngle(BW, amt * share));
+      bone.updateMatrixWorld(true);
+    }
+  }
+}
+stage.scene.onBeforeRender = () => { applyBends(); hands.apply(); };
+stage.scene.onAfterRender = () => { hands.restore(); restoreBends(); };
+const wood = new THREE.MeshStandardMaterial({ color: "#5a3a22", roughness: 0.8 }), steel = new THREE.MeshStandardMaterial({ color: "#c9ced6", metalness: 0.9, roughness: 0.25 });
+const makeSpear = () => {
+  const g = new THREE.Group();
+  const shaft = new THREE.Mesh(new THREE.CylinderGeometry(0.022, 0.022, 2.5, 8), wood); shaft.position.y = 0.35; shaft.castShadow = true; g.add(shaft);
+  const tip = new THREE.Mesh(new THREE.ConeGeometry(0.055, 0.26, 4), steel); tip.position.y = 1.72; tip.castShadow = true; g.add(tip);
+  return g;
+};
+const UPW = () => new THREE.Vector3(0, 1, 0);
+const fwdOf = (a, down = 0) => new THREE.Vector3(Math.sin(a.root.rotation.y), -down, Math.cos(a.root.rotation.y)).normalize();
+// spears: shaft through the fist, wrist rolled so the spear stands upright
+const spears = { guardL: hands.hold(actors.guardL, "R", makeSpear(), { slide: 0.0, aim: UPW }), guardR: hands.hold(actors.guardR, "R", makeSpear(), { slide: 0.0, aim: UPW }) };
+for (const h of Object.values(spears)) stage.scene.add(h.obj);
+const spearRL = hands.hold(actors.guardR, "L", makeSpear(), { slide: 0.0, aim: UPW }); stage.scene.add(spearRL.obj); spearRL.on = false;
+// a bunch of bananas held by the stems, fanning upward out of the fist
+const yellow = new THREE.MeshStandardMaterial({ color: "#f2cf3a", roughness: 0.55 }), purple = new THREE.MeshStandardMaterial({ color: "#5a2a6e", roughness: 0.3 });
+const bunch = new THREE.Group();
+[-0.5, -0.25, 0, 0.25, 0.5].forEach((a, i) => { const b = makeBanana(0.19 - Math.abs(a) * 0.025, 0.021, yellow); b.rotation.set(0.25 + (i % 2) * 0.22, a * 0.9, a * 1.15); bunch.add(b); });
+stage.scene.add(bunch);
+const bananas = hands.hold(actors.american, "R", bunch, { slide: 0.01, aim: (a) => new THREE.Vector3(0, 1, 0).addScaledVector(fwdOf(a), 0.35).normalize(), curl: 0.9 });
+// grapes held by the stem, hanging from the fist
+stage.scene.add(room.handGrapes);
+const grapes = hands.hold(actors.irishman, "R", room.handGrapes, { mode: "hang", offset: new THREE.Vector3(0, -0.06, 0), curl: 0.8 });
+// what the guard "uses": one banana gripped like a dagger, then a single grape pinched at the knuckles
+const oneBanana = makeBanana(0.2, 0.022, yellow); stage.scene.add(oneBanana);
+const banana1 = hands.hold(actors.guardL, "R", oneBanana, { slide: 0.02, aim: (a) => fwdOf(a, 0.25) });
+const oneGrape = new THREE.Mesh(new THREE.SphereGeometry(0.03, 12, 10), purple); stage.scene.add(oneGrape);
+const grape1 = hands.hold(actors.guardL, "R", oneGrape, { slide: -0.045, aim: (a) => fwdOf(a, 0.25), curl: 0.75 });
+room.crate.position.set(CRATE[0], 0, CRATE[1]); room.crate.rotation.y = 0.12;
+
+/* ---------- the rest of the VO: line the ending up to part 2 when it is there ---------- */
+const clean = (w) => w.toLowerCase().replace(/[^a-z']/g, "");
+const after = (t, ...words) => {
+  for (let i = 0; i < WORDS.length; i++) if (WORDS[i].s >= t && words.every((w, j) => WORDS[i + j] && clean(WORDS[i + j].w).startsWith(w))) return WORDS[i].s;
+  return null;
+};
+const P1_END = 40.15;
+const T = {};
+T.king = after(P1_END - 0.2, "what", "the") ?? 43.4;
+T.irish = after(T.king, "nothing") ?? T.king + 4.6;
+T.saw = after(T.irish, "canadian") ?? T.irish + 3.2;
+T.turned = after(T.irish + 1, "the", "king", "turned") ?? T.irish + 4.3;
+T.pine = after(T.turned, "pineapple") ?? T.turned + 1.7;
+T.sorry = after(T.pine, "sorry") ?? T.pine + 1.9;
+T.end = Math.max(T.sorry + 2.6, (WORDS.length ? WORDS[WORDS.length - 1].e : 0) + 0.6);
+const DURATION = T.end + 2.9;
+const LAUGH = [38.55, T.irish + 3.0];
+
+function setup(a) {
+  room.setDoor(0); room.revealCrate(0);
+  for (const h of [spears.guardL, spears.guardR, bananas, grapes]) h.on = true;
+  spearRL.on = false; room.setFrontDoor(0); actors.canadian.root.visible = true;
+  banana1.on = false; grape1.on = false;
+  a.king.place(KINGPOS[0], KINGPOS[1], 0); a.king.root.position.y = DAIS;
+  a.princess.place(-1.25, -5.6, 0.25); a.princess.root.position.y = DAIS;
+  a.guardL.place(-1.55, -3.55, 0); a.guardR.place(1.55, -3.55, 0);
+  a.guardL.gesture("holdSpear", { side: "R", rate: 40 }); a.guardR.gesture("holdSpear", { side: "R", rate: 40 });
+  hands.grip(a.guardL, "L", 0.8); hands.grip(a.guardR, "L", 0.8);
+  for (const k of trio) { a[k].place(LINE[k][0], LINE[k][1], Math.PI); a[k].root.visible = true; }
+  Q.forEach((k, i) => { a[k].place((i % 2 ? 0.3 : -0.3), 3.3 + i * 0.95, Math.PI); a[k].root.visible = true; });
+  a.king.set({ lean: -0.15, tilt: 0.25 });
+}
+
+/* ---------- voice: captions and lip-sync ---------- */
+const LINES = [
+  [null, 0.0, 4.5, ["tired", "daughter."]],
+  [null, 5.0, 6.6, ["announcement."]],
+  ["King", 6.9, 11.8, ["fruit", "don't"]],
+  ["King", 11.9, 15.5, ["shove", "ass."]],
+  ["King", 15.6, 17.2, ["one", "piece", "time."]],
+  [null, 17.3, 18.8, ["three"]],
+  [null, 18.8, 21.8, ["american,", "irishman,", "canadian."]],
+  [null, 21.9, 23.4, ["first."]],
+  [null, 23.5, 24.8, ["bananas."]],
+  [null, 25.0, 27.1, ["already", "bananas."]],
+  ["American", 27.2, 29.0, ["wait,", "no,"]],
+  [null, 29.0, 31.6, ["one", "piece", "time."]],
+  [null, 31.8, 33.4, ["irishman."]],
+  [null, 33.5, 34.8, ["grapes."]],
+  [null, 34.9, 36.7, ["already", "grapes."]],
+  [null, 36.8, P1_END, ["laughing."]],
+  ["Irishman", P1_END, T.king - 0.1, []],
+  ["King", T.king - 0.05, T.irish - 0.1, ["funny?", "laughing?!"]],
+  ["Irishman", T.irish - 0.05, T.turned - 0.1, ["canadian", "brought!"]],
+  [null, T.turned - 0.05, T.pine - 0.1, ["turned"]],
+  [null, T.pine - 0.05, T.sorry - 0.1, ["pineapples."]],
+  ["Canadian", T.sorry - 0.05, 999, ["sorry."]]
+];
+const censor = (w) => w.replace(/^ass/i, () => "a$$").replace(/^fuck/i, () => "f#ck");
+const subtitles = [];
+LINES.forEach(([who, a, b, strong], i) => {
+  const ws = WORDS.filter((w) => w.s >= a && w.s < b);
+  if (!ws.length) return;
+  const next = LINES[i + 1] ? LINES[i + 1][1] : 999;
+  subtitles.push({
+    who, t0: ws[0].s - 0.04, t1: Math.min(ws[ws.length - 1].e + 0.4, next - 0.02), times: ws.map((w) => w.s - 0.04),
+    text: ws.map((w) => { const shown = censor(w.w); return strong.includes(w.w.toLowerCase()) ? "*" + shown + "*" : shown; }).join(" ")
+  });
+});
+const loud = (t) => {
+  const i = Math.max(0, Math.min(ENV.db.length - 1, Math.round(t * ENV.fps)));
+  return THREE.MathUtils.clamp((Math.max(ENV.db[i], ENV.db[Math.min(ENV.db.length - 1, i + 1)]) + 40) / 24, 0, 1);
+};
+const SPEAKER = { King: "king", American: "american", Irishman: "irishman", Canadian: "canadian" };
+
+// "one... piece... at a time": each piece makes the prisoner's whole body jolt
+const JOLTS = {
+  american: [after(29, "one") ?? 29.1, after(29.3, "piece") ?? 29.7, after(29.9, "time") ?? 30.6].map((t) => t + 0.05),
+  irishman: [(after(36.9, "grape") ?? 37.9) + 0.05]
+};
+const base = {};
+function joltOf(key, t) {
+  let k = 0;
+  for (const j of JOLTS[key]) if (t >= j) k = Math.max(k, Math.exp(-(t - j) * 7));
+  return k;
+}
+function onStep(film) {
+  const t = film.time, A = film.actors;
+  hands.restore(); restoreBends();
+  for (const key of BENT_KEYS) { const a = A[key]; a.bendNow = (a.bendNow || 0) + ((a.bendTarget || 0) - (a.bendNow || 0)) * Math.min(1, film.dt * 7 || 0.23); }
+  room.tick(t);
+  room.setDoor(t < 27.4 ? 0 : THREE.MathUtils.smoothstep(t, 27.4, 28.2));
+  room.setFrontDoor(THREE.MathUtils.smoothstep(t, T.sorry + 3.7, T.sorry + 4.05));
+  if (A.canadian.root.position.z > 11.75) A.canadian.root.visible = false;
+  room.revealCrate(THREE.MathUtils.smoothstep(t, T.pine - 0.12, T.pine + 0.5));
+  const line = subtitles.find((s) => s.who && t >= s.t0 - 0.05 && t < s.t1);
+  for (const [who, key] of Object.entries(SPEAKER)) {
+    const actor = A[key], mine = line && line.who === who;
+    actor.goal.talk = mine ? 1 : 0;
+    actor.voice = mine ? loud(t) : 0;
+  }
+  for (const key of ["american", "irishman"]) {
+    if (!base[key]) continue;
+    const k = joltOf(key, t), a = A[key];
+    a.root.position.x = base[key][0] + 0.09 * k;
+    a.root.position.y = 0.05 * k;
+    if (k > 0.05) { a.goal.gasp = Math.max(a.goal.gasp, k); }
+  }
+  if (!(t >= LAUGH[0] && t < LAUGH[1])) A.irishman.goal.laugh = 0;
+  // the Irishman cracks up: shoulders bouncing, head thrown back, slapping the barrel
+  if (t >= LAUGH[0] && t < LAUGH[1]) {
+    const ir = A.irishman, fade = 1 - THREE.MathUtils.smoothstep(t, LAUGH[1] - 1.2, LAUGH[1]);
+    ir.goal.lean = 0.1;
+    ir.bendNow = (ir.bendTarget || 0) - (0.3 + 0.32 * Math.sin(t * 15)) * fade;
+    ir.goal.lookPitch = -0.9 - 0.3 * fade + 0.25 * Math.sin(t * 7.5) * fade;
+    ir.goal.tilt = 0.3 * Math.sin(t * 2.6);
+    const bounce = Math.abs(Math.sin(t * 9.5));
+    ir.goal.smile = 1; ir.goal.gasp = 0; ir.goal.laugh = fade;
+    ir.goal.talk = 1;
+    const mine = line && line.who === "Irishman";
+    ir.voice = Math.max(mine ? loud(t) : 0, (0.6 + 0.4 * bounce) * fade);
+  }
+}
+const at = (t, run) => cues.push({ t, run });
+const cues = [];
+const each = (t, list, gap, fn) => list.forEach((k, i) => at(t + i * gap, (a) => fn(a[k], k, a)));
+const toRoom = (a, key) => {
+  // cut-point teleport into the punishment room
+  for (const g of ["guardL", "guardR"]) { a[g].move = null; a[g].play("Idle", { fade: 0 }); spears[g].on = false; a[g].gesture(null, { side: "both", rate: 40 }); }
+  a[key].move = null; a[key].place(BENT[0], BENT[1], Math.PI / 2); base[key] = [BENT[0]];
+  a[key].play("Idle", { fade: 0 }); a[key].set({ lean: 0.1, lookPitch: -0.9, smile: 0 }); a[key].bendTarget = 1.0; a[key].bendNow = 1.0; a[key].gesture("brace", { side: "both", rate: 40 }); a[key].lookAt(null);
+  a.guardL.place(BEHIND[0], BEHIND[1], Math.PI / 2); a.guardR.place(HOLDER[0], HOLDER[1], 0.35);
+  spearRL.on = false; spears.guardR.on = true; a.guardR.gesture("holdSpear", { side: "R", rate: 40 }); a.guardR.lookAt(a[key]);
+  a.guardL.gesture(null, { side: "L", rate: 40 }); a.guardL.gesture("thrust", { side: "R", rate: 40 }); a.guardL.lookAt(null);
+};
+
+/* ---------- acting ---------- */
+// the queue fidgets; the king is bored out of his mind
+at(0.0, (a) => { Q.forEach((k, i) => a[k].set({ tilt: ((i * 7) % 5 - 2) * 0.08, lookYaw: ((i * 3) % 5 - 2) * 0.12 })); a.american.set({ smile: 1 }); a.canadian.set({ smile: 1 }); a.princess.set({ tilt: -0.2 }); });
+at(1.2, (a) => a.q1.gesture("raise", { side: "R", rate: 4, wobble: 0.6 }));   // the astronaut waving at the princess
+at(2.8, (a) => a.q1.gesture(null, { side: "R", rate: 3 }));
+at(2.2, (a) => a.king.set({ lookPitch: 0.25 }));
+at(5.25, (a) => { a.king.set({ lean: 0.1, tilt: 0, lookPitch: 0 }); a.king.gesture("raise", { side: "R", rate: 6 }); });
+at(6.6, (a) => a.king.gesture(null, { side: "R", rate: 4 }));
+at(7.1, (a) => a.king.gesture("pointOut", { side: "R", wobble: 0.6, rate: 5 }));
+at(9.6, (a) => { a.king.gesture(null, { side: "R", rate: 5 }); a.king.gesture("pointSide", { side: "L", rate: 5 }); a.king.lookAt(BOWL); });
+at(11.2, (a) => { a.king.gesture(null, { side: "L", rate: 5 }); a.king.lookAt(null); });
+at(12.1, (a) => { a.king.set({ lean: 0.35 }); a.king.gesture("chop", { side: "R", wobble: 0.8, rate: 7 }); });
+at(12.4, (a) => { a.guardL.moveTo(-1.1, -3.05, 0.9, { face: [0, 0] }); a.guardR.moveTo(1.1, -3.05, 0.9, { face: [0, 0] }); });
+at(13.9, (a) => { a.american.set({ smile: 0, gasp: 0.7 }); a.irishman.set({ gasp: 0.4 }); a.canadian.set({ smile: 0 }); Q.forEach((k) => a[k].set({ gasp: 0.5 })); });
+at(15.6, (a) => { a.king.set({ lean: 0.5, smile: 1 }); a.king.gesture(null, { side: "R", rate: 4 }); a.king.gesture("present", { side: "R", rate: 4 }); });
+// "One piece at a time." — the whole queue quietly turns around and leaves; only the three stay
+each(15.9, Q, 0.12, (c, k) => { const x = c.root.position.x, z = c.root.position.z; c.set({ gasp: 0 }); c.moveTo(x * 2.2 + ((Number(k.slice(1)) % 3) - 1) * 1.1, 10.7, Math.max(1.2, (10.7 - z) / 1.6)); });
+Q.forEach((k, i) => { const z = 3.3 + i * 0.95; at(15.9 + i * 0.12 + Math.max(1.2, (10.7 - z) / 1.6) - 0.05, (a) => { a[k].move = null; a[k].root.visible = false; }); });
+at(17.0, (a) => { a.king.gesture(null, { side: "R", rate: 4 }); a.king.set({ lean: 0, smile: 0 }); });
+at(17.6, (a) => { a.american.set({ gasp: 0, smile: 1 }); a.irishman.set({ gasp: 0 }); a.canadian.set({ smile: 1 }); });
+at(19.0, (a) => { a.american.set({ smile: 1, nod: 0.4 }); });
+at(19.7, (a) => { a.american.set({ nod: 0 }); a.irishman.set({ smile: 1, tilt: 0.25 }); });
+at(20.4, (a) => { a.canadian.set({ smile: 1, nod: 0.3, tilt: -0.15 }); a.canadian.lookAt(CRATE); });
+at(21.4, (a) => { a.canadian.set({ nod: 0 }); a.canadian.lookAt(null); });
+// the American, alone, walks up
+at(22.05, (a) => a.american.moveTo(FRONT[0], FRONT[1], 1.45, { face: KINGPOS }));
+at(23.65, (a) => { a.american.gesture("present", { side: "R", rate: 6, wobble: 0.3 }); a.american.set({ smile: 1, lean: 0.15 }); });
+at(25.1, (a) => { a.king.gesture("pointSide", { side: "L", rate: 6 }); a.king.lookAt(BOWL); a.king.set({ tilt: 0.2 }); });
+at(26.1, (a) => { a.american.set({ smile: 0, gasp: 0.8 }); a.american.lookAt(BOWL); });
+at(26.7, (a) => { a.king.gesture(null, { side: "L", rate: 4 }); a.king.lookAt(a.american); a.king.set({ tilt: 0 }); });
+// "Wait, wait, wait! No, no, no!" — grabbed and hauled off
+at(26.85, (a) => { a.guardL.moveTo(-0.62, -1.75, 0.6, { face: FRONT, clip: "Run" }); a.guardR.moveTo(0.62, -1.75, 0.6, { face: FRONT, clip: "Run" }); spears.guardR.on = false; spearRL.on = true; a.guardR.gesture(null, { side: "R", rate: 40 }); a.guardR.gesture("holdSpear", { side: "L", rate: 40 }); });
+at(27.3, (a) => { a.american.lookAt(null); a.american.gesture("spread", { side: "both", wobble: 2.2, rate: 9 }); a.american.set({ gasp: 1, lean: -0.35 }); a.guardL.gesture("grab", { side: "L", rate: 8 }); a.guardR.gesture("grab", { side: "R", rate: 8 }); bananas.on = false; });
+at(27.75, (a) => { a.american.moveTo(-3.0, -1.8, 1.25, { clip: "Run" }); a.guardL.moveTo(-3.0, -1.2, 1.25, { clip: "Run" }); a.guardR.moveTo(-3.0, -2.4, 1.25, { clip: "Run" }); });
+each(28.4, ["irishman", "canadian"], 0.15, (c) => { c.set({ smile: 0, gasp: 0.5 }); });
+// inside the room
+at(28.95, (a) => { toRoom(a, "american"); a.american.gesture("brace", { side: "both", rate: 40 }); banana1.on = true; a.american.set({ gasp: 0.4 }); });
+JOLTS.american.forEach((j) => { at(j - 0.18, (a) => a.guardL.gesture("thrust", { side: "R", rate: 14 })); at(j + 0.12, (a) => a.guardL.gesture("grab", { side: "R", rate: 6 })); });
+at(30.75, (a) => { a.american.bendTarget = 0; a.american.bendNow = 0; a.american.root.visible = false; banana1.on = false; base.american = null; a.guardL.root.visible = false; a.guardR.root.visible = false; });
+each(30.75, ["irishman", "canadian"], 0.12, (c) => { c.lookAt([-6.6, -1.9]); c.set({ gasp: 0.7, smile: 0, lean: -0.25 }); });
+at(31.7, (a) => { a.irishman.set({ gasp: 0, lean: 0 }); a.canadian.set({ gasp: 0, lean: 0 }); a.irishman.lookAt(null); a.canadian.lookAt(null); });
+// guards back at their posts; the Irishman's turn
+at(31.9, (a) => { spearRL.on = false; for (const g of ["guardL", "guardR"]) { a[g].root.visible = true; spears[g].on = true; a[g].gesture(null, { side: "both", rate: 40 }); a[g].gesture("holdSpear", { side: "R", rate: 40 }); } a.guardL.place(-1.1, -3.05, 0.2); a.guardR.place(1.1, -3.05, -0.2); });
+at(31.95, (a) => a.irishman.moveTo(FRONT[0], FRONT[1], 1.6, { face: KINGPOS }));
+at(33.65, (a) => { a.irishman.gesture("present", { side: "R", rate: 6, wobble: 0.25 }); a.irishman.set({ smile: 1, lean: 0.1 }); });
+at(35.05, (a) => { a.king.gesture("pointSide", { side: "L", rate: 6 }); a.king.lookAt(BOWL); a.king.set({ shake: 0.6 }); });
+at(35.9, (a) => { a.irishman.set({ smile: 0, gasp: 0.6 }); a.irishman.lookAt(BOWL); });
+at(36.5, (a) => { a.king.gesture(null, { side: "L", rate: 4 }); a.king.lookAt(null); a.king.set({ shake: 0 }); });
+// "But after the first grape…"
+at(36.85, (a) => { grapes.on = false; toRoom(a, "irishman"); grape1.on = true; a.irishman.set({ gasp: 0.5 }); });
+JOLTS.irishman.forEach((j) => { at(j - 0.18, (a) => a.guardL.gesture("thrust", { side: "R", rate: 14 })); at(j + 0.12, (a) => a.guardL.gesture("grab", { side: "R", rate: 6 })); });
+// "…the Irishman started laughing" — and he can't stop
+at(LAUGH[0], (a) => { a.irishman.gesture(null, { side: "both", rate: 8 }); a.irishman.gesture("brace", { side: "R", rate: 8 }); a.irishman.gesture("chop", { side: "L", wobble: 2.8, rate: 12 }); a.guardL.set({ tilt: 0.35 }); a.guardR.set({ tilt: -0.3 }); a.irishman.lookAt([CRATE[0], CRATE[1]]); });
+at(LAUGH[0] + 0.6, (a) => { a.guardL.gesture(null, { side: "R", rate: 3 }); a.guardR.lookAt(a.irishman); a.guardL.lookAt(a.irishman); });
+// "What the hell is so funny?!"
+at(T.king, (a) => { a.king.set({ lean: 0.45, smile: 0, tilt: 0 }); a.king.turnToward(-7.8, -1.9, 5); a.king.lookAt([-7.8, -1.9]); a.king.gesture("pointOut", { side: "R", wobble: 0.9, rate: 7 }); });
+at(T.irish - 0.3, (a) => a.king.gesture(null, { side: "R", rate: 4 }));
+// "I just saw what the Canadian brought!"
+at(T.irish + 0.4, (a) => { a.irishman.gesture(null, { side: "L", rate: 6 }); a.irishman.gesture("pointOut", { side: "L", wobble: 0.5, rate: 6 }); });
+at(T.saw, (a) => { a.canadian.set({ smile: 1, tilt: -0.2 }); });
+// "The king turned around."
+at(T.turned + 0.15, (a) => { a.king.turnToward(0.3, 2.3, 3.2); a.king.lookAt(a.canadian); a.princess.set({ tilt: 0.25 }); a.irishman.gesture(null, { side: "L", rate: 4 }); });
+at(T.turned + 0.3, (a) => { for (const g of ["guardL", "guardR"]) a[g].lookAt(a.canadian); });
+// "Pineapples."  (silence — the Canadian looks at the crate, at the king, at the crate)
+at(T.pine + 0.15, (a) => { a.canadian.lookAt(CRATE); a.canadian.set({ smile: 0, gasp: 0.4 }); a.princess.set({ gasp: 0.8 }); });
+at(T.pine + 0.95, (a) => { a.canadian.lookAt(a.king); a.canadian.set({ gasp: 0 }); });
+// "…Sorry. I'll see myself out."
+at(T.sorry - 0.1, (a) => { a.canadian.set({ smile: 1, tilt: 0.25, nod: 0.3 }); a.canadian.gesture("timid", { side: "both", rate: 5 }); });
+at(T.sorry + 1.2, (a) => { a.canadian.set({ nod: 0 }); a.canadian.moveTo(0.1, 3.4, 1.1, { clip: "Walk", turn: false }); });
+at(T.sorry + 2.3, (a) => { a.canadian.gesture(null, { side: "both", rate: 6 }); a.canadian.moveTo(0.2, 13.5, 4.2, { clip: "Run" }); });
+
+/* ---------- camera ---------- [x, y, z, lookX, lookY, lookZ, vertical fov] */
+const KING = [0, 2.2, -5.25];
+const POV_FRONT = { from: [0.45, 1.72, -3.9, 0.22, 1.5, FRONT[1], 40], to: [0.4, 1.7, -3.7, 0.22, 1.5, FRONT[1], 38], aperture: 0.004 };
+const ROOM_SIDE = { from: [-7.75, 1.25, 0.5, -7.75, 1.05, -1.9, 54], to: [-7.72, 1.22, 0.35, -7.72, 1.05, -1.9, 50], aperture: 0.002, shake: 0.01 };
+const IRISH_FRONT = { from: [-5.95, 1.3, -1.75, -7.6, 1.3, -1.9, 48], to: [-6.05, 1.3, -1.78, -7.6, 1.3, -1.9, 46], focus: "irishman", aperture: 0.005, shake: 0.015 };
+const shots = [
+  { t0: 0, t1: 3.9, from: [1.0, 2.7, 10.0, 0, 2.0, -5.5, 40], to: [0.7, 2.4, 7.2, 0, 1.9, -5.5, 36], ease: "inout", aperture: 0.0006, shake: 0.004 },
+  { t0: 3.9, t1: 5.15, from: [0.45, 2.3, -3.15, ...KING, 30], to: [0.4, 2.3, -3.3, ...KING, 30], focus: "king", track: "king", trackWeight: 0.8, aperture: 0.006 },
+  { t0: 5.15, t1: 6.95, from: [0.75, 1.3, -2.1, 0, 2.15, -5.25, 42], to: [0.6, 1.3, -2.4, 0, 2.15, -5.25, 40], focus: "king", aperture: 0.003 },
+  { t0: 6.95, t1: 11.85, from: [0.55, 2.05, -2.65, ...KING, 34], to: [0.4, 2.1, -3.05, ...KING, 32], focus: "king", track: "king", trackWeight: 0.8, aperture: 0.005 },
+  { t0: 11.85, t1: 15.5, from: [2.05, 0.95, -1.75, 1.15, 1.85, -3.1, 52], to: [1.95, 0.95, -1.85, 1.1, 1.9, -3.1, 50], focus: "guardR", aperture: 0.003, shake: 0.006 },
+  { t0: 15.5, t1: 17.35, from: [-0.9, 2.5, -3.6, 0.2, 1.3, 4.5, 40], to: [-0.8, 2.55, -3.75, 0.2, 1.3, 5.5, 40], aperture: 0.001 },
+  { t0: 17.35, t1: 18.95, from: [2.3, 1.9, -1.5, 0, 1.3, 1.35, 42], to: [2.25, 1.88, -1.35, 0, 1.3, 1.35, 40], aperture: 0.002 },
+  { t0: 18.95, t1: 19.85, from: [0.3, 1.62, -0.95, 0, 1.56, LINE.american[1], 30], to: [0.3, 1.62, -0.85, 0, 1.56, LINE.american[1], 30], focus: "american", aperture: 0.006 },
+  { t0: 19.85, t1: 20.6, from: [0.95, 1.62, 0.25, 0, 1.54, LINE.irishman[1], 30], to: [0.92, 1.62, 0.32, 0, 1.54, LINE.irishman[1], 30], focus: "irishman", aperture: 0.006 },
+  { t0: 20.6, t1: 22.0, from: [1.3, 1.5, 1.2, 0.2, 1.25, LINE.canadian[1], 40], to: [1.25, 1.5, 1.3, 0.2, 1.25, LINE.canadian[1], 38], focus: "canadian", aperture: 0.004 },
+  { t0: 22.0, t1: 25.1, ...POV_FRONT, focus: "american", track: "american", trackWeight: 0.35 },
+  { t0: 25.1, t1: 26.15, from: [0.55, 2.2, -3.4, ...KING, 32], to: [0.6, 2.2, -3.5, ...KING, 32], focus: "king", aperture: 0.005 },
+  { t0: 26.15, t1: 27.2, from: [BOWL[0] + 0.1, 1.95, BOWL[1] + 1.15, BOWL[0] + 0.12, 1.5, BOWL[1] + 0.05, 40], to: [BOWL[0] + 0.1, 1.9, BOWL[1] + 0.98, BOWL[0] + 0.12, 1.5, BOWL[1] + 0.05, 37], aperture: 0.006 },
+  { t0: 27.2, t1: 28.95, from: [1.0, 1.65, 0.1, 0, 1.5, FRONT[1], 44], to: [0.9, 1.62, 0.0, -1.2, 1.5, FRONT[1], 44], focus: "american", aperture: 0.002, shake: 0.03 },
+  { t0: 28.95, t1: 30.75, ...ROOM_SIDE, focus: "american" },
+  { t0: 30.75, t1: 31.95, from: [0.55, 1.62, -0.6, 0, 1.5, 1.85, 44], to: [0.52, 1.62, -0.5, 0, 1.5, 1.85, 42], aperture: 0.003 },
+  { t0: 31.95, t1: 35.0, ...POV_FRONT, focus: "irishman", track: "irishman", trackWeight: 0.35 },
+  { t0: 35.0, t1: 35.85, from: [0.55, 2.2, -3.4, ...KING, 32], to: [0.6, 2.2, -3.5, ...KING, 32], focus: "king", aperture: 0.005 },
+  { t0: 35.85, t1: 36.85, from: [1.7, 1.85, -3.3, BOWL[0] - 0.2, 1.68, BOWL[1], 24], to: [1.76, 1.8, -3.5, BOWL[0] - 0.2, 1.68, BOWL[1], 22], aperture: 0.007 },
+  { t0: 36.85, t1: LAUGH[0], ...ROOM_SIDE, focus: "irishman" },
+  { t0: LAUGH[0], t1: T.king - 0.05, ...IRISH_FRONT },
+  { t0: T.king - 0.05, t1: T.irish - 0.05, from: [0.5, 2.2, -3.3, ...KING, 30], to: [0.4, 2.2, -3.6, ...KING, 28], focus: "king", track: "king", trackWeight: 0.8, aperture: 0.006, shake: 0.01 },
+  { t0: T.irish - 0.05, t1: T.saw - 0.1, ...IRISH_FRONT },
+  { t0: T.saw - 0.1, t1: T.turned - 0.05, from: [-8.9, 1.62, -2.5, 0.2, 1.3, LINE.canadian[1], 22], to: [-8.9, 1.62, -2.5, 0.2, 1.3, LINE.canadian[1], 19], aperture: 0.002, ease: "inout" },
+  { t0: T.turned - 0.05, t1: T.pine - 0.05, from: [0.7, 2.25, -3.3, ...KING, 34], to: [0.55, 2.25, -3.55, ...KING, 30], focus: "king", track: "king", trackWeight: 0.7, aperture: 0.005 },
+  { t0: T.pine - 0.05, t1: T.sorry - 0.1, from: [1.05, 1.05, 1.55, CRATE[0], 0.7, CRATE[1], 36], to: [1.0, 1.02, 1.62, CRATE[0], 0.7, CRATE[1], 34], aperture: 0.004 },
+  { t0: T.sorry - 0.1, t1: T.sorry + 2.25, from: [0.3, 1.58, 1.0, 0, 1.52, LINE.canadian[1], 32], to: [0.28, 1.58, 1.08, 0, 1.52, LINE.canadian[1], 32], focus: "canadian", track: "canadian", trackWeight: 0.8, aperture: 0.005 },
+  { t0: T.sorry + 2.25, t1: DURATION, from: [-0.9, 2.6, -4.2, 0, 1.3, 7, 40], to: [-0.8, 2.6, -4.3, 0, 1.3, 9, 40], aperture: 0.001 }
+];
+const cards = [];
+const fades = [{ t0: 0, t1: 0.5, to: "clear" }, { t0: DURATION - 0.9, t1: DURATION, to: "black" }];
+
+const film = new Film({
+  stage, actors, duration: DURATION, fps: 30, setup, shots, cues, subtitles, cards, fades, onStep,
+  overlay: createOverlay(document.getElementById("overlay"), {
+    showSubtitles: params.get("subs") !== "0",
+    colors: { King: "#ffd23f", American: "#6fb7ff", Irishman: "#4fe08a", Canadian: "#ff6b6b", narration: "#ffffff" },
+    labels: { King: "The king", American: "The American", Irishman: "The Irishman", Canadian: "The Canadian" }
+  })
+});
+window.__T = T;
+
+/* ---------- continuity checker (same rules as the other stories) ---------- */
+window.__scan = (fps = 10) => {
+  const issues = [];
+  const v = () => new THREE.Vector3();
+  const A = v(), B = v(), C = v(), H = v(), T = v(), N = v(), P = v();
+  const segDist = (p, a, b) => { const ab = B.clone().copy(b).sub(a), t = THREE.MathUtils.clamp(P.copy(p).sub(a).dot(ab) / Math.max(ab.lengthSq(), 1e-9), 0, 1); return P.copy(a).addScaledVector(ab, t).distanceTo(p); };
+  const segSeg = (a1, b1, a2, b2) => { let best = 9; for (let i = 0; i <= 8; i++) best = Math.min(best, segDist(v().lerpVectors(a1, b1, i / 8), a2, b2)); return best; };
+  const shown = () => Object.entries(actors).filter(([, a]) => a.root.visible);
+  for (let t = 0; t <= film.duration; t += 1 / fps) {
+    film.seek(t); film.applyCamera(); stage.scene.updateMatrixWorld(true);
+    const cam = stage.camera.position;
+    const inCell = cam.x < -6.8 && cam.x > -10.2 && cam.z > -4.4 && cam.z < 0.6 && cam.y < 3.1;
+    if (!inCell && (cam.x < -6.3 || cam.x > 6.3 || cam.z < -7.3 || cam.y < 0.2 || cam.y > 6.6)) issues.push([t, "camera outside room " + cam.toArray().map((x) => x.toFixed(2))]);
+    for (const [key, a] of shown()) {
+      const k = a.height / 1.75;
+      a.headCenter(H);
+      if (H.distanceTo(cam) < 0.3) issues.push([t, "camera inside " + key + " head"]);
+      if (a.bones.Hips && a.neck) { a.bones.Hips.getWorldPosition(N); a.neck.getWorldPosition(T); if (segDist(cam, N, T) < 0.25) issues.push([t, "camera inside " + key + " body"]); }
+      for (const [side, arm] of Object.entries(a.arms)) {
+        arm.lower.getWorldPosition(A); arm.hand.getWorldPosition(C); const tip = C.clone().sub(A).multiplyScalar(0.5).add(C), elbow = A.clone();
+        const dHead = segDist(H, elbow, tip);
+        if (dHead < a.headRadius * 0.95) issues.push([t, `${key} ${side} hand inside head (${dHead.toFixed(3)})`]);
+        if (a.bones.Hips && a.neck) { a.bones.Hips.getWorldPosition(N); a.neck.getWorldPosition(T); const dBody = segSeg(elbow, tip, N, T); if (dBody < 0.07 * k) issues.push([t, `${key} ${side} forearm inside torso (${dBody.toFixed(3)})`]); }
+      }
+    }
+    const list = shown();
+    for (let i = 0; i < list.length; i++) for (let j = i + 1; j < list.length; j++) {
+      const d = Math.hypot(list[i][1].root.position.x - list[j][1].root.position.x, list[i][1].root.position.z - list[j][1].root.position.z);
+      if (d < 0.45) issues.push([t, `${list[i][0]} overlaps ${list[j][0]} (${d.toFixed(2)})`]);
+    }
+  }
+  const out = [];
+  for (const [t, msg] of issues) { const kind = msg.replace(/\(.*\)|\[.*\]|-?\d+\.\d+/g, "").trim(); const last = out.find((o) => o.kind === kind && t - o.t1 < 0.25); if (last) last.t1 = t; else out.push({ kind, msg, t0: t, t1: t }); }
+  return out.map((o) => `${o.t0.toFixed(1)}-${o.t1.toFixed(1)}s  ${o.msg}`);
+};
+
+/* ---------- player ---------- */
+const frame = document.getElementById("frame");
+const vo = document.getElementById("vo");
+const playBtn = document.getElementById("play"), scrub = document.getElementById("scrub"), clock = document.getElementById("clock");
+const fixedW = Number(params.get("w") || 0), fixedH = Number(params.get("h") || 0);
+if (fixedW && fixedH) document.documentElement.style.setProperty("--ar", String(fixedW / fixedH));
+function resize() {
+  if (fixedW && fixedH) { stage.resize(fixedW, fixedH, 1); return; }
+  const r = frame.getBoundingClientRect();
+  stage.resize(Math.max(2, Math.round(r.width)), Math.max(2, Math.round(r.height)), Math.min(window.devicePixelRatio || 1, 1.5));
+}
+resize();
+window.addEventListener("resize", resize);
+let playing = false;
+const fmt = (s) => Math.floor(s / 60) + ":" + String(Math.floor(s % 60)).padStart(2, "0");
+function syncUi() { playBtn.textContent = playing ? "Pause" : "Play"; scrub.value = film.time / film.duration; clock.textContent = fmt(film.time) + " / " + fmt(film.duration); }
+function setPlaying(on) { playing = on; if (on) { vo.currentTime = Math.min(film.time, vo.duration || film.time); vo.play().catch(() => {}); } else vo.pause(); syncUi(); }
+playBtn.addEventListener("click", () => { if (film.time >= film.duration - 0.01) film.seek(0); setPlaying(!playing); });
+document.getElementById("restart").addEventListener("click", () => { film.seek(0); setPlaying(true); });
+scrub.addEventListener("input", () => { setPlaying(false); film.seek(Number(scrub.value) * film.duration); syncUi(); });
+window.__film = film;
+window.__seek = (t) => { if (playing) setPlaying(false); film.seek(t); film.render(); syncUi(); return film.time; };
+if (params.get("t") !== null) film.seek(Number(params.get("t")));
+document.getElementById("loading").remove();
+const timer = new THREE.Timer();
+timer.connect(document);
+stage.renderer.setAnimationLoop(() => {
+  timer.update();
+  if (playing) {
+    const target = !vo.paused && vo.currentTime > 0 && vo.currentTime < (vo.duration || 0) - 0.05 ? vo.currentTime : film.time + Math.min(timer.getDelta(), 0.1);
+    if (target > film.time) film.advance(target - film.time);
+    if (film.time >= film.duration - 1e-4) setPlaying(false);
+  }
+  film.render(); syncUi(); window.__ready = true;
+});
+</script>
+</body>
+</html>

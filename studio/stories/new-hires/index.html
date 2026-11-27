@@ -1,0 +1,432 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The New Hires</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800;900&display=block" rel="stylesheet">
+<style>
+  :root { --ink: #f3efe6; --bar: #14171c; --accent: #ffd23f; --ar: 0.5625; }
+  html, body { height: 100%; margin: 0; background: #07080a; color: var(--ink); font-family: "Segoe UI", system-ui, sans-serif; overflow: hidden; }
+  #frame { position: fixed; left: 50%; top: 50%; transform: translate(-50%, -50%); aspect-ratio: var(--ar); height: min(calc(100vh - var(--ui, 0px)), calc(100vw / var(--ar))); container-type: size; --u: min(1cqw, 0.5625cqh); }
+  body.ui #frame { top: calc(50% - 24px); --ui: 48px; }
+  #frame canvas { width: 100%; height: 100%; display: block; }
+  #overlay { position: absolute; inset: 0; pointer-events: none; font-family: "Montserrat", "Arial Black", "Segoe UI", sans-serif; }
+  .fade { position: absolute; inset: 0; background: #000; opacity: 0; }
+
+  /* title cards */
+  .card { position: absolute; left: 0; right: 0; top: 12%; display: flex; flex-direction: column; align-items: center; gap: calc(1.5 * var(--u)); opacity: 0; text-align: center; }
+  .card-title { font-size: calc(15 * var(--u)); font-weight: 900; line-height: 0.95; letter-spacing: 0.01em; white-space: pre-line; text-transform: uppercase; color: #fff;
+                -webkit-text-stroke: calc(1.5 * var(--u)) #101216; paint-order: stroke fill; text-shadow: 0 calc(1 * var(--u)) 0 #101216, 0 calc(2.4 * var(--u)) calc(4 * var(--u)) rgba(0, 0, 0, 0.55); }
+  .card-sub { font-size: calc(4.2 * var(--u)); font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; color: #101216; background: var(--accent); padding: calc(0.8 * var(--u)) calc(2.4 * var(--u)); border-radius: calc(1 * var(--u)); }
+  .card-sub:empty { display: none; }
+  .card[data-style="black"] { top: 50%; translate: 0 -50%; }
+  .card[data-style="black"] .card-title { color: var(--accent); }
+
+  /* captions */
+  .cap { position: absolute; left: 50%; top: 70%; width: 90%; transform: translate(-50%, -50%); display: flex; flex-direction: column; align-items: center; gap: calc(1.6 * var(--u)); opacity: 0; text-align: center; --spk: #ffd23f; }
+  .cap-who { font-size: calc(3.1 * var(--u)); font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; color: #101216; background: var(--spk); padding: calc(0.55 * var(--u)) calc(1.8 * var(--u)); border-radius: calc(5 * var(--u)); }
+  .cap-line { display: flex; flex-wrap: wrap; justify-content: center; gap: calc(0.6 * var(--u)) calc(3.6 * var(--u)); font-size: calc(9.2 * var(--u)); font-weight: 900; line-height: 1.04; text-transform: uppercase; }
+  .cap-line .w { display: inline-block; color: #fff; -webkit-text-stroke: calc(1.5 * var(--u)) #101216; paint-order: stroke fill;
+                 text-shadow: 0 calc(0.8 * var(--u)) 0 #101216, 0 calc(1.8 * var(--u)) calc(3 * var(--u)) rgba(0, 0, 0, 0.6); }
+  .cap-line .w.now { color: var(--spk); transform: scale(1.1) rotate(-1.5deg); }
+  .cap-line .w.strong { font-size: 1.16em; }
+  .cap-line .w.strong.now, .cap-line .w.strong.said { color: var(--spk); }
+  .cap[data-kind="narration"] .cap-line { font-size: calc(7.2 * var(--u)); font-weight: 800; }
+
+  #bar { position: fixed; left: 0; right: 0; bottom: 0; height: 48px; display: none; align-items: center; gap: 12px; padding: 0 16px; background: var(--bar); font-size: 13px; }
+  body.ui #bar { display: flex; }
+  #bar button { background: #2a3038; color: var(--ink); border: 0; border-radius: 6px; padding: 7px 14px; cursor: pointer; font: inherit; }
+  #bar button:hover { background: #3a424d; }
+  #bar input[type=range] { flex: 1; accent-color: var(--accent); }
+  #clock { font-variant-numeric: tabular-nums; min-width: 92px; text-align: right; }
+  #loading { position: fixed; inset: 0; display: grid; place-items: center; font-size: 15px; color: #9aa3ad; }
+</style>
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.186.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.186.0/examples/jsm/"
+} }
+</script>
+</head>
+<body class="ui">
+<div id="frame"><canvas id="c"></canvas><div id="overlay"></div></div>
+<div id="bar">
+  <button id="play" type="button">Play</button>
+  <button id="restart" type="button">Restart</button>
+  <input id="scrub" type="range" min="0" max="1" step="0.001" value="0" aria-label="Timeline">
+  <span id="clock">0:00 / 0:00</span>
+</div>
+<audio id="vo" src="../../audio/cannibelsVO.mp3" preload="auto"></audio>
+<div id="loading">Loading the cast…</div>
+<script type="module">
+// THE NEW HIRES — vertical 9:16 Reel, timed to audio/cannibelsVO.mp3 (word timings in audio/words.json).
+import * as THREE from "three";
+import { createStage } from "../../engine/stage.js";
+import { loadActor, HAIR } from "../../engine/actor.js";
+import { Film, createOverlay } from "../../engine/film.js";
+import { buildOffice } from "../../engine/sets/office.js";
+
+const params = new URLSearchParams(location.search);
+const canvas = document.getElementById("c");
+if (params.get("ui") === "0") document.body.classList.remove("ui");
+const [WORDS, ENV] = await Promise.all([fetch("../../audio/words.json").then((r) => r.json()), fetch("../../audio/env.json").then((r) => r.json())]);
+try { await Promise.all([document.fonts.load("900 40px Montserrat"), document.fonts.load("800 40px Montserrat")]); } catch {}
+
+const stage = createStage(canvas);
+const office = buildOffice(stage);
+
+/* ---------- cast ---------- */
+const specs = {
+  boss:    { model: "man-business", name: "Boss", height: 1.8, colors: { Suit: "#1c2a47", Tie: "#a8322d", Hair: HAIR.grey, Eyebrows: "#6d6d70" } },
+  leader:  { model: "man-punk", name: "Leader", height: 1.86 },
+  brute:   { model: "man-adventurer", name: "Brute", height: 1.92 },
+  rocker:  { model: "woman-punk", name: "Rocker", height: 1.68 },
+  farmer:  { model: "man-farmer", name: "Farmer", height: 1.8 },
+  culprit: { model: "man-beach", name: "Culprit", height: 1.72 },
+  janitor: { model: "man-worker", name: "Janitor", height: 1.74 }
+};
+// seated staff [seat, model]. Seats 0, 3 and 6 are the Team Leader, Supervisor and Project Manager desks.
+// By week four only the guy at seat 14 is left — happily working, noticing nothing.
+const staff = [[0, "man-suit-lite"], [3, "woman-plain-lite"], [6, "man-long-sleeves-lite"], [1, "woman-dress-lite"], [9, "man-plain-lite"], [11, "woman-casual-lite"], [13, "woman-tank-top-lite"], [14, "man-plain-lite-2"]];
+staff.forEach(([seat, model], i) => { specs["emp" + i] = { model, name: "emp" + i, height: 1.7, clip: "Sitting", face: false, seat }; });
+
+const actors = {};
+await Promise.all(Object.entries(specs).map(async ([key, spec]) => { actors[key] = await loadActor(spec); }));
+for (const key of Object.keys(specs)) stage.scene.add(actors[key].root);
+const emps = staff.map((_, i) => "emp" + i);
+const lone = "emp7";
+const gang = ["leader", "brute", "rocker", "farmer", "culprit"];
+const crew = gang.slice(1);
+const SPOT = { boss: [-2.0, 0.0], leader: [1.0, 0.1], brute: [2.0, -0.85], farmer: [2.9, -0.45], rocker: [2.1, 1.25], culprit: [2.95, 0.55] };
+const CAFE = [1.1, -7], DOOR = [-11.05, 0.5];
+
+// the gag: in week four the culprit wears the missing janitor's hard hat
+const hat = (() => {
+  const c = actors.culprit, k = c.height / 1.75;
+  c.model.updateMatrixWorld(true);
+  const top = new THREE.Box3().setFromObject(c.model).max.y;
+  const centre = c.headCenter(new THREE.Vector3());
+  const yellow = new THREE.MeshStandardMaterial({ color: "#f2b81d", roughness: 0.35 });
+  const g = new THREE.Group();
+  const dome = new THREE.Mesh(new THREE.SphereGeometry(0.128 * k, 24, 12, 0, Math.PI * 2, 0, Math.PI / 2), yellow);
+  dome.scale.set(1, 0.82, 1.08); dome.castShadow = true; g.add(dome);
+  const ridge = new THREE.Mesh(new THREE.BoxGeometry(0.03 * k, 0.03 * k, 0.27 * k), yellow); ridge.position.y = 0.1 * k; g.add(ridge);
+  const brim = new THREE.Mesh(new THREE.CylinderGeometry(0.152 * k, 0.152 * k, 0.012 * k, 28), yellow);
+  brim.scale.set(1, 1, 1.12); brim.position.set(0, 0.004 * k, 0.03 * k); brim.castShadow = true; g.add(brim);
+  g.position.set(centre.x, top - 0.085 * k, centre.z + 0.004 * k);
+  c.root.add(g); c.root.updateMatrixWorld(true); c.head.attach(g);
+  g.visible = false;
+  return g;
+})();
+
+function setup(a) {
+  office.setMood("day1");
+  hat.visible = false;
+  a.boss.place(SPOT.boss[0], SPOT.boss[1]).faceToward(2.2, 0.15);
+  for (const k of gang) a[k].place(SPOT[k][0], SPOT[k][1]).faceToward(SPOT.boss[0], SPOT.boss[1]).lookAt(a.boss);
+  a.janitor.place(-0.45, 6.4, Math.PI);
+  for (const k of emps) { const s = office.seats[specs[k].seat]; a[k].place(s.x, s.z, s.facing); a[k].root.visible = true; }
+}
+
+/* ---------- voice: captions and lip-sync from the VO ---------- */
+// [speaker, from, to, emphasised words]; words are taken from the transcript between those times
+const LINES = [
+  [null, 0.0, 3.6, ["new", "hires."]],
+  ["Boss", 4.3, 5.9, ["team"]],
+  ["Boss", 6.2, 10.3, ["money", "cafeteria", "eat."]],
+  ["Boss", 10.7, 13.8, ["don't", "trouble", "employees."]],
+  [null, 14.3, 15.4, ["promise."]],
+  [null, 17.3, 18.4, ["returns."]],            // "Four weeks later" is on the title card
+  ["Boss", 18.9, 22.8, ["hard,", "satisfied"]],
+  ["Boss", 23.4, 26.2, ["janitors", "disappeared."]],
+  ["Boss", 26.7, 28.4, ["happened"]],
+  [null, 28.7, 31.0, ["no."]],
+  [null, 31.6, 35.5, ["leader"]],
+  ["Leader", 35.8, 38.0, ["idiots", "janitor?"]],
+  [null, 38.3, 40.2, ["hesitantly."]],
+  ["Leader", 40.5, 41.3, ["you", "fool!"]],
+  ["Leader", 41.8, 46.2, ["team", "leaders,", "supervisors,", "project", "managers,"]],
+  ["Leader", 46.3, 48.1, ["no", "one"]],
+  ["Leader", 48.1, 50.8, ["fucking", "janitor!"]]
+];
+const subtitles = LINES.map(([who, a, b, strong], i) => {
+  const ws = WORDS.filter((w) => w.s >= a && w.s < b);
+  const next = LINES[i + 1] ? LINES[i + 1][1] : 99;
+  return {
+    who, t0: ws[0].s - 0.04, t1: Math.min(ws[ws.length - 1].e + 0.4, next - 0.02), times: ws.map((w) => w.s - 0.04),
+    text: ws.map((w) => (strong.includes(w.w.toLowerCase()) ? "*" + w.w + "*" : w.w)).join(" ")
+  };
+});
+const loud = (t) => {
+  const i = Math.max(0, Math.min(ENV.db.length - 1, Math.round(t * ENV.fps)));
+  const db = Math.max(ENV.db[i], ENV.db[Math.min(ENV.db.length - 1, i + 1)]);
+  return THREE.MathUtils.clamp((db + 40) / 24, 0, 1);
+};
+const SPEAKER = { Boss: "boss", Leader: "leader" };
+function onStep(film) {
+  const t = film.time;
+  const line = subtitles.find((s) => s.who && t >= s.t0 - 0.05 && t < s.t1);
+  for (const [who, key] of Object.entries(SPEAKER)) {
+    const actor = film.actors[key], mine = line && line.who === who;
+    actor.goal.talk = mine ? 1 : 0;
+    actor.voice = mine ? loud(t) : 0;
+  }
+}
+
+/* ---------- acting ---------- */
+const cues = [];
+const at = (t, run) => cues.push({ t, run });
+const each = (t, list, gap, fn) => list.forEach((k, i) => at(t + i * gap, (a) => fn(a[k], k, a)));
+
+// day one — the welcome
+at(0.0, (a) => { for (const k of gang) a[k].set({ smile: 1 }); a.boss.set({ smile: 1 }); });
+at(4.34, (a) => a.boss.gesture("spread", { side: "both", wobble: 0.6, rate: 5 }));
+at(5.9, (a) => a.boss.gesture(null, { side: "both", rate: 4 }));
+at(6.28, (a) => a.boss.gesture("chop", { side: "R", wobble: 1, rate: 6 }));
+at(8.4, (a) => { a.boss.gesture(null, { side: "R", rate: 5 }); a.boss.gesture("pointSide", { side: "L", rate: 7 }); a.boss.lookAt(CAFE); });
+at(8.6, (a) => a.janitor.moveTo(-0.45, -3.4, 8.55));
+each(8.85, gang, 0.1, (c) => c.lookAt(CAFE));
+// "...for something to eat" — they swap a look, then all turn back to stare at the boss, grinning
+at(9.5, (a) => { a.brute.lookAt(a.rocker); a.rocker.lookAt(a.brute); a.farmer.lookAt(a.leader); a.leader.lookAt(a.farmer); a.culprit.lookAt(a.brute); });
+each(10.0, gang, 0.07, (c, k, a) => { c.lookAt(a.boss); c.set({ smile: 1 }); });
+at(10.1, (a) => { a.culprit.set({ lookPitch: 0.4 }); a.boss.lookAt(null); a.boss.gesture(null, { side: "L", rate: 5 }); });
+at(10.5, (a) => a.culprit.set({ lookPitch: 0 }));
+at(10.74, (a) => { a.boss.set({ lean: 0.35, smile: 0 }); a.boss.gesture("warn", { side: "L", wobble: 1.1, rate: 7 }); });
+// "...any of the other employees" — the janitor strolls between them and every head follows him
+each(12.15, ["rocker", "culprit", "leader", "farmer", "brute"], 0.12, (c, k, a) => c.lookAt(a.janitor));
+at(12.9, (a) => { a.culprit.set({ gasp: 0.55 }); a.brute.set({ smile: 1, tilt: 0.25 }); });
+at(13.5, (a) => { a.boss.set({ lean: 0 }); a.boss.gesture(null, { side: "L", rate: 5 }); });
+each(13.75, ["leader", "rocker", "farmer", "brute", "culprit"], 0.08, (c, k, a) => { c.lookAt(a.boss); c.set({ gasp: 0, tilt: 0 }); });
+// "The cannibals promise." — the culprit raises the wrong hand, checks the others, swaps
+each(14.3, ["leader", "rocker", "brute", "farmer"], 0.1, (c) => { c.gesture("oath", { side: "R", rate: 8 }); c.set({ nod: 0.7, smile: 1 }); });
+at(14.5, (a) => a.culprit.gesture("oath", { side: "L", rate: 8 }));
+at(14.85, (a) => a.culprit.lookAt(a.brute));
+at(15.15, (a) => { a.culprit.gesture(null, { side: "L", rate: 12 }); a.culprit.gesture("oath", { side: "R", rate: 12 }); a.culprit.lookAt(a.boss); a.culprit.set({ smile: 1 }); });
+each(15.2, ["leader", "rocker", "brute", "farmer"], 0.06, (c) => c.set({ nod: 0 }));
+at(15.25, (a) => a.boss.set({ nod: 0.6, smile: 1 }));
+
+// four weeks later (everything below the card is changed while the screen is black)
+at(15.95, (a) => {
+  office.setMood("week4");
+  hat.visible = true;
+  a.janitor.move = null; a.janitor.root.visible = false;
+  emps.forEach((k) => { a[k].root.visible = k === lone; });
+  a.boss.set({ nod: 0, smile: 0 }); a.boss.lookAt(null); a.boss.gesture(null, { side: "both", rate: 40 });
+  a.boss.place(-9.2, 0.45, Math.PI / 2).moveTo(SPOT.boss[0], SPOT.boss[1], 4.25, { face: [2.2, 0.15] });
+  for (const k of gang) { a[k].gesture(null, { side: "both", rate: 40 }); a[k].set({ smile: 0, nod: 0, gasp: 0 }); a[k].lookAt(null); a[k].place(SPOT[k][0], SPOT[k][1]).faceToward(SPOT.boss[0], SPOT.boss[1]); }
+  
+  a.rocker.lookAt(a.farmer); a.farmer.lookAt(a.rocker); a.farmer.set({ nod: 0.25 });
+  a.culprit.set({ lookPitch: -0.35, tilt: 0.2 });   // gazing at the ceiling, whistling innocently
+  a.brute.set({ lookPitch: 0.25 });
+});
+each(17.7, gang, 0.12, (c, k, a) => { c.lookAt(a.boss); c.set({ lookPitch: 0, tilt: 0, nod: 0 }); });
+at(18.0, (a) => a.leader.gesture(null, { side: "both", rate: 4 }));
+at(19.6, (a) => a.boss.gesture("spread", { side: "both", wobble: 0.7, rate: 5 }));
+at(20.2, (a) => a.boss.set({ smile: 1 }));
+each(21.1, gang, 0.08, (c) => c.set({ smile: 1, nod: 0.45 }));
+at(21.4, (a) => a.culprit.set({ smile: 1, tilt: -0.25 }));
+at(22.75, (a) => { a.boss.gesture(null, { side: "both", rate: 4 }); a.boss.set({ smile: 0 }); for (const k of gang) a[k].set({ nod: 0 }); });
+at(23.1, (a) => { for (const k of gang) a[k].set({ smile: 0, tilt: 0 }); });
+at(23.4, (a) => { a.boss.set({ lean: 0.5, tilt: 0.3 }); a.boss.gesture("warn", { side: "L", wobble: 0.6, rate: 5 }); });
+// "...disappeared." — cut to the culprit in the hard hat, eyes darting
+at(25.4, (a) => { a.culprit.lookAt(null); a.culprit.set({ lookYaw: -0.55, gasp: 0.35 }); });
+at(25.85, (a) => a.culprit.set({ lookYaw: 0.45 }));
+at(26.25, (a) => { a.culprit.set({ lookYaw: 0, gasp: 0 }); a.culprit.lookAt(a.boss); });
+at(26.72, (a) => { a.boss.set({ tilt: -0.3, lean: 0.4 }); a.boss.gesture("spread", { side: "both", wobble: 0.5, rate: 6 }); });
+at(28.3, (a) => { a.boss.gesture(null, { side: "both", rate: 4 }); a.boss.set({ lean: 0, tilt: 0 }); });
+// "...shake their heads no." — the culprit keeps shaking a beat after everyone stops
+each(28.8, gang, 0.1, (c) => c.set({ shake: 1 }));
+at(29.6, (a) => a.leader.gesture("shrug", { side: "both", rate: 6 }));
+each(30.45, ["leader", "brute", "rocker", "farmer"], 0.06, (c) => c.set({ shake: 0 }));
+at(30.7, (a) => { a.leader.gesture(null, { side: "both", rate: 4 }); a.brute.lookAt(a.culprit); a.rocker.lookAt(a.culprit); });
+at(31.35, (a) => a.culprit.set({ shake: 0 }));
+at(30.2, (a) => a.boss.set({ nod: 0.7, smile: 1 }));
+at(30.75, (a) => { a.boss.set({ nod: 0 }); a.boss.moveTo(DOOR[0], DOOR[1], 4.7); });
+at(31.4, (a) => { for (const k of gang) a[k].lookAt(a.boss); });
+at(35.45, (a) => a.boss.moveTo(-12.6, DOOR[1], 0.75, { turn: false }));
+at(36.25, (a) => { a.boss.move = null; a.boss.root.visible = false; });
+// the leader turns on his crew
+at(33.3, (a) => { a.leader.lookAt(null); a.leader.turnToward(2.5, 0.2, 4.5); });
+each(33.8, crew, 0.1, (c, k, a) => c.lookAt(a.leader));
+at(35.86, (a) => { a.leader.set({ lean: 0.55, energy: 1 }); a.leader.gesture("spread", { side: "both", wobble: 1.2, rate: 8 }); });
+at(37.85, (a) => { a.leader.set({ lean: 0.2 }); a.leader.gesture(null, { side: "both", rate: 5 }); });
+at(37.95, (a) => { a.brute.lookAt(a.farmer); a.farmer.lookAt(a.rocker); a.rocker.lookAt(a.brute); a.culprit.lookAt(null); a.culprit.set({ lookPitch: 0.4, tilt: 0.25 }); });
+at(38.38, (a) => a.culprit.gesture("halfRaise", { side: "R", rate: 1.5, wobble: 0.45 }));
+each(39.0, ["rocker", "brute", "farmer"], 0.18, (c, k, a) => { c.lookAt(a.culprit); c.set({ lean: -0.45, gasp: k === "rocker" ? 0.6 : 0 }); });
+at(39.6, (a) => a.leader.lookAt(a.culprit));
+at(40.1, (a) => { a.culprit.lookAt(a.leader); a.culprit.set({ lookPitch: 0.1, tilt: -0.25, smile: 1 }); });
+// "You fool!"
+at(40.5, (a) => { a.leader.gesture(null, { side: "L", rate: 6 }); a.leader.gesture("facepalm", { side: "R", rate: 11 }); a.leader.set({ lookPitch: 0.4, lean: 0.25 }); a.rocker.set({ gasp: 0 }); });
+at(41.5, (a) => { a.leader.gesture(null, { side: "R", rate: 7 }); a.leader.set({ lookPitch: 0 }); });
+at(41.86, (a) => { a.leader.set({ lean: 0.7, energy: 1 }); a.leader.lookAt(a.culprit); a.leader.gesture("spread", { side: "both", wobble: 1.3, rate: 8 }); a.culprit.set({ smile: 0, lookPitch: 0.3, tilt: 0 }); a.culprit.gesture(null, { side: "R", rate: 3 }); });
+at(46.3, (a) => { a.leader.gesture(null, { side: "L", rate: 6 }); a.leader.gesture("chop", { side: "R", wobble: 1.2, rate: 8 }); });
+// "...and no one noticed anything" — the last office worker, bobbing along, oblivious
+at(46.2, (a) => a[lone].set({ nod: 0.35 }));
+at(48.1, (a) => a[lone].set({ nod: 0 }));
+// "...and then you have to go and eat the fucking janitor!"
+at(48.2, (a) => { a.leader.turnToward(2.95, 0.55, 6); a.leader.set({ lean: 0.85 }); a.leader.gesture("point", { side: "R", wobble: 0.8, rate: 9 }); a.culprit.set({ lookPitch: 0.45, lean: -0.3 }); a.culprit.gesture("timid", { side: "both", rate: 4 }); });
+at(49.72, (a) => { a.leader.gesture("spread", { side: "both", wobble: 1.3, rate: 10 }); a.leader.set({ lookPitch: -0.15, lean: 0.6 }); });
+at(50.75, (a) => { a.leader.gesture(null, { side: "both", rate: 3 }); a.leader.set({ lean: 0.1, lookPitch: 0.4 }); a.leader.lookAt(null); });
+each(50.85, crew.slice(0, 3), 0.15, (c, k, a) => { c.lookAt(a.culprit); c.set({ lean: 0, gasp: 0 }); });
+at(51.3, (a) => { a.culprit.gesture("shrug", { side: "both", rate: 6 }); a.culprit.set({ lookPitch: 0, lean: 0, smile: 1, tilt: -0.3 }); a.culprit.lookAt(a.leader); });
+
+/* ---------- camera ---------- [x, y, z, lookX, lookY, lookZ, vertical fov] */
+const GROUP = [2.0, 1.38, 0.1];
+const BOSS_MED = { from: [0.5, 1.58, 0.95, -2, 1.45, 0, 38], to: [0.38, 1.58, 0.88, -2, 1.45, 0, 38], focus: "boss", track: "boss", trackWeight: 0.8, aperture: 0.004 };
+const BOSS_CU = { from: [0.32, 1.6, 0.74, -2, 1.56, 0, 30], to: [0.18, 1.6, 0.68, -2, 1.56, 0, 30], focus: "boss", track: "boss", trackWeight: 0.85, aperture: 0.008 };
+const GROUP_OTS = { from: [-4.45, 1.72, 1.0, ...GROUP, 30], to: [-4.3, 1.72, 0.97, ...GROUP, 30], focus: "leader", aperture: 0.001 };
+const LEADER = (fov, y = 1.62, dz = 0) => ({ from: [2.5, y, 1.05 + dz, 1.0, 1.62, 0.1, fov], to: [2.38, y, 0.98 + dz, 1.0, 1.62, 0.1, fov], focus: "leader", track: "leader", trackWeight: 0.85, aperture: 0.006, shake: 0.02 });
+const DESK = (i) => { const d = office.managerDesks[i]; return { from: [d.x - 0.36, 1.4, d.z + 1.55, d.x - 0.3, 0.86, d.z + 0.2, 52], to: [d.x - 0.34, 1.36, d.z + 1.4, d.x - 0.3, 0.86, d.z + 0.2, 50], aperture: 0.002, ease: "linear", shake: 0.004 }; };
+const shots = [
+  { t0: 0, t1: 4.25, from: [-7.6, 1.7, 1.45, 4.7, 3.0, 0.1, 40], to: [-5.3, 1.62, 1.2, 2.0, 1.36, 0.1, 34], ease: "inout", aperture: 0.0005, shake: 0.004 },
+  { t0: 4.25, t1: 6.15, ...BOSS_MED },
+  { t0: 6.15, t1: 9.4, from: [0.4, 1.58, 0.84, -2, 1.48, 0, 34], to: [0.25, 1.58, 0.76, -2, 1.48, 0, 34], focus: "boss", track: "boss", trackWeight: 0.8, aperture: 0.005 },
+  { t0: 9.4, t1: 10.7, ...GROUP_OTS },
+  { t0: 10.7, t1: 12.25, ...BOSS_CU },
+  { t0: 12.25, t1: 14.2, from: [-4.65, 1.74, 1.05, ...GROUP, 32], to: [-4.5, 1.74, 1.0, ...GROUP, 32], focus: "leader", aperture: 0.001 },
+  { t0: 14.2, t1: 15.75, from: [-3.6, 1.66, 0.85, 2.1, 1.5, 0.1, 30], to: [-3.4, 1.66, 0.8, 2.1, 1.5, 0.1, 30], focus: "leader", aperture: 0.001 },
+  { t0: 15.75, t1: 17.3, from: [-3.6, 1.66, 0.85, 2.1, 1.5, 0.1, 30] },
+  { t0: 17.3, t1: 18.9, from: [-1.0, 1.5, 2.1, -5.6, 1.35, -2.5, 44], to: [-1.3, 1.48, 1.8, -5.6, 1.35, -2.5, 44], track: "boss", trackWeight: 0.45, aperture: 0.0008, shake: 0.006 },
+  { t0: 18.9, t1: 21.0, from: [0.55, 1.6, 1.05, -2, 1.45, 0, 38], to: [0.45, 1.6, 0.95, -2, 1.45, 0, 38], focus: "boss", track: "boss", trackWeight: 1, aperture: 0.004 },
+  { t0: 21.0, t1: 23.2, ...GROUP_OTS },
+  { t0: 23.2, t1: 25.35, ...BOSS_CU },
+  { t0: 25.35, t1: 26.6, from: [1.4, 1.52, -0.45, 2.95, 1.47, 0.55, 30], to: [1.55, 1.52, -0.38, 2.95, 1.48, 0.55, 28], focus: "culprit", aperture: 0.006 },
+  { t0: 26.6, t1: 28.6, from: [0.3, 1.6, 0.74, -2, 1.56, 0, 32], to: [0.15, 1.6, 0.68, -2, 1.56, 0, 30], focus: "boss", track: "boss", trackWeight: 0.85, aperture: 0.008 },
+  { t0: 28.6, t1: 30.75, ...GROUP_OTS },
+  { t0: 30.75, t1: 33.2, from: [2.7, 1.72, 2.0, -6, 1.3, 0.3, 40], to: [2.75, 1.74, 2.1, -7, 1.3, 0.35, 40], aperture: 0.0008 },
+  { t0: 33.2, t1: 35.8, from: [4.5, 2.1, 0.35, -2, 1.2, 0.15, 34], to: [4.2, 2.05, 0.33, -2, 1.25, 0.15, 32], focus: "leader", aperture: 0.002 },
+  { t0: 35.8, t1: 38.2, ...LEADER(36) },
+  { t0: 38.2, t1: 40.45, from: [0.6, 1.6, -0.9, 2.95, 1.45, 0.55, 32], to: [0.78, 1.6, -0.8, 2.95, 1.48, 0.55, 30], focus: "culprit", aperture: 0.004 },
+  { t0: 40.45, t1: 41.8, from: [2.12, 1.66, 0.72, 1.0, 1.66, 0.1, 26], to: [2.06, 1.66, 0.7, 1.0, 1.66, 0.1, 26], focus: "leader", track: "leader", trackWeight: 0.85, aperture: 0.008, shake: 0.02 },
+  { t0: 41.8, t1: 43.3, ...LEADER(40, 1.5) },
+  { t0: 43.3, t1: 44.3, ...DESK(0) },
+  { t0: 44.3, t1: 45.25, ...DESK(1) },
+  { t0: 45.25, t1: 46.3, ...DESK(2) },
+  { t0: 46.3, t1: 48.1, from: [6.38, 1.47, -6.55, 6.0, 1.18, -5.12, 40], to: [6.34, 1.46, -6.45, 6.0, 1.18, -5.12, 38], aperture: 0.003 },
+  { t0: 48.1, t1: 50.75, from: [1.85, 1.2, 1.75, 1.35, 1.5, 0.1, 44], to: [1.8, 1.18, 1.62, 1.35, 1.5, 0.1, 42], focus: "leader", track: "leader", trackWeight: 0.8, aperture: 0.005, shake: 0.03 },
+  { t0: 50.75, t1: 53.3, from: [1.45, 1.52, -0.35, 2.95, 1.42, 0.55, 36], to: [1.6, 1.52, -0.28, 2.95, 1.44, 0.55, 32], focus: "culprit", aperture: 0.004 }
+];
+
+const cards = [
+  { t0: 0.15, t1: 3.5, title: "The\nNew\nHires", style: "over" },
+  { t0: 15.75, t1: 17.3, title: "Four\nWeeks\nLater", style: "black" }
+];
+const fades = [{ t0: 0, t1: 0.5, to: "clear" }, { t0: 52.2, t1: 53.3, to: "black" }];
+
+const film = new Film({
+  stage, actors, duration: 53.3, fps: 30, setup, shots, cues, subtitles, cards, fades, onStep,
+  overlay: createOverlay(document.getElementById("overlay"), {
+    showSubtitles: params.get("subs") !== "0",
+    colors: { Boss: "#ffd23f", Leader: "#ff5a4f", narration: "#7fe3ff" },
+    labels: { Boss: "The boss", Leader: "Head cannibal" }
+  })
+});
+
+/* ---------- continuity checker: hands through heads, bodies overlapping, camera inside people or walls ---------- */
+window.__scan = (fps = 10) => {
+  const issues = [];
+  const v = () => new THREE.Vector3();
+  const A = v(), B = v(), C = v(), H = v(), T = v(), N = v(), P = v();
+  const segDist = (p, a, b) => { const ab = B.copy(b).sub(a), t = THREE.MathUtils.clamp(P.copy(p).sub(a).dot(ab) / Math.max(ab.lengthSq(), 1e-9), 0, 1); return P.copy(a).addScaledVector(ab, t).distanceTo(p); };
+  const segSeg = (a1, b1, a2, b2) => { let best = 9; for (let i = 0; i <= 8; i++) { const p = v().lerpVectors(a1, b1, i / 8); best = Math.min(best, segDist(p, a2, b2)); } return best; };
+  const shown = () => Object.entries(actors).filter(([, a]) => a.root.visible);
+  film.seek(0);
+  for (let t = 0; t <= film.duration; t += 1 / fps) {
+    film.seek(t);
+    film.applyCamera();
+    stage.scene.updateMatrixWorld(true);
+    const cam = stage.camera.position;
+    if (cam.x < -11.05 || cam.x > 11.05 || cam.z < -7.0 || cam.y < 0.2 || cam.y > 3.7) issues.push([t, "camera outside room " + cam.toArray().map((x) => x.toFixed(2))]);
+    for (const [key, a] of shown()) {
+      const k = a.height / 1.75;
+      a.headCenter(H);
+      if (H.distanceTo(cam) < 0.3) issues.push([t, "camera inside " + key + " head"]);
+      if (a.bones.Hips && a.neck) {
+        a.bones.Hips.getWorldPosition(N); a.neck.getWorldPosition(T);
+        if (segDist(cam, N, T) < 0.25) issues.push([t, "camera inside " + key + " body"]);
+      }
+      for (const [side, arm] of Object.entries(a.arms)) {
+        arm.lower.getWorldPosition(A); arm.hand.getWorldPosition(B);
+        C.copy(B).sub(A).multiplyScalar(0.5).add(B); // fingertips, roughly
+        const elbow = A.clone(), tip = C.clone();
+        const dHead = segDist(H, elbow, tip);
+        if (dHead < a.headRadius * 0.95) issues.push([t, `${key} ${side} hand inside head (${dHead.toFixed(3)} < ${(a.headRadius * 0.95).toFixed(3)})`]);
+        if (a.bones.Hips && a.neck) {
+          a.bones.Hips.getWorldPosition(N); a.neck.getWorldPosition(T);
+          const dBody = segSeg(elbow, tip, N, T);
+          if (dBody < 0.07 * k) issues.push([t, `${key} ${side} forearm inside torso (${dBody.toFixed(3)})`]);
+        }
+      }
+    }
+    const list = shown();
+    for (let i = 0; i < list.length; i++) for (let j = i + 1; j < list.length; j++) {
+      const d = Math.hypot(list[i][1].root.position.x - list[j][1].root.position.x, list[i][1].root.position.z - list[j][1].root.position.z);
+      if (d < 0.5) issues.push([t, `${list[i][0]} overlaps ${list[j][0]} (${d.toFixed(2)})`]);
+    }
+  }
+  // merge consecutive reports of the same problem
+  const out = [];
+  for (const [t, msg] of issues) {
+    const kind = msg.replace(/\(.*\)|\[.*\]|-?\d+\.\d+/g, "").trim();
+    const last = out.find((o) => o.kind === kind && t - o.t1 < 0.25);
+    if (last) last.t1 = t; else out.push({ kind, msg, t0: t, t1: t });
+  }
+  return out.map((o) => `${o.t0.toFixed(1)}-${o.t1.toFixed(1)}s  ${o.msg}`);
+};
+
+/* ---------- player ---------- */
+const frame = document.getElementById("frame");
+const vo = document.getElementById("vo");
+const playBtn = document.getElementById("play"), scrub = document.getElementById("scrub"), clock = document.getElementById("clock");
+const fixedW = Number(params.get("w") || 0), fixedH = Number(params.get("h") || 0);
+if (fixedW && fixedH) document.documentElement.style.setProperty("--ar", String(fixedW / fixedH));
+function resize() {
+  if (fixedW && fixedH) { stage.resize(fixedW, fixedH, 1); return; }
+  const r = frame.getBoundingClientRect();
+  stage.resize(Math.max(2, Math.round(r.width)), Math.max(2, Math.round(r.height)), Math.min(window.devicePixelRatio || 1, 1.5));
+}
+resize();
+window.addEventListener("resize", resize);
+
+let playing = false;
+const fmt = (s) => Math.floor(s / 60) + ":" + String(Math.floor(s % 60)).padStart(2, "0");
+function syncUi() {
+  playBtn.textContent = playing ? "Pause" : "Play";
+  scrub.value = film.time / film.duration;
+  clock.textContent = fmt(film.time) + " / " + fmt(film.duration);
+}
+function setPlaying(on) {
+  playing = on;
+  if (on) { vo.currentTime = Math.min(film.time, vo.duration || film.time); vo.play().catch(() => {}); } else vo.pause();
+  syncUi();
+}
+playBtn.addEventListener("click", () => { if (film.time >= film.duration - 0.01) film.seek(0); setPlaying(!playing); });
+document.getElementById("restart").addEventListener("click", () => { film.seek(0); setPlaying(true); });
+scrub.addEventListener("input", () => { setPlaying(false); film.seek(Number(scrub.value) * film.duration); syncUi(); });
+
+// hooks for frame-by-frame rendering
+window.__film = film;
+window.__seek = (t) => { if (playing) setPlaying(false); film.seek(t); film.render(); syncUi(); return film.time; };
+
+if (params.get("t") !== null) film.seek(Number(params.get("t")));
+document.getElementById("loading").remove();
+
+const timer = new THREE.Timer();
+timer.connect(document);
+stage.renderer.setAnimationLoop(() => {
+  timer.update();
+  if (playing) {
+    // follow the audio clock while it plays so picture and voice stay locked
+    const target = !vo.paused && vo.currentTime > 0 && vo.currentTime < (vo.duration || 0) - 0.05 ? vo.currentTime : film.time + Math.min(timer.getDelta(), 0.1);
+    if (target > film.time) film.advance(target - film.time);
+    if (film.time >= film.duration - 1e-4) setPlaying(false);
+  }
+  film.render();
+  syncUi();
+  window.__ready = true;
+});
+</script>
+</body>
+</html>

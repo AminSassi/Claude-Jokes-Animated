@@ -1,0 +1,879 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Law Student and the Professor</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800;900&display=block" rel="stylesheet">
+<style>
+  :root { --ink: #f3efe6; --bar: #14171c; --accent: #ffd23f; --ar: 0.5625; }
+  html, body { height: 100%; margin: 0; background: #07080a; color: var(--ink); font-family: "Segoe UI", system-ui, sans-serif; overflow: hidden; }
+  #frame { position: fixed; left: 50%; top: 50%; transform: translate(-50%, -50%); aspect-ratio: var(--ar); height: min(calc(100vh - var(--ui, 0px)), calc(100vw / var(--ar))); container-type: size; --u: min(1cqw, 0.5625cqh); }
+  body.ui #frame { top: calc(50% - 24px); --ui: 48px; }
+  #frame canvas { width: 100%; height: 100%; display: block; }
+  #overlay { position: absolute; inset: 0; pointer-events: none; font-family: "Montserrat", "Arial Black", "Segoe UI", sans-serif; }
+  .fade { position: absolute; inset: 0; background: #000; opacity: 0; }
+  .card { position: absolute; left: 0; right: 0; top: 12%; display: flex; flex-direction: column; align-items: center; gap: calc(1.5 * var(--u)); opacity: 0; text-align: center; }
+  .card-title { font-size: calc(14 * var(--u)); font-weight: 900; line-height: 0.95; white-space: pre-line; text-transform: uppercase; color: #fff;
+                -webkit-text-stroke: calc(1.5 * var(--u)) #101216; paint-order: stroke fill; text-shadow: 0 calc(1 * var(--u)) 0 #101216, 0 calc(2.4 * var(--u)) calc(4 * var(--u)) rgba(0, 0, 0, 0.55); }
+  .card-sub { display: none; }
+  .cap { position: absolute; left: 50%; top: 70%; width: 90%; transform: translate(-50%, -50%); display: flex; flex-direction: column; align-items: center; gap: calc(1.6 * var(--u)); opacity: 0; text-align: center; --spk: #ffd23f; }
+  .cap-who { font-size: calc(3.1 * var(--u)); font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; color: #101216; background: var(--spk); padding: calc(0.55 * var(--u)) calc(1.8 * var(--u)); border-radius: calc(5 * var(--u)); }
+  .cap-line { display: flex; flex-wrap: wrap; justify-content: center; gap: calc(0.6 * var(--u)) calc(3.6 * var(--u)); font-size: calc(9.2 * var(--u)); font-weight: 900; line-height: 1.04; text-transform: uppercase; }
+  .cap-line .w { display: inline-block; color: #fff; -webkit-text-stroke: calc(1.5 * var(--u)) #101216; paint-order: stroke fill;
+                 text-shadow: 0 calc(0.8 * var(--u)) 0 #101216, 0 calc(1.8 * var(--u)) calc(3 * var(--u)) rgba(0, 0, 0, 0.6); }
+  .cap-line .w.now { color: var(--spk); transform: scale(1.1) rotate(-1.5deg); }
+  .cap-line .w.strong { font-size: 1.16em; }
+  .cap-line .w.strong.now, .cap-line .w.strong.said { color: var(--spk); }
+  .cap[data-kind="narration"] .cap-line { font-size: calc(7.6 * var(--u)); font-weight: 800; }
+  #bar { position: fixed; left: 0; right: 0; bottom: 0; height: 48px; display: none; align-items: center; gap: 12px; padding: 0 16px; background: var(--bar); font-size: 13px; }
+  body.ui #bar { display: flex; }
+  #bar button { background: #2a3038; color: var(--ink); border: 0; border-radius: 6px; padding: 7px 14px; cursor: pointer; font: inherit; }
+  #bar input[type=range] { flex: 1; accent-color: var(--accent); }
+  #clock { font-variant-numeric: tabular-nums; min-width: 92px; text-align: right; }
+  #loading { position: fixed; inset: 0; display: grid; place-items: center; font-size: 15px; color: #9aa3ad; }
+</style>
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.186.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.186.0/examples/jsm/"
+} }
+</script>
+</head>
+<body class="ui">
+<div id="frame"><canvas id="c"></canvas><div id="overlay"></div></div>
+<div id="bar">
+  <button id="play" type="button">Play</button>
+  <button id="restart" type="button">Restart</button>
+  <input id="scrub" type="range" min="0" max="1" step="0.001" value="0" aria-label="Timeline">
+  <span id="clock">0:00 / 0:00</span>
+</div>
+<audio id="vo" src="../../audio/professor/vo.mp3" preload="auto"></audio>
+<div id="loading">Loading the castâ€¦</div>
+<script type="module">
+// THE LAW STUDENT AND THE PROFESSOR â€” vertical 9:16 Reel, timed to audio/professor/vo.mp3 (word timings in audio/professor/words.json).
+import * as THREE from "three";
+import { createStage } from "../../engine/stage.js";
+import { loadActor, HAIR, GESTURES } from "../../engine/actor.js";
+import { Film, createOverlay } from "../../engine/film.js";
+import { createHands } from "../../engine/hands.js";
+import { buildCampus } from "../../engine/sets/campus.js";
+import { buildCutaways } from "../../engine/sets/cutaways.js";
+import * as PROPS from "../../engine/props.js";
+
+const params = new URLSearchParams(location.search);
+const canvas = document.getElementById("c");
+if (params.get("ui") === "0") document.body.classList.remove("ui");
+const [WORDS, ENV] = await Promise.all([fetch("../../audio/professor/words.json").then((r) => r.json()), fetch("../../audio/professor/env.json").then((r) => r.json())]);
+try { await Promise.all([document.fonts.load("900 40px Montserrat"), document.fonts.load("800 40px Montserrat")]); } catch {}
+
+const V3 = THREE.Vector3, clamp = THREE.MathUtils.clamp, smooth = THREE.MathUtils.smoothstep;
+const stage = createStage(canvas);
+const campus = buildCampus(stage);
+const cut = buildCutaways(stage);
+const SP = campus.spots;
+
+// extra arm poses for this story
+GESTURES.hug = { upper: [0.3, -0.15, 0.95], lower: [-0.75, 0.1, 0.65] };
+GESTURES.wave = { upper: [0.75, 0.45, 0.2], lower: [0.2, 1, 0.15] };
+GESTURES.chin = { upper: [0.22, -0.88, 0.42], lower: [-0.38, 0.5, 0.78] };   // hand under the chin, mouth stays visible
+GESTURES.scratch = { upper: [0.75, 0.55, 0.1], lower: [-0.55, 0.75, -0.1] };
+GESTURES.pocket = { upper: [0.25, -0.95, -0.1], lower: [0.15, -0.6, 0.75] };
+GESTURES.wallet = { upper: [0.2, -0.85, 0.5], lower: [-0.35, 0.45, 0.85] };
+GESTURES.armsCross = { upper: [0.25, -0.85, 0.45], lower: [-0.95, 0.2, 0.25] };
+
+/* ---------- cast ---------- */
+const specs = {
+  prof:   { model: "man-business", name: "Prof", height: 1.7, colors: { Suit: "#6b4c35", Tie: "#7a1f2b", Hair: HAIR.white, Eyebrows: "#d9d6cf", White: "#f1ede2" } },
+  stud:   { model: "man-punk", name: "Stud", height: 1.8, colors: { Red: "#c9302c", Red_Dark: "#8c1d1d" } },
+  smart:  { model: "man-casual", name: "Smart", height: 1.74, colors: { Red_Dark: "#2d3f6b", LightBlue: "#e9e3d2", LightBrown: "#4a4f5a", Hair: HAIR.chestnut } },
+  bride:  { model: "woman-casual", name: "Bride", height: 1.66, colors: { Red: HAIR.chestnut, LimeGreen: "#f6f2ea", Brown: "#2a1a12" } },
+  wife:   { model: "woman-casual", name: "Wife", height: 1.66, colors: { Red: HAIR.blond, LimeGreen: "#e0407e", Brown: "#2a1a12" } }
+};
+// seated classmates in the exam hall
+const EXTRA_MODELS = ["woman-casual-lite", "man-plain-lite", "woman-tank-top-lite", "man-long-sleeves-lite", "woman-dress-lite", "man-plain-lite-2", "woman-plain-lite", "man-suit-lite"];
+const SKINS = ["#f2cfae", "#8a5a3c", "#e3b08a", "#c08660", "#f6dcc4", "#5f3d29", "#d39e78", "#a8714d", "#efc3a0", "#7a4c33", "#e8bb96", "#b98058", "#f4d6bc", "#94603f"];
+const HAIRS = [HAIR.blond, HAIR.black, HAIR.red, HAIR.brown, HAIR.chestnut, HAIR.black, HAIR.blond, "#5a3a22", HAIR.brown, HAIR.red, HAIR.chestnut, HAIR.grey, "#2b1d14", HAIR.blond];
+const SHIRTS = ["#3f7fbf", "#c8553d", "#5c946e", "#e0b13a", "#8e5ba8", "#2f3b4c", "#d97a9a", "#4fa3a5", "#b94a48", "#6b8e23", "#f0efe8", "#355c7d", "#e07b39", "#7d5a50"];
+const PANTS = ["#2c3e50", "#3b3b3b", "#4b5d73", "#5a4632", "#1f2a36", "#6d6d6d", "#2e4057"];
+const extraColors = (i) => { const h = HAIRS[i % HAIRS.length]; return { Skin: SKINS[i % SKINS.length], Hair: h, HairBase: h, Hair2: h, Shirt: SHIRTS[i % SHIRTS.length], Shirt2: SHIRTS[(i + 5) % SHIRTS.length], Dress: SHIRTS[i % SHIRTS.length], Jacket: SHIRTS[(i + 3) % SHIRTS.length], LightJacket: SHIRTS[(i + 7) % SHIRTS.length], Pants: PANTS[i % PANTS.length] }; };
+const SMART_SEAT = campus.seats.find((q) => Math.abs(q.x - 5.8) < 0.15 && Math.abs(q.z - 17.25) < 0.15) || campus.seats[campus.seats.length - 1];
+const seats = campus.seats.filter((q) => q !== SMART_SEAT).slice(0, 15);
+seats.forEach((s, i) => { specs["x" + i] = { model: EXTRA_MODELS[i % EXTRA_MODELS.length], name: "x" + i, height: 1.68 + ((i * 7) % 5) * 0.03, clip: "Sitting", face: false, colors: extraColors(i) }; });
+// a couple of passers-by in the corridor
+specs.p0 = { model: "woman-plain-lite", name: "p0", height: 1.66, face: false };
+specs.p1 = { model: "man-plain-lite-2", name: "p1", height: 1.78, face: false };
+
+const actors = {};
+await Promise.all(Object.entries(specs).map(async ([key, spec]) => { actors[key] = await loadActor(spec); }));
+for (const key of Object.keys(specs)) stage.scene.add(actors[key].root);
+const X = seats.map((_, i) => "x" + i);
+// the library's "Sitting" clip starts with a sit-down from standing, so every loop the class popped up and sat back down.
+// Keep only the seated part, played forward then backward (seamless), each extra at its own offset.
+function seatedLoop(clip, t0, t1) {
+  const sub = THREE.AnimationUtils.subclip(clip, "SitHold", Math.round(t0 * 30), Math.round(t1 * 30), 30);
+  const D = sub.duration;
+  const tracks = sub.tracks.map((tr) => {
+    const n = tr.getValueSize(), T = tr.times, V = tr.values, m = T.length;
+    const times = new Float32Array(m * 2 - 1), vals = new Float32Array((m * 2 - 1) * n);
+    for (let i = 0; i < m; i++) { times[i] = T[i]; vals.set(V.subarray(i * n, i * n + n), i * n); }
+    for (let i = 1; i < m; i++) { const j = m - 1 - i; times[m - 1 + i] = 2 * D - T[j]; vals.set(V.subarray(j * n, j * n + n), (m - 1 + i) * n); }
+    return new tr.constructor(tr.name, times, vals);
+  });
+  return new THREE.AnimationClip("SitHold", 2 * D, tracks);
+}
+X.forEach((k, i) => {
+  const a = actors[k], c = a.actions.Sitting.getClip();
+  a.mixer.stopAllAction(); a.active = null;
+  a.actions.Sitting = a.mixer.clipAction(seatedLoop(c, 1.6, c.duration - 0.9));
+  a.play("Sitting", { fade: 0, speed: 0.8 + (i % 4) * 0.08, at: (i * 1.37) % 6 });
+});
+
+// accessories
+PROPS.addGlasses(actors.prof, { color: "#2a2018", round: true });
+PROPS.addMoustache(actors.prof, "#e8e5de");
+PROPS.addGlasses(actors.smart, { color: "#1c1c1c", round: false });
+
+/* ---------- hands and held props ---------- */
+const hands = createHands(() => Object.values(actors).filter((a) => !a.spec.clip || a.spec.clip !== "Sitting"));
+window.__hands = hands; window.__actors = actors;
+await PROPS.loadBillPhotos();   // real $20 (Wikimedia Commons, public domain)
+const A_ = actors;
+const add = (o) => { stage.scene.add(o); return o; };
+const fwdOf = (a, down = 0) => new V3(Math.sin(a.root.rotation.y), -down, Math.cos(a.root.rotation.y)).normalize();
+const slapPaper = add(PROPS.makeExamPaper()); slapPaper.visible = false;
+const deskPaper = add(PROPS.makeExamPaper()); deskPaper.position.copy(campus.heroPaperSpot); deskPaper.rotation.y = Math.PI + 0.12;   // reads the right way up from the student's chair
+// the exam paper: pinched at the middle of its top edge, hanging from his fingers (print toward whoever he shows it to);
+// for the slap it tips forward flat in front of the hand so it lands on the desk instead of going through it
+let PAPER_FLAT = false;
+// the paper always continues straight out of his forearm (wrist straight, never bent or twisted), print rolled toward the camera
+const FOREARM = (a, down = 0) => { const arm = a.arms.R; arm.lower.updateWorldMatrix(true, false); arm.hand.updateWorldMatrix(true, false);
+  const d = new V3().setFromMatrixPosition(arm.hand.matrixWorld).sub(new V3().setFromMatrixPosition(arm.lower.matrixWorld)).normalize();
+  return d.add(new V3(0, -down, 0)).normalize(); };
+// seated (1.1-3.9 s): pinched at the bottom edge, page held up in front of his chest showing the F
+const paperUp = hands.hold(A_.stud, "R", add(PROPS.makeExamPaperPinch({ at: "bottom" })), { mode: "pinch", aim: (a) => FOREARM(a) });
+// walking (3.9-10 s): pinched at the top edge, hanging from his relaxed hand at his side
+const paper = hands.hold(A_.stud, "R", add(PROPS.makeExamPaperPinch()), { mode: "pinch", aim: (a) => FOREARM(a, 0.35) });
+const chalk = hands.hold(A_.stud, "R", add(PROPS.makeChalk()), { mode: "pencil", aim: () => new V3(WR.aimX[Math.max(0, writing.line)], WR.aimY[Math.max(0, writing.line)], 1).normalize() });   // held like a pencil, tip into the board
+const wallet = hands.hold(A_.prof, "L", add(PROPS.makeWallet()), { slide: 0.0, curl: 0.8 });
+// money: pinched at one short edge; the student takes the far end (hands never meet)
+let BILL_FLAT = false, BILL_SHOW = false;
+const toCam = (o) => stage.camera.position.clone().sub(o.getWorldPosition(new V3())).setY(0).normalize();
+const billP = hands.hold(A_.prof, "R", add(PROPS.makeBill()), { mode: "pinch", aim: (a) => fwdOf(a, 0.05), face: () => new V3(0, 0, -1) });
+const take = hands.hold(A_.stud, "R", billP.obj, { mode: "pinch", seat: false, aim: () => billP.dir(new V3()).negate(), face: () => billP.normal(new V3()) });
+const billS = hands.hold(A_.stud, "R", add(PROPS.makeBill()), { mode: "pinch", aim: (a) => { const f = fwdOf(a); return BILL_FLAT ? fwdOf(a, 0.05) : BILL_SHOW ? new V3(-0.55, 1, 0.08).normalize() : new V3(f.x * 0.7, 1, f.z * 0.7).normalize(); }, face: (a) => (BILL_FLAT ? new V3(0, 0, -1) : BILL_SHOW ? REVEAL_CAM.clone().sub(BESIDE_FACE_PT).setY(0).normalize() : toCam(a.head)) });
+const books = hands.hold(A_.smart, "L", add(PROPS.makeBooks()), { slide: 0.0, curl: 0.85 });
+const cane = hands.hold(A_.prof, "R", add(PROPS.makeCane()), { mode: "hang", curl: 0.9 });
+const bouquet = hands.hold(A_.bride, "L", add(PROPS.makeBouquet()), { mode: "upright", curl: 0.85 });
+const ALL_HOLDS = [paperUp, paper, chalk, wallet, billP, take, billS, books, cane, bouquet];
+window.__bills = { billP, billS, take };
+
+/* ---------- body layers applied at render time (and undone after): ground height, sitting, spine bends, arm IK ---------- */
+const saved = [];
+const keep = (bone) => saved.push([bone, bone.quaternion.clone()]);
+function restorePoses() { while (saved.length) { const [b, q] = saved.pop(); b.quaternion.copy(q); } }
+const PQ = new THREE.Quaternion(), RQ = new THREE.Quaternion(), AX = new V3();
+function rotW(bone, axisW, angle) {
+  if (!bone || Math.abs(angle) < 1e-4) return;
+  keep(bone);
+  bone.parent.getWorldQuaternion(PQ);
+  AX.copy(axisW).applyQuaternion(PQ.invert()).normalize();
+  bone.quaternion.premultiply(RQ.setFromAxisAngle(AX, angle));
+  bone.updateMatrixWorld(true);
+}
+const rightOf = (a) => new V3(Math.cos(a.root.rotation.y), 0, -Math.sin(a.root.rotation.y));   // actor-local +x in world
+// floor height under a point (porch + steps at the house)
+function groundY(x, z) {
+  if (Math.abs(x - 100) < 6 && z < 1.2 && z > -6) {
+    const py = cut.house.porchY ?? 0.45;
+    if (z <= -0.4) return py;
+    if (z < 0.6) return py * (0.6 - z) / 1.0;
+  }
+  return 0;
+}
+const P1 = new V3(), P2 = new V3(), QD = new THREE.Quaternion(), QW = new THREE.Quaternion(), QP = new THREE.Quaternion();
+function aimBone(bone, child, dirW) {
+  keep(bone);
+  bone.getWorldPosition(P1); child.getWorldPosition(P2);
+  QD.setFromUnitVectors(P2.sub(P1).normalize(), dirW);
+  bone.getWorldQuaternion(QW).premultiply(QD);
+  bone.parent.getWorldQuaternion(QP).invert();
+  bone.quaternion.copy(QP.multiply(QW));
+  bone.updateMatrixWorld(true);
+}
+// two-bone IK: put the wrist of `side` at `target` (world), elbow bending down/out/back
+const S_ = new V3(), E_ = new V3(), H_ = new V3();
+function reachIK(a, side, target, w = 1) {
+  const arm = a.arms[side]; if (!arm || w <= 0.001) return;
+  arm.upper.getWorldPosition(S_); arm.lower.getWorldPosition(E_); arm.hand.getWorldPosition(H_);
+  const l1 = S_.distanceTo(E_), l2 = E_.distanceTo(H_);
+  // while blending in/out, the hand swings out in front of the body instead of cutting through it
+  const T = H_.clone().lerp(target, w).addScaledVector(fwdOf(a), 0.3 * 4 * w * (1 - w)).addScaledVector(rightOf(a), (side === "R" ? -1 : 1) * 0.12 * 4 * w * (1 - w));
+  const toT = T.clone().sub(S_), d = clamp(toT.length(), Math.abs(l1 - l2) + 1e-3, (l1 + l2) * 0.999), dir = toT.normalize();
+  const cosA = clamp((l1 * l1 + d * d - l2 * l2) / (2 * l1 * d), -1, 1), sinA = Math.sqrt(1 - cosA * cosA);
+  const out = rightOf(a).multiplyScalar(side === "R" ? -1 : 1);
+  const pole = new V3(0, -1, 0).addScaledVector(out, 0.7).addScaledVector(fwdOf(a), -0.25);
+  const perp = pole.addScaledVector(dir, -pole.dot(dir)).normalize();
+  const elbow = S_.clone().addScaledVector(dir, cosA * l1).addScaledVector(perp, sinA * l1);
+  aimBone(arm.upper, arm.lower, elbow.clone().sub(S_).normalize());
+  arm.lower.getWorldPosition(E_);
+  aimBone(arm.lower, arm.hand, S_.copy(dir).multiplyScalar(d).add(arm.upper.getWorldPosition(H_)).sub(E_).normalize());
+}
+// per-actor animated pose state (eased in onStep): sit 0..1, bend (spine forward, radians), reaches {side: {to: () => Vector3, w}}
+for (const a of Object.values(actors)) { a.pose = { sit: 0, sitT: 0, bend: 0, bendT: 0, reach: {} }; }
+const ease = (cur, goal, dt, rate) => cur + (goal - cur) * Math.min(1, (dt || 1 / 30) * rate);
+function applyLayers() {
+  restorePoses();
+  for (const a of Object.values(actors)) {
+    if (!a.root.visible) continue;
+    const p = a.pose, k = a.height / 1.75;
+    a.root.position.y = groundY(a.root.position.x, a.root.position.z) - 0.43 * k * smooth(p.sit, 0, 1);
+    if (p.sit > 0.01) {
+      const ax = rightOf(a);
+      for (const s of ["L", "R"]) { rotW(a.bones["UpperLeg" + s], ax, -1.55 * p.sit); rotW(a.bones["LowerLeg" + s], ax, 1.55 * p.sit); }
+    }
+    if (Math.abs(p.bend) > 0.01) { const ax = rightOf(a); rotW(a.bones.Abdomen, ax, p.bend * 0.55); rotW(a.bones.Torso, ax, p.bend * 0.45); }
+  }
+  // arms are solved fresh every frame (no state carried between frames, so any frame renders the same on its own)
+  const layered = saved.length;
+  chalkFix.set(0, 0, 0); handFix.set(0, 0, 0);
+  a_reaches();
+  hands.apply();
+  // chalk on the board: measure where the tip landed and re-solve the arm (a few passes, within this frame only)
+  if (chalk.on && A_.stud.pose.reach.R && A_.stud.pose.reach.R.w > 0.5 && writing.line >= 0) {
+    for (let pass = 0; pass < 14; pass++) {
+      const want = campus.classBoard.tip(writing.line, writing.k, new V3());
+      const tip = chalkTip(new V3());
+      const err = want.sub(tip);
+      if (err.length() < 0.003) break;
+      hands.restore();
+      while (saved.length > layered) { const [b, q] = saved.pop(); b.quaternion.copy(q); }
+      chalkFix.add(err.multiplyScalar(pass < 4 ? 1 : 0.7));
+      a_reaches(); hands.apply();
+    }
+  }
+  slapPaperPose();
+  // handover: the student's pinch lands exactly on the far end of the professor's bill
+  if (take.on && A_.stud.pose.reach.R && A_.stud.pose.reach.R.w > 0.3) {
+    for (let pass = 0; pass < 12; pass++) {
+      const err = billP.farEnd(new V3()).sub(take.grabPoint(new V3()));
+      if (err.length() < 0.003) break;
+      hands.restore();
+      while (saved.length > layered) { const [b, q] = saved.pop(); b.quaternion.copy(q); }
+      handFix.add(err.multiplyScalar(pass < 4 ? 1 : 0.7));
+      a_reaches(); hands.apply();
+    }
+  }
+}
+const chalkFix = new V3(), handFix = new V3();
+const SLAP = { k: 0 };
+const SLAP_P = new V3(), SLAP_Q = new THREE.Quaternion().setFromRotationMatrix(new THREE.Matrix4().makeBasis(new V3(-1, 0, 0), new V3(0, 0, 1), new V3(0, 1, 0)));
+const SLAP_UP = () => new V3(0, 1, 0);
+function slapPaperPose() {
+  const ud = paper.obj.userData;
+  if (ud.orient !== SLAP_UP) ud.orientHold = ud.orient;
+  ud.orient = SLAP.k > 0 ? SLAP_UP : ud.orientHold;   // while it goes down to the desk: print up, never rolled toward the camera
+  if (!paper.on || SLAP.k <= 0) return;
+  SLAP_P.set(S_DESK[0] - 0.07, (SP.teacherDeskTopY ?? 0.76) + 0.002, 19.68 - 0.1485);
+  const o = paper.obj, e = SLAP.k * SLAP.k * (3 - 2 * SLAP.k);
+  o.position.lerp(SLAP_P, e); o.quaternion.slerp(SLAP_Q, e); o.updateMatrixWorld(true);
+}
+function a_reaches() {
+  for (const a of Object.values(actors)) {
+    if (!a.root.visible) continue;
+    for (const [side, r] of Object.entries(a.pose.reach)) if (r && r.w > 0.001) reachIK(a, side, r.to(), r.w);
+  }
+}
+// chain whatever the sets installed (the cutaways hide themselves when the camera is far away)
+const prevBefore = stage.scene.onBeforeRender, prevAfter = stage.scene.onAfterRender;
+stage.scene.onBeforeRender = function (...args) { if (prevBefore) prevBefore.apply(this, args); applyLayers(); };
+stage.scene.onAfterRender = function (...args) { hands.restore(); restorePoses(); if (prevAfter) prevAfter.apply(this, args); };
+
+/* ---------- where the chalk is writing ---------- */
+// writer's stance per line: distance from the board (x), lead along it (dz), stoop (bend)
+const WR = window.__WR = { dist: [0.48, 0.55, 0.55], lead: [0.1, 0.1, 0.1], bend: [0.25, 0, 0], aimX: [-0.3, 0.2, 0.2], aimY: [0.3, -0.3, -0.3], follow: 8 };
+const WRITE = [[27.85, 31.35], [34.3, 36.35], [39.85, 43.0]];   // line i is written between these times (words "something ... legal")
+const writing = { line: -1, k: 0 };
+function writingAt(t) {
+  for (let i = WRITE.length - 1; i >= 0; i--) if (t >= WRITE[i][0] - 0.35 && t < WRITE[i][1] + 0.25) return { line: i, k: clamp((t - WRITE[i][0]) / (WRITE[i][1] - WRITE[i][0]), 0, 1) };
+  return { line: -1, k: 0 };
+}
+// fist offset from the board: chalk sticks out ~6 cm from the fist centre toward the board (-x)
+const chalkTarget = () => {
+  const p = campus.classBoard.tip(Math.max(0, writing.line), writing.k, new V3());
+  // wrist sits behind the chalk (away from the board, -z) and a little below the stroke
+  return p.add(new V3(0.02, -0.035, -0.135)).add(chalkFix);
+};
+const chalkTip = (out) => (chalk.tip ? chalk.tip(out) : chalk.obj.localToWorld(out.set(0, 0.08, 0)));
+
+/* ---------- voice: captions and lip-sync ---------- */
+const LINES = [
+  [null, 0.0, 2.15, ["furious."]],
+  [null, 2.15, 5.5, ["zero"]],
+  [null, 5.6, 8.2, ["marched"]],
+  ["Student", 8.6, 13.7, ["three", "questions"]],
+  ["Student", 13.7, 16.5, ["won't"]],
+  ["Student", 16.5, 20.4, ["20", "bucks."]],
+  ["Professor", 21.6, 24.2, ["deal.", "anything."]],
+  ["Student", 24.4, 26.2, ["three", "things."]],
+  ["Student", 26.2, 32.6, ["no", "sense", "legal."]],
+  ["Student", 32.6, 38.0, ["sense", "illegal."]],
+  ["Student", 38.0, 44.0, ["neither", "nor"]],
+  [null, 44.6, 48.6, ["thinking", "thinking,"]],
+  [null, 48.6, 51.4, ["single"]],
+  ["Professor", 51.7, 54.9, ["fine.", "win."]],
+  ["Professor", 54.9, 56.6, ["20", "bucks."]],
+  [null, 57.3, 60.1, ["knowing"]],
+  [null, 60.1, 62.9, ["smartest"]],
+  ["Professor", 63.3, 65.6, ["explain"]],
+  ["Smart", 65.7, 67.5, ["easy,"]],
+  ["Smart", 67.6, 70.3, ["80"]],
+  ["Smart", 70.3, 72.9, ["20", "-year", "-old"]],
+  ["Smart", 72.9, 78.2, ["legal,", "no", "sense."]],
+  ["Smart", 78.4, 80.4, ["second,"]],
+  ["Smart", 80.4, 83.6, ["boyfriend"]],
+  ["Smart", 83.6, 89.0, ["sense,", "illegal."]],
+  ["Smart", 89.6, 92.0, ["third,"]],
+  ["Smart", 92.0, 95.0, ["boyfriend", "20", "bucks."]],
+  ["Smart", 95.9, 102, ["that", "no", "sense,", "not", "legal."]]
+];
+const subtitles = [];
+LINES.forEach(([who, a, b, strong], i) => {
+  const ws = WORDS.filter((w) => w.s >= a && w.s < b);
+  if (!ws.length) return;
+  const next = LINES[i + 1] ? LINES[i + 1][1] : 999;
+  subtitles.push({
+    who, t0: ws[0].s - 0.04, t1: Math.min(ws[ws.length - 1].e + 0.4, next - 0.02), times: ws.map((w) => w.s - 0.04),
+    text: ws.map((w) => (strong.includes(w.w.toLowerCase()) ? "*" + w.w + "*" : w.w)).join(" ")
+  });
+});
+const loud = (t) => {
+  const i = Math.max(0, Math.min(ENV.db.length - 1, Math.round(t * ENV.fps)));
+  return clamp((Math.max(ENV.db[i], ENV.db[Math.min(ENV.db.length - 1, i + 1)]) + 40) / 24, 0, 1);
+};
+// who is talking when (includes the non-word laugh and gasp)
+const VOICE = [["stud", 8.6, 20.2], ["prof", 20.7, 23.4], ["stud", 24.4, 43.7], ["prof", 51.8, 56.2], ["prof", 63.4, 65.4], ["smart", 65.8, 94.6], ["prof", 95.35, 95.85], ["smart", 95.9, 100.95]];
+const LAUGHS = [["prof", 20.7, 21.8], ["smart", 95.95, 98.6]];
+const DURATION = 103.6;
+
+/* ---------- positions (classroom, world coordinates) ---------- */
+const BZ = 21.93;                                   // chalkboard surface on the front wall (faces -z, toward the class)
+const BOARD = campus.classBoard;
+const PROF_DESK = SP.profStand || [5.0, 20.75];      // behind his desk, facing the class
+const S_DESK = [5.0, 19.2];                        // the student, across the desk from him
+const P_HAND = [6.05, 19.2];                       // the professor comes round the desk to pay
+const HERO_SEAT = [SP.heroDesk[0], SP.heroDesk[1] - 0.55];
+const BSTAND = [3.62, 21.18];
+const TRAY = SP.classChalkTray ? new V3(...SP.classChalkTray) : new V3(3.5, 0.88, 21.86);
+const BOARD_PT = [2.6, 21.9];
+// the professor / smartest-student conversation keeps its tuned staging, rotated into the space in front of the desk
+const CR = 0.4297, Cc = Math.cos(CR), Cs = Math.sin(CR), COFF = [3.961, 19.01];
+const O = (x, z) => [x * Cc + z * Cs + COFF[0], -x * Cs + z * Cc + COFF[1]];
+const OC = (q) => { const a = O(q[0], q[2]), b = O(q[3], q[5]); return [a[0], q[1], a[1], b[0], q[4], b[1], q[6]]; };
+const OP = (x, y, z, look, fov) => { const a = O(x, z); return [a[0], y, a[1], look[0], look[1], look[2], fov]; };
+const PROF_TALK = O(-0.15, -0.3), SMART_SPOT = O(1.05, 0.25);
+const PH = O(-0.02, -0.28), PROF_HEAD = [PH[0], 1.46, PH[1]], PROF_HEAD2 = [PH[0], 1.5, PH[1]];
+const SMART_HEAD = [SMART_SPOT[0], 1.55, SMART_SPOT[1]];
+const HOUSE = cut.house, WED = cut.wedding;
+
+function setup(a) {
+  campus.setDoor(0); campus.setDaylight(0); campus.setClock(14.0); campus.board.erase(); BOARD.erase();
+  HOUSE.setDoor(0); WED.confetti(0);
+  for (const h of ALL_HOLDS) h.on = false; BILL_FLAT = BILL_SHOW = false; billS.obj.scale.setScalar(1);
+  deskPaper.visible = true; slapPaper.visible = false; chalkFix.set(0, 0, 0);
+  slapPaper.position.set(S_DESK[0] - 0.07, (SP.teacherDeskTopY ?? 0.76) + 0.0015, 19.68); slapPaper.rotation.y = 0;
+  for (const x of Object.values(a)) { x.pose.sit = x.pose.sitT = 0; x.pose.bend = x.pose.bendT = 0; x.pose.reach = {}; }
+  a.stud.place(HERO_SEAT[0], HERO_SEAT[1], 0); a.stud.pose.sit = a.stud.pose.sitT = 1;
+  a.stud.set({ lookPitch: 0.55, lean: 0.08 });
+  a.prof.place(PROF_DESK[0], PROF_DESK[1], Math.PI); a.prof.set({ lean: 0.05, lookPitch: 0.2 });
+  X.forEach((k, i) => { const q = seats[i]; a[k].place(q.x, q.z, q.ry ?? 0); a[k].root.visible = true; a[k].set({ lookPitch: 0.4 + ((i * 5) % 3) * 0.1, tilt: ((i * 3) % 5 - 2) * 0.06, lean: 0 }); });
+  a.smart.place(SMART_SEAT.x, SMART_SEAT.z, 0); a.smart.root.visible = true; a.smart.pose.sit = a.smart.pose.sitT = 1; a.smart.set({ lookPitch: 0.35 });
+  a.bride.place(WED.bride[0], WED.bride[1], 0); a.bride.root.visible = false;
+  a.wife.place(HOUSE.doorIn[0] + 0.5, HOUSE.doorIn[1] - 0.6, 0); a.wife.root.visible = false;
+  a.p0.place(5.55, 4.2, -Math.PI / 2); a.p0.root.visible = false;
+  a.p1.place(4.3, -4.5, 0); a.p1.root.visible = false;
+}
+
+/* ---------- acting ---------- */
+const cues = [];
+const at = (t, run) => cues.push({ t, run });
+const reach = (a, side, to, w = 1) => { a.pose.reach[side] = { to: typeof to === "function" ? to : () => to.clone(), w: 0, wT: w }; };
+const release = (a, side) => { if (a.pose.reach[side]) a.pose.reach[side].wT = 0; };
+
+// back in his seat, smug (used after the cutaways)
+const seatStud = (a) => {
+  a.stud.move = null; a.stud.root.visible = true; a.stud.place(HERO_SEAT[0], HERO_SEAT[1], 0);
+  a.stud.pose.sit = a.stud.pose.sitT = 1; a.stud.pose.reach = {}; a.stud.pose.bend = a.stud.pose.bendT = 0;
+  a.stud.gesture(null, { side: "both", rate: 40 }); a.stud.set({ smile: 1, lean: -0.1, lookPitch: 0.05, tilt: 0.15 }); a.stud.lookAt(a.prof);
+};
+const lineStart = (i) => { const q = BOARD.tip(i, 0, new V3()); return [q.x + WR.lead[i], BZ - WR.dist[i]]; };
+
+// ===== CLASSROOM: the red zero =====
+at(0.0, (a) => { a.stud.set({ lookPitch: 0.6, lean: 0.08 }); });
+at(1.12, (a) => { deskPaper.visible = false; paperUp.on = true; a.stud.gesture("present", { side: "R", rate: 40 }); a.stud.set({ lookPitch: 0.3, lean: 0.05, gasp: 0.3 }); });
+at(1.6, (a) => { a.stud.set({ shake: 0.45, gasp: 0 }); });
+at(2.2, (a) => { a.stud.set({ shake: 0 }); });
+// the professor at his desk at the front, pleased with himself
+at(2.25, (a) => { a.prof.set({ lookPitch: 0.05, smile: 1, tilt: 0.15 }); a.prof.lookAt([HERO_SEAT[0], HERO_SEAT[1]]); });
+at(2.9, (a) => { a.prof.gesture("halfRaise", { side: "R", rate: 5 }); });
+at(3.5, (a) => { a.prof.gesture(null, { side: "R", rate: 4 }); });
+// "zero on his law exam" - he shoots up out of his chair, the class turns
+at(3.9, (a) => { a.stud.pose.sitT = 0; a.stud.set({ lookPitch: -0.05, lean: 0.3, gasp: 0.2 }); a.stud.gesture("pointOut", { side: "L", rate: 7, wobble: 0.6 }); });
+at(4.05, (a) => { X.forEach((k) => a[k].lookAt(a.stud, -0.15)); a.smart.lookAt(a.stud, -0.1); });
+at(3.95, (a) => { a.stud.moveTo(SP.heroStand[0], SP.heroStand[1], 0.45, { clip: "Walk", turn: false, speed: 0.6 }); });
+at(4.6, (a) => { a.stud.gesture(null, { side: "L", rate: 5 }); a.stud.moveTo(4.72, SP.heroDesk[1] - 0.45, 0.5, { clip: "Walk" }); });
+// "so he marched straight into the professor's office" - straight up the aisle to the front desk
+at(5.1, (a) => { a.stud.moveTo(4.72, 18.3, 2.5, { clip: "Walk", speed: 1.5 }); a.stud.set({ lean: 0.3, lookPitch: 0 }); });
+at(5.3, (a) => { paperUp.on = false; paper.on = true; a.stud.gesture(null, { side: "R", rate: 40 }); });   // camera cut: page now hangs at his side for the march
+at(5.3, (a) => { a.prof.lookAt(a.stud); a.prof.set({ smile: 0.3, tilt: 0.05, lookPitch: 0 }); });
+at(7.6, (a) => { a.stud.moveTo(S_DESK[0], S_DESK[1], 0.6, { clip: "Walk", face: [PROF_DESK[0], PROF_DESK[1]] }); a.stud.gesture("pointOut", { side: "L", rate: 8 }); a.prof.set({ gasp: 0.5, smile: 0 }); });
+at(8.27, (a) => { a.stud.gesture(null, { side: "L", rate: 6 }); a.prof.set({ gasp: 0, tilt: 0.1 }); });
+// ===== the bet, across his desk, in front of everyone =====
+at(8.72, (a) => { a.stud.set({ lean: 0.2, smile: 0.4 }); a.stud.gesture("pointOut", { side: "L", rate: 6, wobble: 0.5 }); });
+at(9.25, (a) => { a.stud.gesture(null, { side: "L", rate: 5 }); a.stud.gesture(null, { side: "R", rate: 6 }); });
+// "bet" - he slaps the exam paper down on the desk
+at(9.7, (a) => { a.stud.pose.bendT = 0.62; reach(a.stud, "R", () => new V3(S_DESK[0] - 0.07, 0.8, 19.6)); });
+at(10.06, () => { paper.on = false; slapPaper.visible = true; });
+at(10.35, (a) => { a.stud.pose.bendT = 0.12; release(a.stud, "R"); a.stud.set({ smile: 1, tilt: -0.15 }); });
+at(10.7, (a) => { a.stud.gesture("pointOut", { side: "R", rate: 6, wobble: 0.5 }); });
+at(10.85, (a) => { a.stud.gesture("halfRaise", { side: "L", rate: 8 }); hands.count(a.stud, "L", 3); });
+at(11.05, (a) => { a.stud.gesture(null, { side: "R", rate: 6 }); });   // "three questions": three fingers
+at(12.2, (a) => { hands.count(a.stud, "L", null); a.stud.gesture(null, { side: "L", rate: 5 }); a.stud.gesture("spread", { side: "both", rate: 5, wobble: 0.8 }); });
+at(13.3, (a) => { a.prof.set({ tilt: 0.25, lookPitch: -0.05, smile: 0.5, lean: -0.05 }); a.prof.gesture("chin", { side: "R", rate: 4 }); });
+at(13.8, (a) => { a.stud.gesture(null, { side: "both", rate: 4 }); a.stud.gesture("pointOut", { side: "R", rate: 6, wobble: 0.5 }); });
+at(15.2, (a) => { a.stud.gesture(null, { side: "R", rate: 4 }); });
+// "you owe me 20 bucks" - both hands on the desk, leaning in
+at(16.5, (a) => { a.stud.pose.bendT = 0.6; reach(a.stud, "R", () => new V3(S_DESK[0] - 0.27, 0.8, 19.58)); reach(a.stud, "L", () => new V3(S_DESK[0] + 0.27, 0.8, 19.58)); a.stud.set({ smile: 0.8, lookPitch: -0.12 }); });
+at(19.95, (a) => { release(a.stud, "R"); release(a.stud, "L"); a.stud.pose.bendT = 0; a.stud.set({ lookPitch: 0 }); a.stud.gesture("hips", { side: "both", rate: 5 }); });
+at(16.9, (a) => { a.prof.gesture(null, { side: "R", rate: 4 }); a.prof.set({ smile: 0.2, tilt: 0.1 }); });
+// the professor laughs (one hand on his belly, the other pointing at him), then "Deal!"
+at(20.7, (a) => { a.prof.set({ lean: -0.25, lookPitch: -0.5 }); a.prof.gesture("belly", { side: "R", rate: 6 }); a.prof.gesture("spread", { side: "L", rate: 6, wobble: 0.4 }); X.forEach((k, i) => { if (i % 3 === 0) a[k].set({ tilt: 0.2 }); }); });
+at(21.8, (a) => { a.prof.set({ lean: 0.1, lookPitch: 0, smile: 1 }); a.prof.gesture(null, { side: "both", rate: 5 }); a.prof.gesture("spread", { side: "both", rate: 5, wobble: 0.6 }); });
+at(23.2, (a) => { a.prof.gesture(null, { side: "both", rate: 4 }); a.prof.gesture("chin", { side: "R", rate: 4 }); a.prof.set({ smile: 0.6 }); });
+// "Tell me three things." - round the end of the desk to the board, picks up the chalk
+at(23.6, (a) => { a.stud.gesture(null, { side: "both", rate: 5 }); a.stud.moveTo(3.4, 19.3, 0.9, { clip: "Walk" }); a.prof.lookAt(a.stud); });
+at(24.5, (a) => { a.stud.moveTo(BSTAND[0], BSTAND[1], 0.8, { clip: "Walk", face: [BSTAND[0], 24] }); a.prof.turnToward(3.4, 21.6, 3); });
+at(24.6, (a) => { a.stud.lookAt(a.prof); a.stud.set({ smile: 1 }); a.stud.gesture("halfRaise", { side: "L", rate: 8 }); hands.count(a.stud, "L", 3); });
+at(25.2, (a) => { a.stud.gesture(null, { side: "L", rate: 6 }); hands.count(a.stud, "L", null); });
+at(25.3, (a) => { a.stud.lookAt(null); a.stud.set({ lookPitch: 0.35 }); a.stud.pose.bendT = 0.3; reach(a.stud, "R", () => TRAY.clone().add(new V3(0.03, 0.035, -0.05))); });
+at(25.82, (a) => { chalk.on = true; release(a.stud, "R"); a.stud.pose.bendT = 0; a.stud.set({ lookPitch: 0.1 }); a.stud.gesture("halfRaise", { side: "L", rate: 6 }); hands.count(a.stud, "L", 1); });   // "One," - one finger
+// before each line he side-steps to where it starts, then puts the chalk on the board
+at(26.75, (a) => { const [x, z] = lineStart(0); a.stud.moveTo(x, z, 0.55, { clip: "Walk", turn: false, speed: 0.6 }); a.stud.gesture(null, { side: "L", rate: 5 }); hands.count(a.stud, "L", null); });
+at(27.35, (a) => { a.stud.gesture(null, { side: "R", rate: 5 }); reach(a.stud, "R", chalkTarget); });
+at(33.2, (a) => { const [x, z] = lineStart(1); a.stud.moveTo(x, z, 0.6, { clip: "Walk", turn: false, speed: 0.6 }); });
+at(38.95, (a) => { const [x, z] = lineStart(2); a.stud.moveTo(x, z, 0.6, { clip: "Walk", turn: false, speed: 0.6 }); });
+at(31.45, (a) => { release(a.stud, "R"); a.stud.lookAt(a.prof); a.stud.set({ smile: 1, tilt: 0.15 }); a.stud.gesture("halfRaise", { side: "L", rate: 6 }); hands.count(a.stud, "L", 2); });
+at(33.85, (a) => { hands.count(a.stud, "L", null); a.stud.gesture(null, { side: "L", rate: 5 }); a.stud.lookAt(null); a.stud.set({ tilt: 0 }); reach(a.stud, "R", chalkTarget); });
+at(36.45, (a) => { release(a.stud, "R"); a.stud.lookAt(a.prof); a.stud.set({ smile: 1, tilt: -0.1 }); });
+at(38.3, (a) => { a.stud.gesture("halfRaise", { side: "L", rate: 6 }); hands.count(a.stud, "L", 3); });
+at(39.55, (a) => { hands.count(a.stud, "L", null); a.stud.gesture(null, { side: "L", rate: 5 }); a.stud.lookAt(null); reach(a.stud, "R", chalkTarget); });
+// done: he steps aside so the whole board reads, and turns to the professor
+at(43.1, (a) => { release(a.stud, "R"); a.stud.moveTo(3.62, 21.12, 0.55, { clip: "Walk", face: [PROF_DESK[0], PROF_DESK[1]] }); a.stud.lookAt(a.prof); a.stud.set({ smile: 1, tilt: 0.2 }); });
+// professor's face during the questions: amused -> puzzled -> lost
+at(28.6, (a) => { a.prof.lookAt(BOARD_PT, -0.08); a.prof.set({ smile: 0.3 }); });
+at(31.5, (a) => { a.prof.set({ smile: 0, tilt: -0.2 }); });
+at(35.0, (a) => { a.prof.gesture(null, { side: "R", rate: 4 }); a.prof.gesture("chin", { side: "R", rate: 4 }); a.prof.set({ tilt: 0.25, lean: 0.2 }); });
+at(37.0, (a) => { a.prof.gesture(null, { side: "L", rate: 4 }); a.prof.set({ tilt: 0, lean: 0.25 }); });
+at(41.0, (a) => { a.prof.set({ gasp: 0.25, lean: 0.3 }); a.prof.gesture("chin", { side: "R", rate: 4 }); });
+// ===== thinking time-lapse: the clock races, the sun goes down, the class gets bored =====
+const PACE = [[6.3, 21.32], [4.0, 21.32]];
+at(44.75, (a) => { chalk.on = false; a.stud.moveTo(3.3, 20.0, 1.3, { clip: "Walk", face: [PROF_DESK[0], PROF_DESK[1]] }); a.stud.set({ smile: 0.7 }); });
+at(46.35, (a) => { a.stud.gesture("armsCross", { side: "both", rate: 4 }); a.stud.set({ smile: 0.7, lean: -0.05, tilt: 0.1 }); });
+at(44.9, (a) => { a.prof.gesture(null, { side: "R", rate: 4 }); a.prof.set({ gasp: 0 }); a.prof.lookAt(null, 0.3); a.prof.moveTo(PACE[0][0], PACE[0][1], 1.15, { clip: "Walk", speed: 1.4 }); a.prof.gesture("chin", { side: "R", rate: 3 }); });
+[46.05, 47.2, 48.3, 49.4].forEach((t, i) => at(t, (a) => { const q = PACE[(i + 1) % 2]; a.prof.moveTo(q[0], q[1], 1.08, { clip: "Walk", speed: 1.5 }); if (i === 1) { a.prof.gesture(null, { side: "R", rate: 4 }); a.prof.gesture("facepalm", { side: "L", rate: 5 }); } if (i === 3) a.prof.gesture(null, { side: "L", rate: 4 }); }));
+at(46.4, (a) => { X.forEach((k, i) => a[k].set(i % 2 ? { lean: 0.45, lookPitch: 0.85, tilt: 0.3 } : { lean: -0.1, lookPitch: -0.3, tilt: -0.25 })); a.smart.set({ lookPitch: 0.7, lean: 0.3 }); });
+at(47.4, (a) => { a.stud.lookAt([5.0, 21.9], -0.5); });   // checks the clock, bored
+at(48.6, (a) => { a.stud.lookAt(a.prof); a.stud.gesture(null, { side: "both", rate: 4 }); a.stud.gesture("hips", { side: "both", rate: 4 }); });
+at(50.5, (a) => { a.prof.turnToward(3.3, 20.0, 4); a.prof.set({ lean: 0.35, lookPitch: 0.4 }); a.prof.gesture("facepalm", { side: "R", rate: 4 }); X.forEach((k) => { a[k].set({ lean: 0, lookPitch: 0.1, tilt: 0 }); a[k].lookAt(a.prof); }); a.smart.set({ lookPitch: 0.1, lean: 0 }); });
+at(50.9, (a) => { a.stud.gesture(null, { side: "both", rate: 4 }); a.stud.moveTo(3.45, 19.25, 0.6, { clip: "Walk" }); });
+at(51.5, (a) => { a.stud.moveTo(S_DESK[0], S_DESK[1], 0.7, { clip: "Walk", face: [P_HAND[0], P_HAND[1]] }); });
+// "Ah... fine. You win." - round the desk, wallet out
+at(51.95, (a) => { a.prof.gesture(null, { side: "R", rate: 4 }); a.prof.set({ lean: 0.2, lookPitch: 0, shake: 0.25 }); });
+at(52.45, (a) => { a.prof.set({ shake: 0 }); a.prof.moveTo(6.65, 20.75, 0.45, { clip: "Walk" }); });
+at(52.9, (a) => { a.prof.moveTo(6.65, 19.2, 0.95, { clip: "Walk" }); });
+at(53.85, (a) => { a.prof.moveTo(P_HAND[0], P_HAND[1], 0.45, { clip: "Walk", face: [S_DESK[0], S_DESK[1]] }); });
+at(54.05, (a) => { a.prof.gesture("pocket", { side: "L", rate: 7 }); a.stud.lookAt(a.prof); a.stud.set({ smile: 1 }); });
+at(54.45, (a) => { wallet.on = true; a.prof.gesture("wallet", { side: "L", rate: 6 }); a.prof.lookAt(null, 0.5); });
+at(54.75, (a) => { a.prof.gesture("grab", { side: "R", rate: 9 }); });
+at(55.05, (a) => { billP.on = true; a.prof.gesture("pocket", { side: "L", rate: 7 }); });
+at(55.3, (a) => { wallet.on = false; a.prof.gesture(null, { side: "L", rate: 5 }); a.prof.lookAt(a.stud, 0); reach(a.prof, "R", () => HANDOFF.clone().add(new V3(0.07, -0.02, 0))); });
+at(55.5, (a) => { take.on = true; reach(a.stud, "R", () => HANDOFF.clone().add(new V3(-0.16, -0.02, 0.0)).add(handFix)); });
+at(55.92, (a) => { BILL_FLAT = true; take.on = false; billP.on = false; billS.on = true; release(a.prof, "R"); a.prof.set({ smile: 0, lean: 0.25 }); });
+// he strolls back to his seat waving the money, everyone watching
+at(56.2, (a) => { BILL_FLAT = false; release(a.stud, "R"); a.stud.gesture("halfRaise", { side: "R", rate: 6, wobble: 0.35 }); a.stud.set({ smile: 1, tilt: 0.2 }); });
+at(56.45, (a) => { a.stud.moveTo(4.72, 18.3, 0.75, { clip: "Walk" }); a.prof.lookAt(a.stud); X.forEach((k) => a[k].lookAt(a.stud, -0.1)); a.smart.lookAt(a.stud, -0.1); });
+at(57.2, (a) => { a.stud.moveTo(4.72, SP.heroDesk[1] - 0.45, 1.9, { clip: "Walk", speed: 1.3 }); });
+at(59.1, (a) => { a.stud.moveTo(HERO_SEAT[0], HERO_SEAT[1], 0.55, { clip: "Walk", face: [HERO_SEAT[0], 30] }); });
+at(59.7, (a) => { a.stud.pose.sitT = 1; a.stud.set({ smile: 1, lean: -0.15, tilt: 0.2 }); a.stud.lookAt(a.prof); });
+at(60.05, (a) => { a.stud.gesture("halfRaise", { side: "R", rate: 5, wobble: 0.35 }); });
+at(60.75, (a) => { a.stud.gesture("pocket", { side: "R", rate: 7 }); });
+at(61.05, (a) => { billS.on = false; a.stud.gesture(null, { side: "R", rate: 5 }); });
+// ===== he can't stand not knowing: he calls the smartest student in the class up to the front =====
+at(57.6, (a) => { a.prof.turnToward(BOARD_PT[0], BOARD_PT[1], 3); a.prof.lookAt(BOARD_PT, -0.1); a.prof.set({ lean: 0.2, smile: 0 }); a.prof.gesture("chin", { side: "R", rate: 4 }); });
+at(59.5, (a) => { a.prof.gesture(null, { side: "R", rate: 5 }); a.prof.turnToward(5.0, 15, 4); a.prof.lookAt([4.5, 15], 0.1); X.forEach((k) => a[k].lookAt(a.prof)); });
+at(60.35, (a) => { a.prof.lookAt(a.smart, 0.1); a.prof.gesture("pointOut", { side: "R", rate: 6 }); X.forEach((k) => a[k].lookAt(a.smart)); });
+at(60.7, (a) => { a.smart.lookAt(a.prof); a.smart.set({ smile: 1, lookPitch: 0, lean: 0 }); });
+at(60.9, (a) => { a.prof.gesture("wave", { side: "R", rate: 6, wobble: 1.6 }); a.prof.set({ lean: 0.2 }); });
+at(61.2, (a) => { a.smart.pose.sitT = 0; a.smart.moveTo(4.75, SMART_SEAT.z + 0.05, 0.6, { clip: "Walk", turn: false, speed: 0.7 }); });
+at(61.7, (a) => { a.prof.gesture(null, { side: "R", rate: 5 }); a.prof.moveTo(PROF_TALK[0], PROF_TALK[1], 1.45, { clip: "Walk", face: SMART_SPOT }); });
+at(61.85, (a) => { a.smart.moveTo(4.75, 18.35, 0.8, { clip: "Walk" }); });
+at(62.7, (a) => { a.smart.moveTo(SMART_SPOT[0], SMART_SPOT[1], 0.55, { clip: "Walk", face: PROF_TALK }); X.forEach((k) => a[k].lookAt(null)); });
+at(63.6, (a) => { a.prof.lookAt(a.smart); a.prof.gesture("present", { side: "R", rate: 5 }); });
+at(64.6, (a) => { a.prof.gesture(null, { side: "R", rate: 4 }); a.prof.gesture("spread", { side: "both", rate: 5, wobble: 0.5 }); });
+at(65.4, (a) => { a.prof.gesture(null, { side: "both", rate: 4 }); });
+// "Oh, that's easy, Professor!"
+at(65.95, (a) => { a.smart.lookAt(a.prof); a.smart.set({ smile: 1, tilt: 0.15 }); a.smart.gesture("present", { side: "L", rate: 6 }); });
+at(66.8, (a) => { a.smart.gesture(null, { side: "L", rate: 4 }); a.smart.lookAt(BOARD_PT); a.smart.set({ nod: 0.3 }); a.smart.gesture("pointOut", { side: "R", rate: 5 }); });
+at(67.6, (a) => { a.smart.set({ nod: 0 }); a.smart.gesture(null, { side: "R", rate: 4 }); a.smart.lookAt(a.prof); a.smart.gesture("spread", { side: "both", rate: 5, wobble: 0.4 }); });
+// ===== WEDDING cutaway (68.7â€“72.9) =====
+at(68.7, (a) => {
+  for (const k of ["prof", "smart"]) a[k].move = null;
+  a.prof.place(WED.groom[0], WED.groom[1], 0); a.prof.lookAt(null); a.prof.set({ lean: 0.32, smile: 1, lookPitch: 0, tilt: 0 }); cane.on = true; books.on = false;
+  a.prof.gesture("grab", { side: "R", rate: 40 }); a.prof.gesture(null, { side: "L", rate: 40 });
+  a.bride.root.visible = true; a.bride.place(WED.bride[0], WED.bride[1], 0); bouquet.on = true; a.bride.gesture("present", { side: "L", rate: 40 }); a.bride.set({ smile: 1, tilt: -0.15 });
+  a.smart.root.visible = false;
+});
+at(69.3, (a) => { a.prof.set({ nod: 0.3 }); });
+at(70.0, (a) => { a.prof.set({ nod: 0, lean: 0.12, tilt: 0.25, smile: 1 }); a.prof.lookAt(a.bride); });
+at(71.4, (a) => { a.bride.gesture("wave", { side: "R", rate: 6, wobble: 1.2 }); a.bride.lookAt(null); });
+at(71.95, (a) => { a.prof.set({ smile: 1, tilt: 0.3 }); });
+// ===== back in the office =====
+at(72.9, (a) => {
+  a.bride.root.visible = false; bouquet.on = false; cane.on = false;
+  a.prof.place(PROF_TALK[0], PROF_TALK[1], Math.atan2(SMART_SPOT[0] - PROF_TALK[0], SMART_SPOT[1] - PROF_TALK[1])); a.prof.gesture(null, { side: "both", rate: 40 }); a.prof.set({ lean: 0.15, smile: 0, tilt: 0, nod: 0 }); a.prof.lookAt(null);
+  a.smart.root.visible = true; a.smart.place(SMART_SPOT[0], SMART_SPOT[1], Math.atan2(PROF_TALK[0] - SMART_SPOT[0], PROF_TALK[1] - SMART_SPOT[1]));
+  a.smart.lookAt(BOARD_PT); a.smart.gesture("pointOut", { side: "R", rate: 40 });
+});
+at(73.4, (a) => { a.smart.gesture("pointOut", { side: "R", rate: 5, wobble: 0.3 }); });
+at(74.3, (a) => { a.smart.gesture(null, { side: "R", rate: 4 }); a.smart.lookAt(a.prof); a.smart.set({ smile: 1 }); a.smart.gesture("spread", { side: "both", rate: 5, wobble: 0.5 }); });
+at(75.3, (a) => { a.prof.set({ lean: -0.15, tilt: -0.2, gasp: 0.3 }); a.prof.lookAt(a.smart); });
+at(76.5, (a) => { a.prof.set({ gasp: 0, shake: 0.2 }); a.smart.gesture(null, { side: "both", rate: 4 }); });
+at(77.6, (a) => { a.prof.set({ shake: 0 }); });
+// ===== HOUSE cutaway #1 (78.6â€“83.3): the wife lets the boyfriend in (seen from behind) =====
+at(78.6, (a) => {
+  a.prof.root.visible = false; a.smart.root.visible = false;
+  a.stud.root.visible = true; billS.on = false; a.stud.pose.sit = a.stud.pose.sitT = 0; a.stud.pose.bend = a.stud.pose.bendT = 0; a.stud.pose.reach = {}; a.stud.place(HOUSE.pathStart[0], HOUSE.pathStart[1] - 1.6, Math.PI); a.stud.moveTo(HOUSE.doorStep[0], HOUSE.doorStep[1] + 0.2, 2.5, { clip: "Walk" }); a.stud.set({ smile: 1, lean: 0, lookPitch: 0, tilt: 0 }); a.stud.gesture(null, { side: "both", rate: 40 });
+  a.wife.root.visible = true; a.wife.place(HOUSE.doorIn[0], HOUSE.doorIn[1] - 0.15, 0); a.wife.set({ smile: 0.6 });
+});
+at(79.15, () => {});
+at(80.25, (a) => { a.wife.moveTo(HOUSE.doorIn[0], HOUSE.doorIn[1] + 0.95, 0.6, { clip: "Walk", face: [HOUSE.doorStep[0], 3] }); a.wife.set({ smile: 1 }); });
+at(81.05, (a) => { a.stud.gesture("hug", { side: "both", rate: 6 }); a.wife.gesture("hug", { side: "both", rate: 6 }); a.wife.set({ tilt: 0.25 }); });
+// both step well inside, out of the door's swing (hinge at 99.5,-2.1, radius ~1 m), before it closes
+at(81.9, (a) => { a.wife.gesture(null, { side: "both", rate: 5 }); a.wife.moveTo(100.6, -3.1, 0.7, { clip: "Walk", turn: true }); a.stud.gesture(null, { side: "both", rate: 5 }); });
+at(82.08, (a) => { a.stud.moveTo(100.05, -3.55, 0.66, { clip: "Walk" }); });
+// ===== office again =====
+at(83.3, (a) => {
+  a.wife.move = null; a.wife.root.visible = false; seatStud(a);
+  a.prof.root.visible = true; a.smart.root.visible = true;
+  a.smart.set({ smile: 0.4, tilt: 0.25 }); a.smart.lookAt(a.prof); a.smart.gesture("shrug", { side: "both", rate: 5 });
+  a.prof.set({ lean: 0.1, smile: 0, gasp: 0.15, tilt: 0.1 }); a.prof.lookAt(a.smart);
+});
+at(85.1, (a) => { a.smart.gesture(null, { side: "both", rate: 4 }); a.smart.gesture("pointOut", { side: "R", rate: 5 }); a.smart.lookAt(BOARD_PT); });
+at(86.4, (a) => { a.smart.gesture(null, { side: "R", rate: 4 }); a.smart.lookAt(a.prof); a.smart.set({ tilt: -0.2, smile: 0.2 }); a.smart.gesture("timid", { side: "both", rate: 4 }); });
+at(87.0, (a) => { a.prof.set({ gasp: 0, lean: 0.25, tilt: -0.15 }); a.prof.gesture("chin", { side: "R", rate: 4 }); });
+// "Thirdâ€¦ on top of all thatâ€¦" â€” trying not to laugh
+at(89.7, (a) => { a.smart.gesture(null, { side: "both", rate: 5 }); a.smart.gesture("halfRaise", { side: "R", rate: 6 }); a.smart.set({ smile: 1, tilt: 0.2 }); a.prof.gesture(null, { side: "R", rate: 4 }); });
+at(91.0, (a) => { a.smart.gesture(null, { side: "R", rate: 5 }); a.smart.gesture("belly", { side: "L", rate: 5 }); a.smart.gesture("point", { side: "R", rate: 6, wobble: 0.4 }); });
+// ===== HOUSE cutaway #2 (92.05â€“94.45): the boyfriend turns round â€” it's HIM =====
+at(92.05, (a) => {
+  a.prof.root.visible = false; a.smart.root.visible = false; a.smart.gesture(null, { side: "both", rate: 40 });
+  a.stud.root.visible = true; a.stud.pose.sit = a.stud.pose.sitT = 0; a.stud.pose.bend = a.stud.pose.bendT = 0; a.stud.pose.reach = {}; a.stud.place(HOUSE.porchRight[0], HOUSE.porchRight[1], Math.PI); a.stud.set({ smile: 1, lean: 0, lookPitch: 0, tilt: 0 }); a.stud.gesture(null, { side: "both", rate: 40 }); billS.on = true; a.stud.gesture("grab", { side: "R", rate: 40 });
+  a.wife.root.visible = true; a.wife.place(HOUSE.porchRight[0] - 0.88, HOUSE.porchRight[1] - 0.05, Math.PI); a.wife.set({ smile: 1 }); a.wife.gesture(null, { side: "both", rate: 40 });
+  HOUSE.setDoor(0);
+});
+at(92.55, (a) => { a.wife.lookAt(a.stud); });
+at(93.15, (a) => { a.stud.turnToward(HOUSE.porchRight[0] - 0.2, 4, 6.5); a.stud.set({ smile: 1, tilt: 0.25 }); });
+// smug: he holds the bill up beside his own face, showing it to the camera
+const REVEAL_CAM = new V3(100.32, 1.62, 1.5), BESIDE_FACE_PT = new V3(100.41, 1.64, -0.74);
+const BESIDE_FACE = () => BESIDE_FACE_PT.clone();
+at(93.35, (a) => { BILL_SHOW = true; billS.obj.scale.setScalar(1.5); a.stud.gesture(null, { side: "R", rate: 8 }); reach(a.stud, "R", BESIDE_FACE); a.stud.lookAt(null, -0.05); });
+at(93.55, (a) => { a.wife.turnToward(HOUSE.porchRight[0] - 0.4, 4, 6); a.wife.lookAt(null); a.wife.gesture("clutch", { side: "both", rate: 6 }); a.wife.set({ tilt: -0.25, gasp: 1 }); });
+// ===== the gasp =====
+at(94.45, (a) => {
+  a.wife.root.visible = false; billS.on = false; BILL_SHOW = false; billS.obj.scale.setScalar(1); seatStud(a);
+  a.prof.root.visible = true; a.smart.root.visible = true; a.prof.set({ gasp: 0.2, lean: 0.1 }); a.prof.lookAt(a.smart);
+  a.smart.set({ smile: 1 }); a.smart.gesture("point", { side: "R", rate: 40 });
+});
+at(95.3, (a) => { a.prof.set({ gasp: 1, lean: -0.3, lookPitch: -0.1 }); });
+at(96.0, (a) => { a.prof.gesture("clutch", { side: "both", rate: 9 }); });   // hands fly to his head on the cut (not across the push-in)
+// "Now THAT makes absolutely no senseâ€¦" â€” the student howls; the professor faints
+at(96.0, (a) => { X.forEach((k) => a[k].lookAt(a.prof)); a.smart.gesture(null, { side: "both", rate: 5 }); a.smart.gesture("belly", { side: "R", rate: 6 }); a.smart.gesture("spread", { side: "L", rate: 6, wobble: 0.4 }); a.smart.set({ lean: -0.2, lookPitch: -0.2 }); });
+at(97.1, (a) => { a.smart.set({ lean: 0.35, lookPitch: 0.15 }); a.smart.gesture("facepalm", { side: "R", rate: 6 }); });
+at(97.9, (a) => { a.smart.gesture(null, { side: "R", rate: 6 }); a.smart.set({ lean: -0.15, lookPitch: -0.25 }); });
+at(98.6, (a) => { a.smart.gesture(null, { side: "both", rate: 5 }); a.smart.gesture("pointOut", { side: "R", rate: 6, wobble: 0.6 }); a.smart.set({ laugh: 0 }); });
+at(99.75, (a) => { a.smart.set({ laugh: 0, gasp: 1, smile: 0, lean: -0.2 }); a.smart.gesture(null, { side: "both", rate: 10 }); a.smart.gesture("spread", { side: "both", rate: 9 }); });
+at(99.55, (a) => { X.forEach((k, i) => { a[k].lookAt(a.prof, 0.2); if (i % 2) a[k].gesture("belly", { side: "R", rate: 6 }); else a[k].gesture("pointOut", { side: "R", rate: 6, wobble: 0.5 }); }); a.stud.set({ smile: 1 }); a.stud.lookAt(a.prof, 0.2); a.stud.gesture("belly", { side: "R", rate: 6 }); });
+at(99.35, (a) => { a.prof.gesture(null, { side: "both", rate: 6 }); a.prof.set({ gasp: 0.6 }); a.prof.play("Death", { loop: false, fade: 0.35, speed: 0.6 }); });
+at(100.3, (a) => { a.smart.lookAt(a.prof, 0.5); });
+const HANDOFF = new V3((S_DESK[0] + P_HAND[0]) / 2, 1.08, S_DESK[1]);
+at(99.7, (a) => { X.forEach((k) => a[k].set({ lean: -0.2, tilt: 0 })); });
+
+function onStep(film) {
+  const t = film.time, A = film.actors, dt = film.dt ?? 1 / 30;
+  hands.restore(); restorePoses();
+  campus.tick(t); cut.tick(t);
+  // locations on screen
+  const where = (t >= 68.7 && t < 72.9) ? "wedding" : ((t >= 78.6 && t < 83.3) || (t >= 92.05 && t < 94.45)) ? "house" : "exam";
+  if (where !== film._where) { film._where = where; if (where === "wedding") WED.focus(); else if (where === "house") HOUSE.focus(); else campus.focus(where); stage.bloom.strength = 0.07; }
+  // time-lapse: the clock races, the sun goes down
+  const lapse = smooth(t, 45.2, 49.6);
+  campus.setClock(14.0 + 5.25 * smooth(t, 44.8, 46.3) + (t > 50.9 ? (t - 50.9) / 3600 : 0));
+  campus.setDaylight(lapse);
+  // board
+  if (t < 26.0) BOARD.erase();
+  for (let i = 0; i < 3; i++) BOARD.write(i, clamp((t - WRITE[i][0]) / (WRITE[i][1] - WRITE[i][0]), 0, 1));
+  Object.assign(writing, writingAt(t));
+  SLAP.k = clamp((t - 9.72) / (10.04 - 9.72), 0, 1);
+  // house door (first visit): opens, they go in, it closes behind them
+  if (t >= 78.6 && t < 83.3) HOUSE.setDoor(t < 79.2 ? 0 : t < 82.75 ? smooth(t, 79.2, 79.95) : 1 - smooth(t, 82.75, 83.3));
+  if (t >= 92.05 && t < 94.45) HOUSE.setDoor(0);
+  // wedding confetti
+  WED.confetti(t >= 71.45 && t < 72.9 ? (t - 71.45) / 1.6 : 0);
+  // eased pose layers
+  for (const a of Object.values(A)) {
+    const p = a.pose;
+    p.sit = ease(p.sit, p.sitT, dt, 9); p.bend = ease(p.bend, p.bendT, dt, 8);
+    for (const r of Object.values(p.reach)) if (r) r.w = ease(r.w, r.wT, dt, 10);
+  }
+  // while writing, the student stands close to the board and steps along it so his writing hand stays near the stroke
+  {
+    const s = A.stud, r = s.pose.reach.R;
+    if (r && r.wT > 0 && writing.line >= 0 && t > 25 && t < 44) {
+      const tip = BOARD.tip(writing.line, writing.k, new V3());
+      const k = Math.min(1, dt * WR.follow);
+      s.root.position.x += (tip.x + WR.lead[writing.line] - s.root.position.x) * k;
+      s.root.position.z += (BZ - WR.dist[writing.line] - s.root.position.z) * k;
+      s.pose.bendT = WR.bend[writing.line];
+      // eyes on the chalk (head up for the top line, never hanging down)
+      s.lookTarget = [tip.x, tip.z]; s.goal.lookPitch = clamp(Math.atan2(1.66 - tip.y, 0.5), -0.25, 0.38);
+    } else if (t > 26.7 && t < 44) s.pose.bendT = 0;
+  }
+  // voices
+  for (const key of ["prof", "stud", "smart"]) {
+    const a = A[key], v = VOICE.find(([k, a0, a1]) => k === key && t >= a0 && t < a1);
+    a.goal.talk = v ? 1 : 0;
+    a.voice = v ? loud(t) : 0;
+    const lg = LAUGHS.find(([k, a0, a1]) => k === key && t >= a0 && t < a1);
+    if (lg) { const fade = 1 - smooth(t, lg[2] - 0.5, lg[2]); a.goal.laugh = fade; a.goal.smile = 1; a.voice = Math.max(a.voice, 0.55 * fade); }
+    else a.goal.laugh = 0;
+  }
+  // the faint: the whole class bursts out laughing (rocking in their seats, out of sync)
+  if (t >= 99.55) {
+    const k = smooth(t, 99.55, 100.05);
+    X.forEach((key, i) => { const a = A[key]; a.goal.lean = k * (0.1 + 0.2 * Math.sin(t * (11 + (i % 4)) + i * 1.7)); a.goal.tilt = k * 0.22 * Math.sin(t * 6.5 + i * 2.3); a.goal.lookPitch = k * (-0.25 + 0.15 * Math.sin(t * 9 + i)); });
+    A.stud.goal.laugh = k; A.stud.goal.smile = 1; A.stud.voice = 0.5 * k; A.stud.goal.lean = k * (-0.1 + 0.18 * Math.sin(t * 12));
+  }
+  // the gasp hold: mouth wide
+  if (t >= 95.3 && t < 96.4) A.prof.voice = Math.max(A.prof.voice, 0.85);
+  // the smart one bounces while laughing
+  if (t >= 96.0 && t < 98.6) { const s = A.smart; s.goal.lean = 0.15 + 0.12 * Math.abs(Math.sin(t * 9)); s.goal.lookPitch = -0.35 + 0.15 * Math.sin(t * 7); }
+  // passers-by don't wander through walls
+  if (A.p1.root.position.z > 9.6) A.p1.root.visible = false;
+}
+
+/* ---------- camera ---------- [x, y, z, lookX, lookY, lookZ, vertical fov] */
+const D = SP.heroDesk, HS = HERO_SEAT;
+// writing shots: from his right, just ahead of the chalk, so the hand and the fresh letters are in frame
+const WCAM = (i, k, fov) => { const q = BOARD.tip(i, k, new V3()); return [q.x + [1.75, 1.35, 1.35][i], q.y + [0.22, 0.02, 0.02][i], BZ - [1.35, 0.8, 0.8][i], q.x - 0.05, q.y - 0.02, BZ - 0.1, fov]; };   // from his left, across the fresh letters: his face in profile, the chalk hand and the text
+const kAt = (i, t) => clamp((t - WRITE[i][0]) / (WRITE[i][1] - WRITE[i][0]), 0, 1);
+const PD = PROF_DESK, SD = S_DESK;
+const shots = [
+  // the red zero
+  { t0: 0, t1: 1.12, from: [D[0] + 0.04, 1.42, D[1] + 0.02, D[0] + 0.02, 0.74, D[1] + 0.05, 34], to: [D[0] + 0.03, 1.22, D[1] + 0.03, D[0] + 0.02, 0.74, D[1] + 0.05, 30], aperture: 0.004, shake: 0.004 },
+  { t0: 1.12, t1: 2.25, from: [HS[0] - 0.55, 1.2, HS[1] + 1.35, HS[0] - 0.1, 1.0, HS[1] + 0.15, 46], to: [HS[0] - 0.5, 1.18, HS[1] + 1.15, HS[0] - 0.1, 1.02, HS[1] + 0.15, 42], focus: "stud", aperture: 0.003 },
+  // over his shoulder: the professor at his desk at the front, smug
+  { t0: 2.25, t1: 3.9, from: [HS[0] - 0.35, 1.25, HS[1] - 0.55, PD[0], 1.5, PD[1], 20], to: [HS[0] - 0.3, 1.3, HS[1] - 0.3, PD[0], 1.52, PD[1], 16], focus: "prof", aperture: 0.003 },
+  // he shoots up, the class turns
+  { t0: 3.9, t1: 5.3, from: [4.7, 0.85, HS[1] + 2.4, HS[0] + 0.3, 1.25, HS[1] - 0.5, 50], to: [4.72, 0.9, HS[1] + 1.95, HS[0] + 0.9, 1.3, HS[1] - 1.6, 50], track: "stud", trackWeight: 0.55, focus: "stud", aperture: 0.002, shake: 0.01 },
+  // marching up the aisle: the camera backs away in front of him, the class behind him
+  { t0: 5.3, t1: 7.4, from: [4.72, 1.5, 16.9, 4.72, 1.45, 14.0, 44], to: [4.72, 1.5, 18.9, 4.72, 1.45, 16.5, 44], track: "stud", trackWeight: 0.7, ease: "linear", focus: "stud", aperture: 0.003, shake: 0.008 },
+  // he arrives at the front desk
+  { t0: 7.4, t1: 8.65, from: [4.45, 1.66, 17.25, 5.0, 1.4, 20.4, 46], to: [4.5, 1.66, 17.5, 5.0, 1.42, 20.4, 44], focus: "prof", aperture: 0.002 },
+  // the bet: over his shoulder onto the professor (class behind the camera), then singles
+  { t0: 8.65, t1: 10.55, from: [6.35, 1.3, 18.95, 4.9, 0.95, 19.6, 44], to: [6.3, 1.28, 19.0, 4.9, 0.95, 19.6, 42], aperture: 0.002 },
+  { t0: 10.55, t1: 13.25, from: [5.6, 1.62, 21.1, SD[0] + 0.12, 1.42, SD[1], 40], to: [5.55, 1.62, 21.0, SD[0] + 0.12, 1.45, SD[1], 37], focus: "stud", aperture: 0.004 },
+  { t0: 13.25, t1: 16.45, from: [4.2, 1.55, 18.95, PD[0], 1.45, PD[1], 34], to: [4.3, 1.55, 19.12, PD[0], 1.47, PD[1], 31], focus: "prof", track: "prof", trackWeight: 0.6, aperture: 0.005 },
+  { t0: 16.45, t1: 18.4, from: [5.6, 1.5, 20.55, 5.0, 1.1, 19.35, 46], to: [5.55, 1.48, 20.45, 5.0, 1.12, 19.35, 42], focus: "stud", aperture: 0.003 },
+  { t0: 18.4, t1: 23.55, from: [4.18, 1.5, 18.95, PD[0], 1.45, PD[1], 36], to: [4.4, 1.52, 19.3, PD[0], 1.5, PD[1], 28], focus: "prof", track: "prof", trackWeight: 0.7, aperture: 0.005 },
+  // round the desk to the chalkboard
+  { t0: 23.55, t1: 25.2, from: [2.35, 1.62, 17.9, 3.7, 1.3, 19.4, 50], to: [2.3, 1.62, 18.1, 3.5, 1.3, 20.6, 50], track: "stud", trackWeight: 0.8, focus: "stud", aperture: 0.002 },
+  // picks the chalk off the tray
+  { t0: 25.2, t1: 27.45, from: [2.0, 1.3, 21.35, 3.55, 1.0, 21.45, 46], to: [1.9, 1.5, 21.2, 3.4, 1.35, 21.5, 48], focus: "stud", aperture: 0.003 },
+  // line 1
+  { t0: 27.45, t1: 29.9, from: WCAM(0, 0, 40), to: WCAM(0, kAt(0, 29.9), 36), ease: "linear", focus: "stud", aperture: 0.002, shake: 0.005 },
+  { t0: 29.9, t1: 31.5, from: [4.2, 1.55, 21.3, PD[0], 1.5, PD[1], 30], to: [4.25, 1.55, 21.2, PD[0], 1.5, PD[1], 27], focus: "prof", track: "prof", trackWeight: 0.6, aperture: 0.005 },
+  { t0: 31.5, t1: 33.95, from: [4.05, 1.62, 20.05, 2.5, 1.58, 21.25, 36], to: [3.9, 1.62, 20.15, 2.7, 1.6, 21.25, 34], focus: "stud", track: "stud", trackWeight: 0.7, aperture: 0.004 },
+  // line 2
+  { t0: 33.95, t1: 36.5, from: WCAM(1, kAt(1, 33.95), 38), to: WCAM(1, 1, 34), ease: "linear", focus: "stud", aperture: 0.002, shake: 0.005 },
+  { t0: 36.5, t1: 39.65, from: [4.25, 1.5, 21.35, PD[0], 1.5, PD[1], 30], to: [4.35, 1.5, 21.25, PD[0], 1.5, PD[1], 25], focus: "prof", track: "prof", trackWeight: 0.6, aperture: 0.005 },
+  // line 3
+  { t0: 39.65, t1: 43.2, from: WCAM(2, 0, 40), to: WCAM(2, 1, 36), ease: "linear", focus: "stud", aperture: 0.002, shake: 0.005 },
+  // the whole board, all three sentences readable
+  { t0: 43.2, t1: 44.7, from: [2.75, 1.55, 19.25, 2.6, 1.5, 21.9, 56], to: [2.75, 1.55, 19.4, 2.6, 1.5, 21.9, 54], aperture: 0.0015 },
+  // time-lapse: the clock races, then the room from the back corner as the sun sets
+  { t0: 44.7, t1: 46.3, from: [4.85, 2.95, 20.6, 5.0, 3.15, 21.97, 24], to: [4.82, 3.0, 20.9, 5.0, 3.15, 21.97, 19], aperture: 0.002, shake: 0.004 },
+  { t0: 46.3, t1: 50.85, from: [9.5, 2.3, 16.4, 4.4, 1.2, 20.7, 58], to: [9.35, 2.25, 16.6, 4.4, 1.2, 20.8, 56], aperture: 0.0012 },
+  // "Ah... fine."
+  { t0: 50.85, t1: 52.5, from: [5.3, 1.55, 20.5, 6.3, 1.5, 21.32, 34], to: [5.4, 1.55, 20.48, 6.3, 1.5, 21.3, 29], focus: "prof", track: "prof", trackWeight: 0.6, aperture: 0.005 },
+  // round the desk, wallet out (seen from the aisle, between the students)
+  { t0: 52.5, t1: 55.2, from: [4.72, 1.65, 16.9, 5.9, 1.2, 19.5, 54], to: [4.72, 1.62, 17.1, 5.5, 1.2, 19.3, 50], track: "prof", trackWeight: 0.4, aperture: 0.002 },
+  // the handover
+  { t0: 55.2, t1: 56.5, from: [5.55, 1.12, 18.3, 5.5, 1.1, 19.2, 44], to: [5.54, 1.12, 18.42, 5.5, 1.1, 19.2, 40], aperture: 0.004 },
+  // back to his seat waving it, from the back of the class
+  { t0: 56.5, t1: 59.35, from: [4.72, 1.6, 12.3, 4.72, 1.4, 15.5, 44], to: [4.72, 1.6, 12.2, 4.6, 1.25, 14.5, 46], track: "stud", trackWeight: 0.7, focus: "stud", aperture: 0.002 },
+  // the professor can't stand it
+  { t0: 59.35, t1: 60.45, from: [5.1, 1.55, 18.3, P_HAND[0], 1.5, P_HAND[1], 32], to: [5.15, 1.55, 18.4, P_HAND[0], 1.5, P_HAND[1], 29], focus: "prof", aperture: 0.004 },
+  // he calls the smartest student up (from behind the desk, over the class)
+  { t0: 60.45, t1: 62.2, from: [5.55, 1.8, 20.5, 5.3, 1.1, 16.6, 50], to: [5.5, 1.78, 20.45, 5.2, 1.1, 16.8, 48], aperture: 0.0015 },
+  { t0: 62.2, t1: 65.5, from: [7.3, 1.6, 19.7, 4.4, 1.35, 18.7, 50], to: [7.2, 1.6, 19.6, 4.4, 1.35, 18.8, 48], aperture: 0.0015 },
+  // "Oh, that's easy, Professor!"
+  { t0: 65.5, t1: 68.7, from: OP(0.15, 1.58, -0.85, SMART_HEAD, 32), to: OP(0.25, 1.58, -0.72, SMART_HEAD, 27), focus: "smart", track: "smart", trackWeight: 0.7, aperture: 0.005 },
+  // WEDDING
+  { t0: 68.7, t1: 70.45, from: [60, 1.5, 5.0, 60, 1.45, -1.4, 40], to: [60, 1.5, 3.7, 60, 1.45, -1.4, 40], aperture: 0.002, shake: 0.004 },
+  { t0: 70.45, t1: 72.9, from: [60.0, 1.55, 2.5, 60.0, 1.4, -1.35, 50], to: [60.0, 1.52, 2.3, 60.0, 1.42, -1.35, 49], aperture: 0.003 },
+  // he points at the board: both of them and the three sentences in one frame
+  { t0: 72.9, t1: 75.3, from: [4.7, 1.8, 14.3, 3.7, 1.45, 21.0, 54], to: [4.7, 1.78, 14.6, 3.7, 1.47, 21.0, 52], aperture: 0.0012 },
+  { t0: 75.3, t1: 78.6, from: OP(0.45, 1.52, 0.6, PROF_HEAD, 28), to: OP(0.4, 1.52, 0.5, PROF_HEAD, 24), focus: "prof", aperture: 0.005 },
+  // HOUSE #1 - from behind, his face never shown
+  { t0: 78.6, t1: 83.3, from: [99.75, 1.75, 5.1, 100.05, 1.4, -2.0, 34], to: [99.7, 1.72, 2.5, 100.1, 1.42, -2.2, 34], aperture: 0.0015, shake: 0.004 },
+  // explaining, the class behind them
+  { t0: 83.3, t1: 86.4, from: OC([-1.45, 1.6, 2.05, 0.45, 1.4, -0.03, 50]), to: OC([-1.35, 1.6, 1.9, 0.45, 1.42, -0.03, 46]), aperture: 0.002 },
+  { t0: 86.4, t1: 89.7, from: OP(0.28, 1.5, 0.75, PROF_HEAD, 30), to: OP(0.22, 1.5, 0.62, PROF_HEAD, 25), focus: "prof", aperture: 0.005 },
+  { t0: 89.7, t1: 92.05, from: OP(0.15, 1.58, -0.85, SMART_HEAD, 32), to: OP(0.25, 1.58, -0.72, SMART_HEAD, 27), focus: "smart", track: "smart", trackWeight: 0.7, aperture: 0.005 },
+  // HOUSE #2 - the turn
+  { t0: 92.05, t1: 94.45, from: [100.3, 1.64, 1.75, 100.24, 1.42, -1.0, 46], to: [100.32, 1.62, 1.5, 100.26, 1.44, -1.0, 43], focus: "stud", aperture: 0.004 },
+  // the gasp: snap push-in
+  { t0: 94.45, t1: 95.25, from: OP(0.22, 1.5, 0.68, PROF_HEAD, 28), to: OP(0.21, 1.5, 0.65, PROF_HEAD, 27), focus: "prof", aperture: 0.005 },
+  { t0: 95.25, t1: 96.0, from: OP(0.21, 1.5, 0.65, PROF_HEAD, 27), to: OP(0.19, 1.5, 0.58, PROF_HEAD2, 23), ease: "out", focus: "prof", aperture: 0.006, shake: 0.02 },
+  // the laugh, then the faint
+  { t0: 96.0, t1: 98.6, from: OP(0.3, 1.5, -0.7, SMART_HEAD, 30), to: OP(0.38, 1.48, -0.6, SMART_HEAD, 25), focus: "smart", track: "smart", trackWeight: 0.7, aperture: 0.004, shake: 0.008 },
+  { t0: 98.6, t1: 99.8, from: OC([0.55, 1.75, 1.95, -0.45, 1.0, -0.5, 48]), to: OC([0.5, 1.8, 1.85, -0.5, 0.95, -0.52, 48]), aperture: 0.0015 },
+  { t0: 99.8, t1: 100.45, from: OP(0.3, 1.5, -0.7, SMART_HEAD, 30), to: OP(0.34, 1.5, -0.66, SMART_HEAD, 28), focus: "smart", aperture: 0.004 },
+  { t0: 100.45, t1: DURATION, from: [1.65, 1.85, 20.9, 3.7, 0.5, 17.4, 64], to: [1.7, 1.95, 20.95, 3.7, 0.5, 17.2, 62], aperture: 0.0012 }
+];
+const cards = [];
+const fades = [{ t0: 0, t1: 0.4, to: "clear" }, { t0: DURATION - 1.4, t1: DURATION - 0.15, to: "black" }];
+
+const film = new Film({
+  stage, actors, duration: DURATION, fps: 30, setup, shots, cues, subtitles, cards, fades, onStep,
+  overlay: createOverlay(document.getElementById("overlay"), {
+    showSubtitles: params.get("subs") !== "0",
+    colors: { Student: "#ff6b6b", Professor: "#ffd23f", Smart: "#5cc8ff", narration: "#ffffff" },
+    labels: { Student: "The student", Professor: "The professor", Smart: "Smartest student" }
+  })
+});
+// Film does not expose dt: track it
+const _step = film.step.bind(film);
+film.step = (dt) => { film.dt = dt; _step(dt); };
+
+/* ---------- continuity checker ---------- */
+const ROOMS = [
+  { name: "office", min: [-3.08, 0.25, -2.92], max: [3.08, 3.0, 2.92] },
+  { name: "corridor", min: [3.45, 0.25, -5.9], max: [5.95, 3.0, 9.9] },
+  { name: "exam", min: [-0.9, 0.25, 10.5], max: [10.9, 3.9, 21.9] },
+  { name: "wedding", min: [50, 0.3, -12], max: [70, 8, 14] },
+  { name: "house", min: [90, 0.3, -1.6], max: [110, 8, 14] }
+];
+window.__scan = (fps = 10) => {
+  const issues = [];
+  const v = () => new V3();
+  const A = v(), B = v(), C = v(), H = v(), T = v(), N = v(), P = v();
+  const segDist = (p, a, b) => { const ab = B.clone().copy(b).sub(a), tt = clamp(P.copy(p).sub(a).dot(ab) / Math.max(ab.lengthSq(), 1e-9), 0, 1); return P.copy(a).addScaledVector(ab, tt).distanceTo(p); };
+  const segSeg = (a1, b1, a2, b2) => { let best = 9; for (let i = 0; i <= 8; i++) best = Math.min(best, segDist(v().lerpVectors(a1, b1, i / 8), a2, b2)); return best; };
+  const shown = () => Object.entries(actors).filter(([, a]) => a.root.visible);
+  const solids = [...(campus.solids || []), ...(cut.wedding.solids || []), ...(cut.house.solids || [])];
+  const inBox = (p, b, pad = 0) => p.x > b.min[0] - pad && p.x < b.max[0] + pad && p.y > b.min[1] - pad && p.y < b.max[1] + pad && p.z > b.min[2] - pad && p.z < b.max[2] + pad;
+  for (let t = 0; t <= film.duration; t += 1 / fps) {
+    film.seek(t); film.applyCamera(); stage.scene.updateMatrixWorld(true);
+    applyLayers();
+    const cam = stage.camera.position;
+    if (!ROOMS.some((r) => inBox(cam, r))) issues.push([t, "camera outside every room " + cam.toArray().map((x) => x.toFixed(2))]);
+    for (const s of solids) if (inBox(cam, s, 0.05)) issues.push([t, "camera inside furniture " + JSON.stringify(s.min)]);
+    for (const [key, a] of shown()) {
+      if (a.spec.clip === "Sitting") continue;
+      const k = a.height / 1.75;
+      a.headCenter(H);
+      if (H.distanceTo(cam) < 0.3) issues.push([t, "camera inside " + key + " head"]);
+      if (a.bones.Hips && a.neck) { a.bones.Hips.getWorldPosition(N); a.neck.getWorldPosition(T); if (segDist(cam, N, T) < 0.25) issues.push([t, "camera inside " + key + " body"]); }
+      for (const [side, arm] of Object.entries(a.arms)) {
+        arm.lower.getWorldPosition(A); arm.hand.getWorldPosition(C); const tip = C.clone().sub(A).multiplyScalar(0.5).add(C), elbow = A.clone();
+        const dHead = segDist(H, elbow, tip);
+        if (dHead < a.headRadius * 0.95) issues.push([t, `${key} ${side} hand inside head (${dHead.toFixed(3)})`]);
+        if (a.bones.Hips && a.neck) { a.bones.Hips.getWorldPosition(N); a.neck.getWorldPosition(T); const dBody = segSeg(elbow, tip, N, T); if (dBody < 0.07 * k) issues.push([t, `${key} ${side} forearm inside torso (${dBody.toFixed(3)})`]); }
+      }
+      // feet / bodies inside furniture
+      if (a.bones.Hips && a.pose.sit < 0.3) { a.bones.Hips.getWorldPosition(N); for (const s of solids) if (inBox(N, s, -0.02)) issues.push([t, `${key} hips inside furniture ${JSON.stringify(s.min)}`]); }
+    }
+    const list = shown().filter(([, a]) => a.spec.clip !== "Sitting");
+    for (let i = 0; i < list.length; i++) for (let j = i + 1; j < list.length; j++) {
+      const d = Math.hypot(list[i][1].root.position.x - list[j][1].root.position.x, list[i][1].root.position.z - list[j][1].root.position.z);
+      if (d < 0.42) issues.push([t, `${list[i][0]} overlaps ${list[j][0]} (${d.toFixed(2)})`]);
+    }
+    // contacts: chalk tip on the board while writing, palms on the desk, hands meet at the handoff
+    if (chalk.on && writing.line >= 0 && writing.k > 0 && writing.k < 1 && actors.stud.pose.reach.R?.w > 0.9) {
+      const want = campus.classBoard.tip(writing.line, writing.k, v()), tip = chalkTip(v());
+      const d = want.distanceTo(tip); if (d > 0.03) issues.push([t, `chalk tip off the board stroke (${d.toFixed(3)})`]);
+    }
+    if (t > 9.95 && t < 10.25) { actors.stud.arms.R.hand.getWorldPosition(C); if (Math.abs(C.y - 0.82) > 0.06) issues.push([t, `slap: hand not on desk (y ${C.y.toFixed(3)})`]); }
+    if (t > 55.75 && t < 55.92) { const d = billP.farEnd(new V3()).distanceTo(take.grabPoint(new V3())); if (d > 0.01) issues.push([t, `handoff: student's pinch off the bill end (${d.toFixed(3)})`]); const c = hands.clearance ? hands.clearance(actors.prof, "R", actors.stud, "R") : 1; if (c < 0.03) issues.push([t, `handoff: hands touching (${c.toFixed(3)})`]); }
+    hands.restore(); restorePoses();
+  }
+  const out = [];
+  for (const [t, msg] of issues) { const kind = msg.replace(/\(.*\)|\[.*\]|-?\d+\.\d+/g, "").trim(); const last = out.find((o) => o.kind === kind && t - o.t1 < 0.25); if (last) last.t1 = t; else out.push({ kind, msg, t0: t, t1: t }); }
+  return out.map((o) => `${o.t0.toFixed(1)}-${o.t1.toFixed(1)}s  ${o.msg}`);
+};
+
+// debug probe: pose a frame with all render-time layers and report the contact points
+window.__probe = (t) => {
+  film.seek(t); film.applyCamera(); stage.scene.updateMatrixWorld(true); applyLayers();
+  const r3 = (v) => v.toArray().map((x) => +x.toFixed(3));
+  const out = { t, writing: { ...writing }, reachW: actors.stud.pose.reach.R?.w ?? 0 };
+  if (chalk.on) { out.chalkTip = r3(chalkTip(new V3())); if (writing.line >= 0) out.want = r3(campus.classBoard.tip(writing.line, writing.k, new V3())); }
+  out.studHandR = r3(actors.stud.arms.R.hand.getWorldPosition(new V3()));
+  if (actors.stud.pose.reach.R) out.wristTarget = r3(actors.stud.pose.reach.R.to());
+  out.chalkFix = r3(chalkFix);
+  out.studShoulderR = r3(actors.stud.arms.R.upper.getWorldPosition(new V3()));
+  out.profHandR = r3(actors.prof.arms.R.hand.getWorldPosition(new V3()));
+  hands.restore(); restorePoses();
+  return out;
+};
+
+/* ---------- player ---------- */
+const frame = document.getElementById("frame");
+const vo = document.getElementById("vo");
+const playBtn = document.getElementById("play"), scrub = document.getElementById("scrub"), clock = document.getElementById("clock");
+const fixedW = Number(params.get("w") || 0), fixedH = Number(params.get("h") || 0);
+if (fixedW && fixedH) document.documentElement.style.setProperty("--ar", String(fixedW / fixedH));
+function resize() {
+  if (fixedW && fixedH) { stage.resize(fixedW, fixedH, 1); return; }
+  const r = frame.getBoundingClientRect();
+  stage.resize(Math.max(2, Math.round(r.width)), Math.max(2, Math.round(r.height)), Math.min(window.devicePixelRatio || 1, 1.5));
+}
+resize();
+window.addEventListener("resize", resize);
+let playing = false;
+const fmt = (s) => Math.floor(s / 60) + ":" + String(Math.floor(s % 60)).padStart(2, "0");
+function syncUi() { playBtn.textContent = playing ? "Pause" : "Play"; scrub.value = film.time / film.duration; clock.textContent = fmt(film.time) + " / " + fmt(film.duration); }
+function setPlaying(on) { playing = on; if (on) { vo.currentTime = Math.min(film.time, vo.duration || film.time); vo.play().catch(() => {}); } else vo.pause(); syncUi(); }
+playBtn.addEventListener("click", () => { if (film.time >= film.duration - 0.01) film.seek(0); setPlaying(!playing); });
+document.getElementById("restart").addEventListener("click", () => { film.seek(0); setPlaying(true); });
+scrub.addEventListener("input", () => { setPlaying(false); film.seek(Number(scrub.value) * film.duration); syncUi(); });
+window.__film = film;
+window.__seek = (t) => { if (playing) setPlaying(false); film.seek(t); film.render(); syncUi(); return film.time; };
+if (params.get("t") !== null) film.seek(Number(params.get("t")));
+document.getElementById("loading").remove();
+const timer = new THREE.Timer();
+timer.connect(document);
+stage.renderer.setAnimationLoop(() => {
+  timer.update();
+  if (playing) {
+    const target = !vo.paused && vo.currentTime > 0 && vo.currentTime < (vo.duration || 0) - 0.05 ? vo.currentTime : film.time + Math.min(timer.getDelta(), 0.1);
+    if (target > film.time) film.advance(target - film.time);
+    if (film.time >= film.duration - 1e-4) setPlaying(false);
+  }
+  film.render(); syncUi(); window.__ready = true;
+});
+</script>
+</body>
+</html>

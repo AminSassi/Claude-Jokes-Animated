@@ -1,0 +1,303 @@
+<title>Character Library</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@600&display=swap">
+<style>
+  /* Layout: 3D stage fills the page; cast list in a side panel (a strip on phones); animation chips along the bottom. Single light studio look by design. */
+  :root {
+    color-scheme: light;
+    --stage: #cdd5dc;
+    --ink: #1c2430;
+    --ink-soft: #55606e;
+    --panel: rgba(255, 255, 255, 0.82);
+    --panel-edge: rgba(28, 36, 48, 0.14);
+    --chip: rgba(28, 36, 48, 0.06);
+    --chip-hover: rgba(28, 36, 48, 0.13);
+    --on-ink: #ffffff;
+    --focus: #d2542a;
+    --font-display: "Space Grotesk", system-ui, -apple-system, "Segoe UI", sans-serif;
+    --font-body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  }
+  html, body { height: 100%; }
+  body {
+    margin: 0;
+    background: var(--stage);
+    color: var(--ink);
+    font: 14px var(--font-body);
+    overflow: hidden;
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+  }
+  [hidden] { display: none !important; }
+  #stage { position: fixed; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; }
+  .hud {
+    position: fixed; inset: 0;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 230px;
+    grid-template-rows: auto minmax(0, 1fr) auto;
+    gap: 12px;
+    pointer-events: none;
+    padding-top: calc(16px + env(safe-area-inset-top, 0px));
+    padding-bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+  }
+  .caption { grid-column: 1; grid-row: 1; display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+  .caption h1 { margin: 0; font: 600 18px var(--font-display); }
+  .caption p { margin: 0; font-size: 13px; color: var(--ink-soft); }
+  .panel {
+    pointer-events: auto;
+    background: var(--panel);
+    border: 1px solid var(--panel-edge);
+    border-radius: 14px;
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
+  }
+  #cast {
+    grid-column: 2; grid-row: 1 / span 3;
+    display: flex; flex-direction: column; gap: 2px;
+    padding: 8px; overflow-y: auto; min-height: 0;
+  }
+  #cast h2 {
+    margin: 6px 8px 4px; font-size: 11px; font-weight: 600; letter-spacing: 0.08em;
+    text-transform: uppercase; color: var(--ink-soft);
+  }
+  #cast button { text-align: left; border-radius: 8px; padding: 7px 10px; white-space: nowrap; }
+  #anims {
+    grid-column: 1; grid-row: 3; justify-self: center; max-width: 100%;
+    display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; padding: 10px 12px;
+    max-height: 30vh; overflow-y: auto;
+  }
+  button {
+    font: 500 13px var(--font-body);
+    color: var(--ink);
+    background: var(--chip);
+    border: 0;
+    border-radius: 999px;
+    padding: 6px 12px;
+    cursor: pointer;
+    transition: background 0.15s ease, color 0.15s ease;
+  }
+  #cast button { background: transparent; }
+  button:hover, #cast button:hover { background: var(--chip-hover); }
+  button[aria-pressed="true"], #cast button[aria-pressed="true"] { background: var(--ink); color: var(--on-ink); }
+  button:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+  #note {
+    position: fixed; inset: 0; display: grid; place-items: center; margin: 0; padding: 24px;
+    text-align: center; color: var(--ink-soft); font-size: 15px; pointer-events: none;
+  }
+  @media (max-width: 700px) {
+    .hud { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto auto minmax(0, 1fr) auto; }
+    #cast { grid-column: 1; grid-row: 2; flex-direction: row; overflow-x: auto; overflow-y: hidden; }
+    #cast h2 { display: none; }
+    #anims { grid-row: 4; }
+  }
+</style>
+
+<canvas id="stage" aria-label="A low-poly rigged character on a studio stage, playing the selected animation."></canvas>
+<p id="note">Loading the cast…</p>
+
+<div class="hud">
+  <div class="caption">
+    <h1>Character Library</h1>
+    <p id="sub">Pick a character, then an animation. Drag to turn the camera.</p>
+  </div>
+  <nav id="cast" class="panel" aria-label="Characters"></nav>
+  <div id="anims" class="panel" aria-label="Animations"></div>
+</div>
+
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.186.0/build/three.module.js",
+    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.186.0/examples/jsm/"
+  }
+}
+</script>
+<script type="module">
+import * as THREE from "three";
+import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
+import { OrbitControls } from "three/addons/controls/OrbitControls.js";
+
+const canvas = document.getElementById("stage");
+const note = document.getElementById("note");
+const sub = document.getElementById("sub");
+const castEl = document.getElementById("cast");
+const animsEl = document.getElementById("anims");
+const stageColor = new THREE.Color(getComputedStyle(document.documentElement).getPropertyValue("--stage").trim());
+const TARGET_HEIGHT = 1.75;
+
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
+renderer.toneMapping = THREE.NeutralToneMapping;
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFShadowMap;
+
+const scene = new THREE.Scene();
+scene.background = stageColor;
+scene.fog = new THREE.Fog(stageColor, 14, 40);
+
+const camera = new THREE.PerspectiveCamera(35, 1, 0.1, 100);
+camera.position.set(1.6, 1.35, 4.6);
+const controls = new OrbitControls(camera, canvas);
+controls.target.set(0, 0.9, 0);
+controls.enableDamping = true;
+controls.enablePan = false;
+controls.minDistance = 1.5;
+controls.maxDistance = 9;
+controls.maxPolarAngle = Math.PI * 0.52;
+
+scene.add(new THREE.HemisphereLight(0xffffff, 0xb8b0a6, 1.6));
+const key = new THREE.DirectionalLight(0xfff1df, 2.6);
+key.position.set(3, 6, 4.5);
+key.castShadow = true;
+key.shadow.mapSize.set(2048, 2048);
+key.shadow.camera.left = -3; key.shadow.camera.right = 3;
+key.shadow.camera.top = 3; key.shadow.camera.bottom = -3;
+key.shadow.camera.near = 1; key.shadow.camera.far = 16;
+key.shadow.normalBias = 0.03;
+key.shadow.radius = 4;
+key.shadow.intensity = 0.55;
+scene.add(key);
+const rim = new THREE.DirectionalLight(0xbcd4ff, 1.1);
+rim.position.set(-4, 4, -6);
+scene.add(rim);
+
+const floor = new THREE.Mesh(new THREE.CircleGeometry(60, 48), new THREE.MeshStandardMaterial({ color: stageColor, roughness: 1 }));
+floor.rotation.x = -Math.PI / 2;
+floor.receiveShadow = true;
+scene.add(floor);
+
+function resize() {
+  const w = Math.max(1, canvas.clientWidth), h = Math.max(1, canvas.clientHeight);
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+  renderer.setSize(w, h, false);
+  camera.aspect = w / h;
+  camera.updateProjectionMatrix();
+}
+resize();
+window.addEventListener("resize", resize);
+
+/* ---------- library ---------- */
+const loader = new GLTFLoader();
+let manifest = [];
+let current = null; // { entry, root, mixer, actions, active }
+let loadToken = 0;
+
+function disposeModel(root) {
+  root.traverse((child) => {
+    if (!child.isMesh) return;
+    child.geometry.dispose();
+    for (const material of [child.material].flat()) material.dispose();
+  });
+}
+
+function pressed(container, value) {
+  for (const btn of container.querySelectorAll("button")) btn.setAttribute("aria-pressed", String(btn.dataset.value === value));
+}
+
+async function show(entry) {
+  const token = ++loadToken;
+  pressed(castEl, entry.id);
+  note.hidden = false;
+  note.textContent = "Loading " + entry.name + "…";
+  let gltf;
+  try {
+    gltf = await loader.loadAsync(entry.file);
+  } catch (err) {
+    if (token === loadToken) note.textContent = "Could not load " + entry.name + ". Open this page through the library's start script, not as a bare file.";
+    return;
+  }
+  if (token !== loadToken) { disposeModel(gltf.scene); return; }
+
+  if (current) {
+    current.mixer.stopAllAction();
+    scene.remove(current.root);
+    disposeModel(current.root);
+  }
+
+  const root = gltf.scene;
+  root.traverse((child) => {
+    if (child.isMesh) {
+      child.castShadow = true;
+      child.receiveShadow = true;
+      child.frustumCulled = false;
+      for (const material of [child.material].flat()) { material.metalness = 0; material.roughness = 0.85; }
+    }
+  });
+  // normalise every character to the same height, feet on the floor
+  root.updateMatrixWorld(true);
+  const box = new THREE.Box3().setFromObject(root);
+  const height = Math.max(box.max.y - box.min.y, 0.001);
+  const scale = TARGET_HEIGHT / height;
+  root.scale.setScalar(scale);
+  root.position.y = -box.min.y * scale;
+  scene.add(root);
+
+  const mixer = new THREE.AnimationMixer(root);
+  const actions = {};
+  for (const clip of gltf.animations) actions[clip.name.split("|").pop()] = mixer.clipAction(clip);
+  current = { entry, root, mixer, actions, active: null };
+
+  animsEl.textContent = "";
+  for (const name of Object.keys(actions)) {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.id = "anim-" + name;
+    btn.dataset.value = name;
+    btn.textContent = name.replace(/^(Man|Female)_/, "").replace(/_/g, " ");
+    btn.addEventListener("click", () => play(name));
+    animsEl.appendChild(btn);
+  }
+  const first = Object.keys(actions).find((n) => /(^|_)Idle$/.test(n)) || Object.keys(actions)[0];
+  if (first) play(first);
+  sub.textContent = entry.name + " · " + entry.pack + " by " + entry.author + " · " + entry.licence;
+  note.hidden = true;
+}
+
+function play(name) {
+  if (!current || !current.actions[name]) return;
+  const next = current.actions[name];
+  if (current.active === next) return;
+  next.reset().setEffectiveWeight(1).fadeIn(0.3).play();
+  if (current.active) current.active.fadeOut(0.3);
+  current.active = next;
+  pressed(animsEl, name);
+}
+
+async function boot() {
+  try {
+    manifest = await (await fetch("manifest.json")).json();
+  } catch (err) {
+    note.textContent = "Could not read the cast list. Open this page through the library's start script, not as a bare file.";
+    return;
+  }
+  const groups = [["Men", (m) => m.id.startsWith("man-")], ["Women", (m) => m.id.startsWith("woman-")]];
+  for (const [label, test] of groups) {
+    const h = document.createElement("h2");
+    h.textContent = label;
+    castEl.appendChild(h);
+    for (const entry of manifest.filter(test)) {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.id = "cast-" + entry.id;
+      btn.dataset.value = entry.id;
+      btn.textContent = entry.name.split(" · ")[1] + (entry.rig === "lite" ? " (lite)" : "");
+      btn.addEventListener("click", () => show(entry));
+      castEl.appendChild(btn);
+    }
+  }
+  const wanted = location.hash.replace("#", "");
+  show(manifest.find((m) => m.id === wanted) || manifest.find((m) => m.id === "man-business") || manifest[0]);
+}
+
+const timer = new THREE.Timer();
+timer.connect(document);
+renderer.setAnimationLoop(() => {
+  timer.update();
+  const dt = Math.min(timer.getDelta(), 0.05);
+  if (current) current.mixer.update(dt);
+  controls.update(dt);
+  renderer.render(scene, camera);
+});
+
+boot();
+</script>

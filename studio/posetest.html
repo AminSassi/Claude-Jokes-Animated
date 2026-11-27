@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Pose test</title>
+<style>html, body { margin: 0; height: 100%; background: #20242a; overflow: hidden; } canvas { width: 100vw; height: 100vh; display: block; }</style>
+<script type="importmap">
+{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.186.0/build/three.module.js", "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.186.0/examples/jsm/" } }
+</script>
+</head>
+<body>
+<canvas id="c"></canvas>
+<script type="module">
+// Lines up one character per gesture (or per model) so poses can be checked at a glance.
+// ?model=man-punk  ?list=raise,spread  ?models=a,b,c (one per model, idle)  ?clip=Sitting  ?view=side
+import * as THREE from "three";
+import { createStage } from "./engine/stage.js";
+import { loadActor, GESTURES } from "./engine/actor.js";
+const params = new URLSearchParams(location.search);
+const stage = createStage(document.getElementById("c"));
+stage.scene.background = new THREE.Color("#5b6672");
+const floor = new THREE.Mesh(new THREE.PlaneGeometry(60, 60), new THREE.MeshStandardMaterial({ color: "#7a808a", roughness: 0.9 }));
+floor.rotation.x = -Math.PI / 2; floor.receiveShadow = true; stage.scene.add(floor);
+const models = params.get("models")?.split(",");
+const names = models ?? (params.get("list")?.split(",") ?? Object.keys(GESTURES));
+const cols = Math.ceil(names.length / (names.length > 8 ? 2 : 1));
+const actors = [];
+for (let i = 0; i < names.length; i++) {
+  const actor = await loadActor({ model: models ? names[i] : (params.get("model") ?? "man-punk"), name: "t" + i, clip: params.get("clip") ?? "Idle" });
+  const row = Math.floor(i / cols), col = i % cols;
+  actor.place((col - (cols - 1) / 2) * 1.5, -row * 2.6, params.get("view") === "side" ? Math.PI / 2 : 0);
+  if (!models) actor.gesture(names[i], { side: params.get("side") ?? "both", rate: 30 });
+  stage.scene.add(actor.root);
+  actors.push(actor);
+}
+stage.key.shadow.camera.left = -12; stage.key.shadow.camera.right = 12; stage.key.shadow.camera.updateProjectionMatrix();
+stage.camera.fov = 30;
+stage.camera.position.set(0, 2.6, 4 + cols * 1.55);
+stage.camera.lookAt(0, 0.95, -1.2);
+stage.setFocus(8, 0.0001);
+stage.resize(innerWidth, innerHeight, 1);
+let n = 0;
+stage.renderer.setAnimationLoop(() => { for (const a of actors) a.update(1 / 30); stage.render(); if (++n > 20) window.__ready = true; });
+</script>
+</body>
+</html>
