@@ -86,7 +86,25 @@ Owner quotes are verbatim. Times are 2026, Europe/Tunis local.
 - **Ten-part Premiere strategy** for every new joke (`AGENT_RULES.md` §4b).
 - This knowledge base was created.
 
+## 2026-11-27: "Guest of the Tribe" (clean version), 97.3 s, 9:16
+- **Joke:** a researcher visits a fictional tribe and learns their customs (eat grass, drink from the puddle). Then he asks about sex. At the river he finds a line of men and a mule at the front, and the chief says "You are our guest, you go first." He drops his pants (pink boxers) and creeps toward the mule, eyes closed. **The chief interrupts before anything happens:** "Boss? Why are you... we ride the mule across the river to the next village." The researcher: "Yeah. I knew that."
+- **Content line:** no sex with the animal is shown or implied, even blurred. The owner asked for blur; it was declined. The joke works as a misunderstanding cut off in time.
+- **Process:** VO script first (ElevenLabs v3, Liam narrator). Then 10 parts, each **built, audited, fixed, rendered and placed one at a time** (`AGENT_RULES.md` §0c). The owner approved P01-P04, then gave a green light for P05-P10.
+- **Assets (all CC0, Poly Pizza / Quaternius + CircuitZ fire pit):** man-adventurer (researcher), man-king recoloured (chief: crown hidden, metal made dull), man-beach / man-farmer (10 tribesmen), mule, huts, trees, rocks, tallgrass, fire pit. Procedural: puddle disc, grass tufts, water blob, pants heap, sweat drops.
+- **Tricks worth reusing:**
+  - **Boxer swap:** rebind `Beach_Legs` from man-beach.glb to the hero's skeleton (`sm.bind(skel, bindMatrix)`), recolour it pink, then toggle it against the normal legs.
+  - **Two props:** one hold = one object. A hold that is switched off hides its object even when another hold uses it.
+  - **Censor in captions:** write `S#X`, because `*` is the caption emphasis marker.
+  - **Never put an animal rear-on to the camera.** Face the mule's head toward the lens.
+  - **Dawn grade:** switch the key light, sky and fog colours in `onStep` at the scene cut.
+- **Audit fixes:**
+  - Puddle: white blob -> rough brown mud.
+  - Pants heap: torus ring -> two flat legs + waist + belt.
+  - Researcher in profile during CUs -> cleared `lookAt` and moved the cameras.
+  - Chief OTS framing; river wide reframed from across the water.
+  - The men gasp and lean back in unison on "S#X?".
+- **Premiere:** `C:\Users\ma267\Desktop\POLYMARKET\04_PREMIERE\joke tribe.prproj`. V1 = P01-P10 butt-joined (0-97.2 s, video-only renders), A1 = the VO. Rendering each part adds about 1 frame of rounding loss, so the last parts drift up to about 0.08 s early (not visible).
+
 ## Pending / ideas
 - Caveman "How Blocking Your Ex Was Invented" (script ready).
 - A NuRise-style recurring nemesis series.
-- Next joke submitted 2026-11-27 (Native American tribe / mule): **declined.** Its punchline depends on a man having sex with an animal, and we don't animate sexual content involving animals, even implied. The owner was asked to pick another joke.
