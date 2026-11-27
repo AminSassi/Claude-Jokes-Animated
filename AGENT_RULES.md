@@ -42,6 +42,10 @@ Every rule here was paid for with a rejected cut. Follow all of them. Quotes are
 2. Read this repo, plus doc 26 (physical-logic audit) in the motion KB: https://github.com/AminSassi/after-effects-motion-workflows/blob/main/docs/26-threejs-documentary-stage-and-physical-logic-audit.md
 3. Ask for the VO only if it's missing. The owner writes or pastes the joke, you convert it to ElevenLabs tagged dialogue (`STORY_FORMULAS.md` §1), they generate the MP3 and drop it in `Downloads`.
 
+## 0b. Joke in, VO script out (owner's rule, 2026-11-27)
+
+Whenever the owner pastes a plain joke, **the first reply is always a ready-to-paste ElevenLabs v3 script**: `<narrator>…</narrator>` plus one tag per speaking character, v3 audio tags in [brackets], a voice suggestion for each speaker, and short notes on any changes. No need to ask first (format: `STORY_FORMULAS.md` §1). Then wait for the owner's MP3.
+
 ## 1. Asset-first rule
 
 **Always look for a real asset or API before building it from primitives.**
