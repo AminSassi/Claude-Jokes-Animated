@@ -46,6 +46,15 @@ Every rule here was paid for with a rejected cut. Follow all of them. Quotes are
 
 Whenever the owner pastes a plain joke, **the first reply is always a ready-to-paste ElevenLabs v3 script**: `<narrator>…</narrator>` plus one tag per speaking character, v3 audio tags in [brackets], a voice suggestion for each speaker, and short notes on any changes. No need to ask first (format: `STORY_FORMULAS.md` §1). Then wait for the owner's MP3.
 
+## 0c. Part-by-part approval loop (owner's rule, 2026-11-27)
+
+Owner: *"split the story to small parts and make only first part audit it fix it then i see it and tell you to move to next part, part by part we make fix then move"*.
+
+- Build only the current part (P01 first). Do not stage, camera or render later parts ahead of time.
+- For that part: render audit stills, fix every problem you find, render the part MP4, check frames + duration, place it on V1 at its start second (video only: never put the part's audio on A1, the VO stays whole on A1), save the project.
+- Then STOP and ask the owner to watch it. Move to the next part only after the owner says so. Notes on a part are fixed in that part before moving on.
+- Premiere gotcha: `overwriteClip` on a video track also writes the clip's audio onto A1 and trims the VO. Render parts video-only (no `--audio`), or delete the part's audio and re-lay the VO.
+
 ## 1. Asset-first rule
 
 **Always look for a real asset or API before building it from primitives.**
