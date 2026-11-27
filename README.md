@@ -32,7 +32,7 @@ Built between 2026-11-16 and 2026-11-27 by Amin Sassi with Claude Code. Three fi
 
 ```bash
 # 1. get the studio
-git clone https://github.com/AminSassi/threejs-joke-reels.git && cp -r threejs-joke-reels/studio ~/threejs-film && cd ~/threejs-film
+git clone https://github.com/AminSassi/Claude-Jokes-Animated.git && cp -r Claude-Jokes-Animated/studio ~/threejs-film && cd ~/threejs-film
 # 2. serve it (pages must be served over http, not opened as files)
 node serve.mjs 8123          # or double-click "Open Studio.bat"
 # open http://localhost:8123/stories/professor/index.html?t=12.5
