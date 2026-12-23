@@ -51,6 +51,7 @@ Whenever the owner pastes a plain joke, **the first reply is always a ready-to-p
 Owner: *"split the story to small parts and make only first part audit it fix it then i see it and tell you to move to next part, part by part we make fix then move"*.
 
 - Build only the current part (P01 first). Do not stage, camera or render later parts ahead of time.
+- Make visuals look better.
 - For that part: render audit stills, fix every problem you find, render the part MP4, check frames + duration, place it on V1 at its start second (video only: never put the part's audio on A1, the VO stays whole on A1), save the project.
 - Then STOP and ask the owner to watch it. Move to the next part only after the owner says so. Notes on a part are fixed in that part before moving on.
 - Premiere gotcha: `overwriteClip` on a video track also writes the clip's audio onto A1 and trims the VO. Render parts video-only (no `--audio`), or delete the part's audio and re-lay the VO.
