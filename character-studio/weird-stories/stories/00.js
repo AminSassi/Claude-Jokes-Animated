@@ -1,0 +1,8 @@
+import * as X from "/engine/sets.js"; import { Animal } from "/engine/film.js";
+const N="bathroom bedroom living kitchen basement hallway dining office clinic church court bank jail plane yard woods ice street beach".split(" ");
+const C="Stand Talk Point Wave ArmsFolded ThumbsUp No Paper Cup Drink Phone PickUp CarryBox Walk Jog Run Sneak SitDown Sit SitTalk StandUp Drive Push Throw Dance Kneel Fall GetUp Jump".split(" ");
+export default {cast:{you:{shirt:"#3f8fc4"},wife:{base:"woman"},boss:{shirt:"#e8e4da",hair:"#b9b9b9",acc:["glasses","stache"],pants:"#3a3f4a"},old:{shirt:"#7d8f5a",hair:"#dcdcdc",acc:["glasses:#7a5a30","cap:#5c6b4a"]},kev:{shirt:"#c43c2f",hair:"#6b3f1c",acc:["headband","shades"],s:1.05,wide:1.06}},
+sets:Object.fromEntries(N.map(n=>[n,()=>X[n]()])),
+shots:[...N.map((n,i)=>[i*2+.0001,{set:n,cam:{p:n=="church"?[0,2.2,6.5]:/yard|street|woods|ice|beach/.test(n)?[1.5,1.9,7]:n=="plane"?[0,1.45,5]:n=="hallway"?[0,1.7,3.3]:[.2,1.7,n=="jail"?1.4:n=="bathroom"?3.4:5.2],t:[0,.9,-1],fov:52},you:{at:n=="jail"?[0,0]:[-.4,n=="plane"?4.6:.9],do:"Stand",mood:"happy"},wife:{at:[.5,n=="jail"?.3:n=="plane"?4.6:1],do:"Talk"}}]),
+...C.map((n,i)=>[60+i*2,{set:"ice",cam:{p:[1.8,1.3,3.2],t:[0,.95,0],fov:40},you:{at:[-.5,0],do:n,show:["Chair","Table"]},wife:{at:[.6,-.1],do:n,show:["Chair","Table"]}}]),
+...["calm","happy","grin","sad","angry","rage","shock","scream","dead","suspicious","worry","kiss","snore","smug","strain","relief","disgust","cry"].map((n,i)=>[130+i*2,{set:"living",cam:{on:["you","wife","boss","old","kev"][i%5],f:"cu",az:15},[["you","wife","boss","old","kev"][i%5]]:{at:[0,0],do:"Stand",mood:n}}])]};

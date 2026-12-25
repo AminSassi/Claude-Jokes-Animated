@@ -1,0 +1,1634 @@
+{
+"places": [
+{
+"f": "living",
+"label": "Living room",
+"group": "Home",
+"story": "01",
+"tod": "day",
+"share": true,
+"mb": 15.1
+},
+{
+"f": "living_red",
+"label": "Living room, red curtains",
+"group": "Home",
+"story": "11",
+"tod": "day",
+"share": true,
+"mb": 13.7
+},
+{
+"f": "bedroom",
+"label": "Bedroom",
+"group": "Home",
+"story": "02",
+"tod": "lamp",
+"share": true,
+"mb": 6.9
+},
+{
+"f": "bedroom_purple",
+"label": "Bedroom, purple",
+"group": "Home",
+"story": "15",
+"tod": "lamp",
+"share": true,
+"mb": 7.6
+},
+{
+"f": "bedroom_orange",
+"label": "Bedroom, orange walls",
+"group": "Home",
+"story": "02",
+"tod": "lamp",
+"share": true,
+"mb": 6.9
+},
+{
+"f": "kids_room",
+"label": "Kids' bunk room",
+"group": "Home",
+"story": "11",
+"tod": "night",
+"share": true,
+"mb": 3.5
+},
+{
+"f": "kitchen",
+"label": "Kitchen",
+"group": "Home",
+"story": "01",
+"tod": "day",
+"share": true,
+"mb": 12.7
+},
+{
+"f": "kitchen_blue",
+"label": "Kitchen, blue",
+"group": "Home",
+"story": "08",
+"tod": "day",
+"share": true,
+"mb": 12.7
+},
+{
+"f": "kitchen_breakfast",
+"label": "Kitchen with breakfast table",
+"group": "Home",
+"story": "11",
+"tod": "day",
+"share": true,
+"mb": 13.8
+},
+{
+"f": "dining",
+"label": "Dining room",
+"group": "Home",
+"story": "03",
+"tod": "warm",
+"share": true,
+"mb": 7.9
+},
+{
+"f": "dining_green",
+"label": "Dining room, card table",
+"group": "Home",
+"story": "12",
+"tod": "lamp",
+"share": true,
+"mb": 7.3
+},
+{
+"f": "bathroom",
+"label": "Bathroom",
+"group": "Home",
+"story": "01",
+"tod": "cold",
+"share": true,
+"mb": 3.9
+},
+{
+"f": "bathroom_pink",
+"label": "Pink bathroom",
+"group": "Home",
+"story": "08",
+"tod": "cold",
+"share": true,
+"mb": 4.7
+},
+{
+"f": "hallway",
+"label": "Hallway",
+"group": "Home",
+"story": "01",
+"tod": "warm",
+"share": true,
+"mb": 10.1
+},
+{
+"f": "basement",
+"label": "Basement",
+"group": "Home",
+"story": "01",
+"tod": "lamp",
+"share": true,
+"mb": 7.8
+},
+{
+"f": "porch",
+"label": "Porch",
+"group": "Home",
+"story": "06",
+"tod": "sun",
+"bg": "#a9d4f2",
+"share": true,
+"mb": 12.1
+},
+{
+"f": "office",
+"label": "Office",
+"group": "Town",
+"story": "15",
+"tod": "cold",
+"share": true,
+"mb": 4.5
+},
+{
+"f": "boss_office",
+"label": "Boss's office",
+"group": "Town",
+"story": "15",
+"tod": "day",
+"share": true,
+"mb": 16.9
+},
+{
+"f": "doctor",
+"label": "Doctor's office",
+"group": "Town",
+"story": "02",
+"tod": "cold",
+"share": true,
+"mb": 9.5
+},
+{
+"f": "waiting_room",
+"label": "Waiting room",
+"group": "Town",
+"story": "10",
+"tod": "cold",
+"share": true,
+"mb": 12.6
+},
+{
+"f": "operating_room",
+"label": "Operating room",
+"group": "Town",
+"story": "03",
+"tod": "cold",
+"share": true,
+"mb": 2.0
+},
+{
+"f": "bank",
+"label": "Bank",
+"group": "Town",
+"story": "04",
+"tod": "cold",
+"share": true,
+"mb": 10.3
+},
+{
+"f": "court",
+"label": "Courtroom",
+"group": "Town",
+"story": "04",
+"tod": "warm",
+"share": true,
+"mb": 9.0
+},
+{
+"f": "jail",
+"label": "Jail cell",
+"group": "Town",
+"story": "04",
+"tod": "cold",
+"share": true,
+"mb": 4.5
+},
+{
+"f": "city_hall",
+"label": "City hall",
+"group": "Town",
+"story": "11",
+"tod": "warm",
+"share": true,
+"mb": 12.4
+},
+{
+"f": "church",
+"label": "Church",
+"group": "Town",
+"story": "03",
+"tod": "warm",
+"share": true,
+"mb": 14.6
+},
+{
+"f": "bakery",
+"label": "Bakery",
+"group": "Town",
+"story": "03",
+"tod": "warm",
+"share": true,
+"mb": 2.4
+},
+{
+"f": "shop",
+"label": "Shop",
+"group": "Town",
+"story": "03",
+"tod": "day",
+"share": true,
+"mb": 7.2
+},
+{
+"f": "party",
+"label": "Party room",
+"group": "Town",
+"story": "09",
+"tod": "lamp",
+"share": true,
+"mb": 8.9
+},
+{
+"f": "airport_toilet",
+"label": "Airport toilets",
+"group": "Town",
+"story": "08",
+"tod": "cold",
+"share": true,
+"mb": 1.1
+},
+{
+"f": "plane_cabin",
+"label": "Inside a plane",
+"group": "Town",
+"story": "14",
+"tod": "cold",
+"share": true,
+"mb": 1.5
+},
+{
+"f": "plane_sky",
+"label": "Plane in the sky",
+"group": "Town",
+"story": "14",
+"tod": "sun",
+"bg": "#9fd3f5",
+"fog": [
+60,
+260
+],
+"share": true,
+"mb": 1.5,
+"empty": true
+},
+{
+"f": "park",
+"label": "Park",
+"group": "Outside",
+"story": "07",
+"tod": "day",
+"fog": [
+14,
+60
+],
+"share": true,
+"mb": 4.2
+},
+{
+"f": "woods",
+"label": "Forest",
+"group": "Outside",
+"story": "07",
+"tod": "sun",
+"fog": [
+9,
+34
+],
+"share": true,
+"mb": 15.5
+},
+{
+"f": "beach",
+"label": "Beach",
+"group": "Outside",
+"story": "15",
+"tod": "sun",
+"bg": "#8fd0f3",
+"share": true,
+"mb": 1.8
+},
+{
+"f": "desert",
+"label": "Desert",
+"group": "Outside",
+"story": "13",
+"tod": "sun",
+"bg": "#f3d9a4",
+"fog": [
+14,
+70
+],
+"share": true,
+"mb": 1.5
+},
+{
+"f": "ice",
+"label": "Ice",
+"group": "Outside",
+"story": "05",
+"tod": "cold",
+"bg": "#b9d8ee",
+"fog": [
+18,
+60
+],
+"share": true,
+"mb": 0.9
+},
+{
+"f": "barn",
+"label": "Barn",
+"group": "Outside",
+"story": "06",
+"tod": "warm",
+"share": true,
+"mb": 10.2
+}
+],
+"objects": [
+{
+"f": "sofa_03",
+"label": "Sofa",
+"group": "Furniture",
+"size": [
+2.731,
+1.118,
+0.925
+],
+"share": true,
+"mb": 0.72
+},
+{
+"f": "modern_coffee_table_01",
+"label": "Coffee table",
+"group": "Furniture",
+"size": [
+0.6,
+0.39,
+1.202
+],
+"share": true,
+"mb": 0.6
+},
+{
+"f": "modern_arm_chair_01",
+"label": "Armchair",
+"group": "Furniture",
+"size": [
+0.82,
+1.023,
+0.987
+],
+"share": true,
+"mb": 1.17
+},
+{
+"f": "chair",
+"label": "Chair",
+"group": "Furniture",
+"size": [
+0.42,
+0.971,
+0.445
+],
+"share": true,
+"mb": 0.2
+},
+{
+"f": "table",
+"label": "Table",
+"group": "Furniture",
+"size": [
+1.4,
+0.75,
+0.8
+],
+"share": true,
+"mb": 0.67
+},
+{
+"f": "round_wooden_table_01",
+"label": "Round table",
+"group": "Furniture",
+"size": [
+1.086,
+0.78,
+1.086
+],
+"share": true,
+"mb": 0.58
+},
+{
+"f": "side_table_01",
+"label": "Side table",
+"group": "Furniture",
+"size": [
+0.519,
+0.52,
+0.425
+],
+"share": true,
+"mb": 0.55
+},
+{
+"f": "bed",
+"label": "Bed",
+"group": "Furniture",
+"size": [
+1.74,
+1.075,
+2.155
+],
+"share": true,
+"mb": 0.24
+},
+{
+"f": "painted_wooden_nightstand",
+"label": "Nightstand",
+"group": "Furniture",
+"size": [
+0.451,
+0.55,
+0.455
+],
+"share": true,
+"mb": 0.8
+},
+{
+"f": "vintage_wooden_drawer_01",
+"label": "Wooden drawers",
+"group": "Furniture",
+"size": [
+1.715,
+1.091,
+1.007
+],
+"share": true,
+"mb": 0.93
+},
+{
+"f": "drawer_cabinet",
+"label": "Drawer cabinet",
+"group": "Furniture",
+"size": [
+1.141,
+1.881,
+0.488
+],
+"share": true,
+"mb": 1.18
+},
+{
+"f": "painted_wooden_cabinet",
+"label": "Painted cabinet",
+"group": "Furniture",
+"size": [
+1.195,
+1.182,
+0.617
+],
+"share": true,
+"mb": 0.75
+},
+{
+"f": "wooden_bookshelf_worn",
+"label": "Old bookshelf",
+"group": "Furniture",
+"size": [
+1.374,
+2.063,
+0.581
+],
+"share": true,
+"mb": 1.34
+},
+{
+"f": "steel_frame_shelves_01",
+"label": "Metal shelves",
+"group": "Furniture",
+"size": [
+0.923,
+1.8,
+0.422
+],
+"share": true,
+"mb": 0.66
+},
+{
+"f": "metal_office_desk",
+"label": "Office desk",
+"group": "Furniture",
+"size": [
+2,
+0.788,
+0.947
+],
+"share": true,
+"mb": 0.74
+},
+{
+"f": "painted_wooden_bench",
+"label": "Bench",
+"group": "Furniture",
+"size": [
+1.5,
+1.145,
+0.639
+],
+"share": true,
+"mb": 0.74
+},
+{
+"f": "beachchair",
+"label": "Beach chair",
+"group": "Furniture",
+"size": [
+0.702,
+0.85,
+1.164
+],
+"share": true,
+"mb": 0.02
+},
+{
+"f": "rug",
+"label": "Rug",
+"group": "Furniture",
+"size": [
+1.8,
+0.014,
+1.2
+],
+"share": true,
+"mb": 0.07
+},
+{
+"f": "tv",
+"label": "TV",
+"group": "Furniture",
+"size": [
+1.5,
+0.93,
+0.2
+],
+"share": true,
+"mb": 0.13
+},
+{
+"f": "television_02",
+"label": "Old TV",
+"group": "Furniture",
+"size": [
+0.46,
+0.473,
+0.403
+],
+"share": true,
+"mb": 0.55
+},
+{
+"f": "toilet",
+"label": "Toilet",
+"group": "Kitchen & bath",
+"size": [
+0.44,
+0.879,
+0.698
+],
+"share": true,
+"mb": 0.25
+},
+{
+"f": "basin",
+"label": "Sink cabinet",
+"group": "Kitchen & bath",
+"size": [
+0.86,
+1.022,
+0.511
+],
+"share": true,
+"mb": 0.23
+},
+{
+"f": "shower",
+"label": "Shower",
+"group": "Kitchen & bath",
+"size": [
+1.01,
+2.176,
+1.01
+],
+"share": true,
+"mb": 0.19
+},
+{
+"f": "tub",
+"label": "Bathtub",
+"group": "Kitchen & bath",
+"size": [
+0.84,
+0.585,
+1.68
+],
+"share": true,
+"mb": 0.07
+},
+{
+"f": "mirror",
+"label": "Mirror",
+"group": "Kitchen & bath",
+"size": [
+0.7,
+0.9,
+0.032
+],
+"share": true,
+"mb": 0.06
+},
+{
+"f": "fridge",
+"label": "Fridge",
+"group": "Kitchen & bath",
+"size": [
+0.74,
+1.82,
+0.73
+],
+"share": true,
+"mb": 0.17
+},
+{
+"f": "counter",
+"label": "Kitchen counter",
+"group": "Kitchen & bath",
+"size": [
+2.44,
+1.192,
+0.645
+],
+"share": true,
+"mb": 0.82
+},
+{
+"f": "wall_cupboard",
+"label": "Wall cupboard",
+"group": "Kitchen & bath",
+"size": [
+2.4,
+0.66,
+0.375
+],
+"share": true,
+"mb": 0.13
+},
+{
+"f": "electric_stove",
+"label": "Stove",
+"group": "Kitchen & bath",
+"size": [
+0.503,
+0.859,
+0.648
+],
+"share": true,
+"mb": 1.07
+},
+{
+"f": "pan",
+"label": "Frying pan",
+"group": "Kitchen & bath",
+"size": [
+0.26,
+0.042,
+0.45
+],
+"share": true,
+"mb": 0.07
+},
+{
+"f": "plate",
+"label": "Plate of food",
+"group": "Kitchen & bath",
+"size": [
+0.26,
+0.043,
+0.26
+],
+"share": true,
+"mb": 0.08
+},
+{
+"f": "wooden_bowl_01",
+"label": "Wooden bowl",
+"group": "Kitchen & bath",
+"size": [
+0.313,
+0.094,
+0.309
+],
+"share": true,
+"mb": 0.91
+},
+{
+"f": "wine_bottles_01",
+"label": "Wine bottles",
+"group": "Kitchen & bath",
+"size": [
+0.676,
+0.331,
+0.081
+],
+"share": true,
+"mb": 2.02
+},
+{
+"f": "beer",
+"label": "Beer bottle",
+"group": "Kitchen & bath",
+"size": [
+0.07,
+0.235,
+0.07
+],
+"share": true,
+"mb": 0.03
+},
+{
+"f": "drink",
+"label": "Cocktail",
+"group": "Kitchen & bath",
+"size": [
+0.138,
+0.24,
+0.15
+],
+"share": true,
+"mb": 0.02
+},
+{
+"f": "strawberry_chocolate_cake",
+"label": "Cake",
+"group": "Kitchen & bath",
+"size": [
+0.42,
+0.136,
+0.413
+],
+"share": true,
+"mb": 1.74
+},
+{
+"f": "croissant",
+"label": "Croissant",
+"group": "Kitchen & bath",
+"size": [
+0.2,
+0.062,
+0.076
+],
+"share": true,
+"mb": 0.84
+},
+{
+"f": "hamburger_buns",
+"label": "Burger buns",
+"group": "Kitchen & bath",
+"size": [
+0.3,
+0.048,
+0.086
+],
+"share": true,
+"mb": 1.05
+},
+{
+"f": "food_apple_01",
+"label": "Apple",
+"group": "Kitchen & bath",
+"size": [
+0.098,
+0.085,
+0.096
+],
+"share": true,
+"mb": 0.51
+},
+{
+"f": "plunger",
+"label": "Plunger",
+"group": "Kitchen & bath",
+"size": [
+0.172,
+0.421,
+0.172
+],
+"share": true,
+"mb": 0.68
+},
+{
+"f": "floor_lamp",
+"label": "Floor lamp",
+"group": "Lamps & decor",
+"size": [
+0.4,
+1.639,
+0.4
+],
+"share": true,
+"mb": 0.02
+},
+{
+"f": "table_lamp",
+"label": "Table lamp",
+"group": "Lamps & decor",
+"size": [
+0.24,
+0.375,
+0.24
+],
+"share": true,
+"mb": 0.03
+},
+{
+"f": "desk_lamp_arm_01",
+"label": "Desk lamp",
+"group": "Lamps & decor",
+"size": [
+0.095,
+0.42,
+0.289
+],
+"share": true,
+"mb": 1.58
+},
+{
+"f": "chandelier_01",
+"label": "Chandelier",
+"group": "Lamps & decor",
+"size": [
+0.561,
+0.6,
+0.613
+],
+"share": true,
+"mb": 1.36
+},
+{
+"f": "hanging_industrial_lamp",
+"label": "Hanging lamp",
+"group": "Lamps & decor",
+"size": [
+0.243,
+0.6,
+0.243
+],
+"share": true,
+"mb": 1.4
+},
+{
+"f": "brass_candleholders",
+"label": "Candle holders",
+"group": "Lamps & decor",
+"size": [
+0.353,
+0.28,
+0.122
+],
+"share": true,
+"mb": 4.69
+},
+{
+"f": "candlestick",
+"label": "Candlestick",
+"group": "Lamps & decor",
+"size": [
+0.052,
+0.3,
+0.06
+],
+"share": true,
+"mb": 0.04
+},
+{
+"f": "lantern",
+"label": "Lantern",
+"group": "Lamps & decor",
+"size": [
+0.182,
+0.4,
+0.182
+],
+"share": true,
+"mb": 0.06
+},
+{
+"f": "fancy_picture_frame_01",
+"label": "Painting",
+"group": "Lamps & decor",
+"size": [
+0.603,
+0.464,
+0.02
+],
+"share": true,
+"mb": 0.82
+},
+{
+"f": "fancy_picture_frame_02",
+"label": "Tall painting",
+"group": "Lamps & decor",
+"size": [
+0.661,
+0.771,
+0.089
+],
+"share": true,
+"mb": 1.84
+},
+{
+"f": "wall_clock",
+"label": "Wall clock",
+"group": "Lamps & decor",
+"size": [
+0.32,
+0.32,
+0.047
+],
+"share": true,
+"mb": 0.67
+},
+{
+"f": "alarm_clock_01",
+"label": "Alarm clock",
+"group": "Lamps & decor",
+"size": [
+0.132,
+0.174,
+0.067
+],
+"share": true,
+"mb": 0.83
+},
+{
+"f": "vintage_grandfather_clock_01",
+"label": "Grandfather clock",
+"group": "Lamps & decor",
+"size": [
+0.626,
+2.191,
+0.427
+],
+"share": true,
+"mb": 1.14
+},
+{
+"f": "marble_bust_01",
+"label": "Marble bust",
+"group": "Lamps & decor",
+"size": [
+0.29,
+0.55,
+0.32
+],
+"share": true,
+"mb": 0.97
+},
+{
+"f": "horse_statue_01",
+"label": "Horse statue",
+"group": "Lamps & decor",
+"size": [
+0.179,
+0.24,
+0.117
+],
+"share": true,
+"mb": 1.35
+},
+{
+"f": "potted_plant_01",
+"label": "Big plant",
+"group": "Lamps & decor",
+"size": [
+0.587,
+1.35,
+0.633
+],
+"share": true,
+"mb": 6.45
+},
+{
+"f": "potted_plant_02",
+"label": "Plant",
+"group": "Lamps & decor",
+"size": [
+0.667,
+0.8,
+0.625
+],
+"share": true,
+"mb": 2.73
+},
+{
+"f": "potted_plant_04",
+"label": "Small plant",
+"group": "Lamps & decor",
+"size": [
+0.168,
+0.267,
+0.185
+],
+"share": true,
+"mb": 1.01
+},
+{
+"f": "book_encyclopedia_set_01",
+"label": "Row of books",
+"group": "Lamps & decor",
+"size": [
+0.551,
+0.237,
+0.163
+],
+"share": true,
+"mb": 3.25
+},
+{
+"f": "standing_chalkboard_01",
+"label": "Standing chalkboard",
+"group": "Lamps & decor",
+"size": [
+0.92,
+1.509,
+0.759
+],
+"share": true,
+"mb": 0.95
+},
+{
+"f": "classic_laptop",
+"label": "Laptop",
+"group": "Things to use",
+"size": [
+0.36,
+0.3,
+0.268
+],
+"share": true,
+"mb": 1.2
+},
+{
+"f": "clipboard",
+"label": "Clipboard",
+"group": "Things to use",
+"size": [
+0.229,
+0.042,
+0.337
+],
+"share": true,
+"mb": 0.7
+},
+{
+"f": "boombox",
+"label": "Boombox",
+"group": "Things to use",
+"size": [
+0.5,
+0.325,
+0.129
+],
+"share": true,
+"mb": 1.44
+},
+{
+"f": "vintage_suitcase",
+"label": "Suitcases",
+"group": "Things to use",
+"size": [
+0.5,
+0.177,
+0.074
+],
+"share": true,
+"mb": 1.61
+},
+{
+"f": "rubber_duck_toy",
+"label": "Rubber duck",
+"group": "Things to use",
+"size": [
+0.075,
+0.1,
+0.105
+],
+"share": true,
+"mb": 0.32
+},
+{
+"f": "envelope",
+"label": "Envelope",
+"group": "Things to use",
+"size": [
+0.22,
+0.14,
+0
+],
+"share": true,
+"mb": 0.03
+},
+{
+"f": "cardboard_box",
+"label": "Cardboard box",
+"group": "Things to use",
+"size": [
+0.401,
+0.302,
+0.303
+],
+"share": true,
+"mb": 0.13
+},
+{
+"f": "open_box",
+"label": "Open box",
+"group": "Things to use",
+"size": [
+0.546,
+0.305,
+0.268
+],
+"share": true,
+"mb": 0.17
+},
+{
+"f": "wooden_crate_01",
+"label": "Wooden crate",
+"group": "Things to use",
+"size": [
+0.825,
+0.35,
+0.409
+],
+"share": true,
+"mb": 0.95
+},
+{
+"f": "barrel_03",
+"label": "Barrel",
+"group": "Things to use",
+"size": [
+0.634,
+0.93,
+0.639
+],
+"share": true,
+"mb": 0.65
+},
+{
+"f": "watering_can_metal_01",
+"label": "Watering can",
+"group": "Things to use",
+"size": [
+0.191,
+0.197,
+0.452
+],
+"share": true,
+"mb": 1.25
+},
+{
+"f": "cashpile",
+"label": "Pile of cash",
+"group": "Things to use",
+"size": [
+0.62,
+0.084,
+0.535
+],
+"share": true,
+"mb": 2.64
+},
+{
+"f": "coins",
+"label": "Coins",
+"group": "Things to use",
+"size": [
+0.26,
+0.196,
+0.362
+],
+"share": true,
+"mb": 0.09
+},
+{
+"f": "ring",
+"label": "Ring",
+"group": "Things to use",
+"size": [
+0.024,
+0.033,
+0.012
+],
+"share": true,
+"mb": 0.04
+},
+{
+"f": "ring_box",
+"label": "Ring box",
+"group": "Things to use",
+"size": [
+0.05,
+0.073,
+0.077
+],
+"share": true,
+"mb": 0.16
+},
+{
+"f": "sunglasses",
+"label": "Sunglasses",
+"group": "Things to use",
+"size": [
+1.141,
+0.506,
+0.807
+],
+"share": true,
+"mb": 0.12
+},
+{
+"f": "didgeridoo",
+"label": "Didgeridoo",
+"group": "Things to use",
+"size": [
+0.108,
+1.5,
+0.108
+],
+"share": true,
+"mb": 0.06
+},
+{
+"f": "coffin",
+"label": "Coffin",
+"group": "Things to use",
+"size": [
+0.888,
+0.605,
+2.13
+],
+"share": true,
+"mb": 0.97
+},
+{
+"f": "tube",
+"label": "Swim ring",
+"group": "Things to use",
+"size": [
+0.9,
+0.645,
+0.868
+],
+"share": true,
+"mb": 0.15
+},
+{
+"f": "umbrella",
+"label": "Closed umbrella",
+"group": "Things to use",
+"size": [
+0.286,
+2.1,
+0.649
+],
+"share": true,
+"mb": 0.05
+},
+{
+"f": "poop",
+"label": "Poop",
+"group": "Things to use",
+"size": [
+0.2,
+0.143,
+0.2
+],
+"share": true,
+"mb": 0.08
+},
+{
+"f": "pulpit",
+"label": "Pulpit",
+"group": "Things to use",
+"size": [
+0.629,
+1.12,
+0.674
+],
+"share": true,
+"mb": 0.01
+},
+{
+"f": "tree",
+"label": "Pine tree",
+"group": "Outside",
+"size": [
+2.714,
+5.65,
+2.705
+],
+"share": true,
+"mb": 0.58
+},
+{
+"f": "tree1",
+"label": "Tall tree",
+"group": "Outside",
+"size": [
+2.586,
+6,
+2.7
+],
+"share": true,
+"mb": 0.8
+},
+{
+"f": "tree4",
+"label": "Round tree",
+"group": "Outside",
+"size": [
+3.561,
+6,
+3.781
+],
+"share": true,
+"mb": 0.91
+},
+{
+"f": "twisted",
+"label": "Red tree",
+"group": "Outside",
+"size": [
+3.01,
+5.4,
+2.622
+],
+"share": true,
+"mb": 0.97
+},
+{
+"f": "palm",
+"label": "Palm tree",
+"group": "Outside",
+"size": [
+2.59,
+5.5,
+2.469
+],
+"share": true,
+"mb": 0.35
+},
+{
+"f": "bushflower",
+"label": "Flower bush",
+"group": "Outside",
+"size": [
+1.09,
+0.9,
+1.118
+],
+"share": true,
+"mb": 1.12
+},
+{
+"f": "flower1",
+"label": "White flower",
+"group": "Outside",
+"size": [
+1.198,
+0.42,
+1.123
+],
+"share": true,
+"mb": 0.72
+},
+{
+"f": "flower2",
+"label": "Orange flower",
+"group": "Outside",
+"size": [
+1.373,
+0.42,
+1.344
+],
+"share": true,
+"mb": 0.72
+},
+{
+"f": "fern_02",
+"label": "Fern",
+"group": "Outside",
+"size": [
+1.973,
+0.428,
+1.724
+],
+"share": true,
+"mb": 0.53
+},
+{
+"f": "tree_stump_01",
+"label": "Tree stump",
+"group": "Outside",
+"size": [
+1.426,
+0.573,
+1.59
+],
+"share": true,
+"mb": 2.23
+},
+{
+"f": "dead_tree_trunk",
+"label": "Fallen trunk",
+"group": "Outside",
+"size": [
+3.051,
+0.29,
+0.278
+],
+"share": true,
+"mb": 3.27
+},
+{
+"f": "namaqualand_boulder_02",
+"label": "Boulder",
+"group": "Outside",
+"size": [
+2.532,
+0.883,
+1.234
+],
+"share": true,
+"mb": 3.45
+},
+{
+"f": "rocks",
+"label": "Rocks",
+"group": "Outside",
+"size": [
+2.4,
+0.71,
+0.434
+],
+"share": true,
+"mb": 0.28
+},
+{
+"f": "campfire",
+"label": "Campfire",
+"group": "Outside",
+"size": [
+0.75,
+0.288,
+0.763
+],
+"share": true,
+"mb": 0.08
+},
+{
+"f": "tent",
+"label": "Tent",
+"group": "Outside",
+"size": [
+2.118,
+1.5,
+3.613
+],
+"share": true,
+"mb": 0.04
+},
+{
+"f": "fence",
+"label": "Fence",
+"group": "Outside",
+"size": [
+3,
+1,
+0.052
+],
+"share": true,
+"mb": 0.06
+},
+{
+"f": "mailbox",
+"label": "Mailbox",
+"group": "Outside",
+"size": [
+0.216,
+1.225,
+0.42
+],
+"share": true,
+"mb": 0.13
+},
+{
+"f": "garden_gnome",
+"label": "Garden gnome",
+"group": "Outside",
+"size": [
+0.258,
+0.599,
+0.21
+],
+"share": true,
+"mb": 1.37
+},
+{
+"f": "street_lamp_01",
+"label": "Street lamp",
+"group": "Outside",
+"size": [
+0.704,
+3.871,
+0.386
+],
+"share": true,
+"mb": 1.26
+},
+{
+"f": "fire_hydrant",
+"label": "Fire hydrants",
+"group": "Outside",
+"size": [
+0.875,
+0.799,
+0.318
+],
+"share": true,
+"mb": 2.57
+},
+{
+"f": "street_rat",
+"label": "Rat",
+"group": "Cars & animals",
+"size": [
+0.078,
+0.082,
+0.36
+],
+"share": true,
+"mb": 2.25
+},
+{
+"f": "spider",
+"label": "Spider",
+"group": "Cars & animals",
+"size": [
+0.089,
+0.032,
+0.075
+],
+"share": true,
+"mb": 0.3
+},
+{
+"f": "fly",
+"label": "Fly",
+"group": "Cars & animals",
+"size": [
+0.005,
+0.002,
+0.004
+],
+"share": true,
+"mb": 0.19
+}
+]
+}

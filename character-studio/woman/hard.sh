@@ -1,0 +1,2 @@
+cd ../woman; (cd ../build; python fit.py ../man/closet.glb man_test.glb man ../woman/test_closet_man.glb & python fit.py ../woman/closet.glb ../woman/woman_test.glb woman ../woman/test_closet_woman.glb; wait) | sort | uniq -c | wc -l
+(bash cc.sh man Top_Tee,Bottom_Suit,Shoes_Boots,Skin_Arms Kneel,ArmsFolded > h1.txt; bash cc.sh man Top_Jumper,Bottom_Jeans,Shoes_Sneakers ArmsFolded > h2.txt) & (bash cc.sh woman Top_Jumper,Bottom_Jeans,Shoes_Sneakers Fall,Run,Throw > h3.txt;  bash cc.sh woman Top_Blouse,Bottom_Crop,Shoes_Flats,Skin_Ankles Run > h4.txt) & wait; cat h?.txt

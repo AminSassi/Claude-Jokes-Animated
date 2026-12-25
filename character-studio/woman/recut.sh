@@ -1,0 +1,4 @@
+# recut both closets after a small change: only the changed pieces are painted again
+one(){ bash ../woman/run.sh wardrobe w1c.blend | grep -v HIPEW | grep "sole\|Error\|line [0-9]"; echo "[$SECONDS s] $1 cut"; (ONLY=Bottom_Jeans bash ../woman/run.sh closet_maps wardrobe.blend | grep "Error" ) & (ONLY=Shoes_Sneakers bash ../woman/run.sh closet_maps wardrobe.blend | grep "Error") & wait
+ python closet_paint.py | tail -1; bash ../woman/run.sh closet_export wardrobe.blend | grep "Error\|line [0-9]"; echo "[$SECONDS s] $1 built"; ls -la closet.glb | awk '{print $5,$8}'; (cd ../build; python fit.py ../$1/closet.glb $2 $1 ../woman/test_closet_$1.glb | grep -c largest); echo "[$SECONDS s] $1 fitted"; }
+(cd ../man; export WHO=man WAIST=1.030; one man man_test.glb) & (one woman ../woman/woman_test.glb) & wait

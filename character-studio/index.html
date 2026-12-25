@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Character Studio</title>
+<style>html,body{margin:0;height:100%;overflow:hidden;background:#c9ccd1}canvas{display:block;touch-action:none;cursor:grab}canvas:active{cursor:grabbing}
+#bar{position:fixed;left:0;right:0;bottom:14px;display:flex;flex-direction:column;align-items:center;gap:7px;pointer-events:none}
+nav{display:flex;gap:6px;pointer-events:auto;flex-wrap:wrap;justify-content:center;max-width:calc(100vw - 20px)}#cats button{font-weight:650}.cam button{padding:5px 11px;font-size:13px}
+nav button[aria-pressed=true]{background:#23272e;color:#fff;border-color:#23272e}
+nav button{font:500 14px system-ui,sans-serif;color:#23272e;background:#eef0f2;border:1px solid #9aa0a9;border-radius:6px;padding:8px 13px;cursor:pointer}
+nav button:not([aria-pressed=true]):hover{background:#fff}nav button:focus-visible{outline:2px solid #23272e;outline-offset:2px}
+#who{position:fixed;top:14px;left:50%;transform:translateX(-50%);flex-wrap:nowrap}
+#closetBtn{margin-left:14px}#closetBtn[aria-expanded=true],.pane[aria-expanded=true]{background:#23272e;color:#fff}
+#closet,#world{position:fixed;top:0;right:0;bottom:0;width:min(272px,46vw);overflow-y:auto;box-sizing:border-box;padding:16px 14px 24px;background:#eef0f2;border-left:1px solid #9aa0a9;font:400 13px/1.35 system-ui,sans-serif;color:#23272e}#closet[hidden],#world[hidden],[hidden]{display:none!important}
+#closet h2,#world h2{font:650 14px system-ui,sans-serif;margin:0 0 8px}#closet section+section,#closet div+section,#world *+section{margin-top:20px}
+.pieces{display:grid;grid-template-columns:repeat(auto-fill,minmax(70px,1fr));gap:8px}.pieces button{font:inherit;font-size:12px;color:inherit;padding:0 0 5px;border:2px solid transparent;background:#dfe2e6;border-radius:8px;cursor:pointer;overflow:hidden;display:flex;flex-direction:column;align-items:center;gap:3px;text-align:center;line-height:1.2}.pieces img{width:100%;aspect-ratio:1;display:block;object-fit:cover}.pieces span{padding:0 3px}
+.pieces button:hover{background:#d2d6dc}.pieces button[aria-pressed=true]{border-color:#23272e;font-weight:600}
+.dots{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;align-items:center}.dots button{width:22px;height:22px;border-radius:50%;border:1px solid #7d838d;cursor:pointer;padding:0}.dots button[aria-pressed=true]{outline:2px solid #23272e;outline-offset:2px}.dots input{width:30px;height:24px;padding:0;border:1px solid #7d838d;border-radius:5px;background:none;cursor:pointer}
+.outfits>div{display:flex;gap:4px;margin-bottom:6px}.wear{flex:1;min-width:0;display:flex;align-items:center;gap:4px;font:inherit;color:inherit;background:#fff;border:1px solid #9aa0a9;border-radius:6px;padding:7px 9px;cursor:pointer;text-align:left}.wear span{margin-left:5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.wear i{width:12px;height:12px;border-radius:50%;border:1px solid #7d838d;flex:none}.wear[aria-pressed=true]{border-color:#23272e;box-shadow:inset 0 0 0 1px #23272e;font-weight:600}.x{width:30px;border:1px solid #9aa0a9;border-radius:6px;background:none;color:inherit;font-size:16px;cursor:pointer}.x:hover,.wear:hover{background:#dfe2e6}
+.save{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.save input{flex:1 1 110px;min-width:0;font:inherit;padding:7px 9px;border:1px solid #9aa0a9;border-radius:6px;background:#fff;color:inherit}.save button{font:600 13px system-ui,sans-serif;padding:7px 11px;border-radius:6px;border:1px solid #23272e;background:#23272e;color:#fff;cursor:pointer}.note{margin:8px 0 0;color:#4a505a}#closet :focus-visible,#world :focus-visible{outline:2px solid #23272e;outline-offset:2px}
+.closetOpen #bar,.closetOpen #who{--w:min(272px,46vw)}.closetOpen #bar{right:var(--w)}.closetOpen #bar nav{max-width:calc(100vw - var(--w) - 16px)}.closetOpen #who{left:calc((100% - var(--w))/2)}
+#world .places{grid-template-columns:repeat(auto-fill,minmax(100px,1fr))}#world .places img{aspect-ratio:4/3}#world .note{margin:0 0 10px}#world .note:empty{display:none}#world .wear{display:flex;width:100%;box-sizing:border-box}@media(max-width:620px){#who{flex-wrap:wrap;justify-content:center;width:calc(100vw - var(--w,0px) - 16px)}}
+#msg{position:fixed;left:50%;top:45%;transform:translate(-50%,-50%);font:500 15px system-ui,sans-serif;color:#23272e}</style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.186.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.186.0/examples/jsm/"}}</script>
+</head><body><div id="msg" role="status">Loading…</div>
+<nav id="who" aria-label="Character"></nav><aside id="closet" aria-label="Closet" hidden></aside><aside id="world" aria-label="Places and objects" hidden></aside>
+<div id="bar"><nav id="moves" aria-label="Moves"></nav><nav id="cats" aria-label="Groups"></nav>
+<nav aria-label="Camera views" class="cam"><button data-v="front">Front</button><button data-v="side">Side</button><button data-v="back">Back</button><button data-v="face">Head</button><button data-v="hand">Hand</button></nav></div><script type="module">
+import * as THREE from "three";
+import { OrbitControls } from "three/addons/controls/OrbitControls.js";
+import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
+import { openCloset } from "/closet.js";
+import { openWorld } from "/world.js";
+import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
+
+const BG = "#c9ccd1";
+const renderer = new THREE.WebGLRenderer({ antialias: true });
+renderer.setPixelRatio(Math.max(devicePixelRatio, 2));
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.shadowMap.enabled = true;
+document.body.appendChild(renderer.domElement);
+
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(BG);
+scene.fog = new THREE.Fog(BG, 9, 24);
+scene.environment = new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(), 0.04).texture;
+scene.environmentIntensity = 0.32;
+
+const key = new THREE.DirectionalLight("#fff4e6", 2.2);
+key.position.set(2.5, 4.5, 3.5); key.castShadow = true;
+key.shadow.mapSize.set(2048, 2048); key.shadow.radius = 5; key.shadow.normalBias = 0.02;
+Object.assign(key.shadow.camera, { left: -2.5, right: 2.5, top: 3, bottom: -1.5, near: 0.5, far: 14 });
+scene.add(key);
+const rim = new THREE.DirectionalLight("#dfe8ff", 1.6); rim.position.set(-3, 2.6, -3); scene.add(rim);
+
+// Empty stage: 1 unit = 1 metre
+const floor = new THREE.Mesh(new THREE.PlaneGeometry(80, 80), new THREE.ShadowMaterial({ opacity: 0.28, depthWrite: false }));
+floor.rotation.x = -Math.PI / 2; floor.receiveShadow = true; scene.add(floor);
+const grid = new THREE.GridHelper(40, 80, "#7c828d", "#7c828d");
+grid.material.transparent = true; grid.material.opacity = 0.9; scene.add(grid);
+
+// ---- who is on stage: the page opens on the newest character
+const Q = new URLSearchParams(location.search), CAST = { woman: "Woman", man: "Man" }, WHO = /^(woman|man)$/.test(Q.get("who")) ? Q.get("who") : "woman";
+document.getElementById("who").replaceChildren(...Object.entries(CAST).map(([k, t]) => { const b = document.createElement("button"); b.textContent = t; b.setAttribute("aria-pressed", WHO.startsWith(k)); b.onclick = () => { if (k !== WHO) location.search = "?who=" + k; }; return b; }), Object.assign(document.createElement("button"), { id: "closetBtn", textContent: "Closet", hidden: true }));
+const camera = new THREE.PerspectiveCamera(35, 1, 0.02, 100);
+const controls = new OrbitControls(camera, renderer.domElement);
+controls.enableDamping = true; controls.minDistance = 0.25; controls.maxDistance = 14; controls.maxPolarAngle = Math.PI * 0.52;
+camera.position.set(2.2, 1.9, 4.6); controls.target.set(0, 0.9, 0);
+
+// Keep the same view when the page reloads after an edit
+const VIEWS = { front: [[0, 1.0, 4.4], [0, 0.86, 0]], side: [[4.4, 1.0, 0], [0, 0.85, 0]], back: [[0, 1.0, -4.4], [0, 0.85, 0]], face: [[0.28, 1.64, 0.95], [0, 1.60, 0.02]], hand: [[0.98, 0.98, 0.5], [0.4, 0.84, 0.06]] };
+let goal = null;
+const handView = () => { const b = window.studio?.body?.getObjectByName("handR"); if (!b) return; const w = b.getWorldPosition(new THREE.Vector3()); const low = w.y < 1.0 && !clips[move]?.getClip().userData.props?.length; const f = low ? [-0.6, 0.12, 0.4] : [-0.24, 0.2, 0.7]; VIEWS.hand = [[w.x + f[0], w.y + f[1], w.z + f[2]], [w.x + 0.03, w.y - (low ? 0.06 : 0), w.z + (low ? 0 : 0.05)]]; };
+const faceView = () => { const b = window.studio?.body?.getObjectByName("head"); if (!b) return; const w = b.localToWorld(new THREE.Vector3(0, 0.1, 0)); VIEWS.face = [[w.x + 0.24, w.y + 0.03, w.z + 1.05], [w.x, w.y - 0.02, w.z]]; };
+let move = "Stand", mixer, clips = {}, props = {};
+const go = (v, now) => { if (v === "hand") handView(); if (v === "face") faceView(); goal = { p: new THREE.Vector3(...VIEWS[v][0]), t: new THREE.Vector3(...VIEWS[v][1]) }; if (now) { camera.position.copy(goal.p); controls.target.copy(goal.t); goal = null; } };
+document.querySelectorAll("[data-v]").forEach(b => b.onclick = () => go(b.dataset.v));
+controls.addEventListener("start", () => { goal = null; });
+const saved = JSON.parse(sessionStorage.getItem("view3") || "null");
+if (saved) { camera.position.fromArray(saved.p); controls.target.fromArray(saved.t); } else go("front", true);
+controls.addEventListener("change", () => sessionStorage.setItem("view3", JSON.stringify({ p: camera.position.toArray(), t: controls.target.toArray() })));
+
+const fit = () => { const w = innerWidth, h = innerHeight, side = Math.max(document.getElementById("closet").offsetWidth, document.getElementById("world").offsetWidth); renderer.setSize(w, h); camera.aspect = w / Math.max(h, 1); camera.fov = Math.min(60, 35 * (side ? Math.max(1, .82 * h / Math.max(w - side, 1)) : 1)); camera.setViewOffset(w, h, side / 2, Math.min(64, h * 0.08), w, h); camera.updateProjectionMatrix(); };
+addEventListener("resize", fit); fit();
+const clock = new THREE.Timer();
+// ---- moves
+const GROUPS = {
+  Standing: { Stand: "Stand", Talk: "Talk", Wave: "Wave", Point: "Point", ArmsFolded: "Arms folded", ThumbsUp: "Thumbs up", No: "Say no" },
+  Moving: { Walk: "Walk", WalkFast: "Walk fast", Jog: "Jog", Run: "Run", Sneak: "Sneak", Jump: "Jump", WalkCup: "Walk with cup", CarryBox: "Carry a box" },
+  Sitting: { SitDown: "Sit down", Sit: "Sit", SitTalk: "Sit and talk", StandUp: "Stand up", Drive: "Drive" },
+  Holding: { PickUp: "Pick up a cup", Cup: "Hold cup", Drink: "Drink", Paper: "Read paper", Phone: "Phone call", Drill: "Drill" },
+  Action: { Push: "Push", Throw: "Throw", Dance: "Dance", Kneel: "Kneel", Fall: "Fall", GetUp: "Get up" },
+  Face: { "f:": "Normal", "f:happy": "Happy", "f:sad": "Sad", "f:angry": "Angry", "f:surprised": "Surprised", "f:talk": "Talking" } };
+const FACES = { "": {}, happy: { smile: 1, squint: 0.3 }, sad: { browSad: 1, frown: 0.65 }, angry: { browDown: 1, squint: 0.3, mouthPress: 0.6, frown: 0.25 }, surprised: { browUp: 1, eyeWide: 1, jawOpen: 0.6 }, talk: {} };
+const MOOD = { Wave: { smile: 0.8 }, ThumbsUp: { smile: 0.8, squint: 0.2 }, Dance: { smile: 0.9, squint: 0.2 }, No: { browDown: 0.5, frown: 0.3 }, Push: { browDown: 0.8, mouthPress: 0.6, squint: 0.4 }, Fall: { browUp: 0.9, eyeWide: 1, jawOpen: 0.5 }, Run: { lipsOpen: 0.8, jawOpen: 0.12 }, Jog: { lipsOpen: 0.5 }, Sneak: { browDown: 0.4 }, Throw: { browDown: 0.5 }, Drill: { browDown: 0.35 }, Paper: { browDown: 0.2 } };
+const TALKS = new Set(["Talk", "SitTalk", "Phone"]);
+let face = "", group = sessionStorage.getItem("group") || "Standing", ground = 0, dist = 0, showAt = 0, again = 0;
+const $ = id => document.getElementById(id);
+const paint = () => {
+  $("cats").replaceChildren(...Object.keys(GROUPS).map(g => { const b = document.createElement("button"); b.textContent = g; b.dataset.g = g; b.setAttribute("aria-pressed", g === group); b.onclick = () => { group = g; sessionStorage.setItem("group", g); paint(); if (g === "Face") go("face"); }; return b; }));
+  $("moves").replaceChildren(...Object.entries(GROUPS[group]).map(([k, t]) => { const b = document.createElement("button"), f = k.startsWith("f:"); b.textContent = t; b.dataset.p = k; b.setAttribute("aria-pressed", f ? k.slice(2) === face : k === move); b.onclick = () => { if (f) { face = k.slice(2); } else { if (window.studio.world && !window.studio.world.roomFor(k)) return; face = ""; setMove(k); } paint(); }; return b; }));
+};
+const setMove = (name, now) => {
+  const next = clips[name]; if (!next) return; const old = clips[move], d = next.getClip().userData, T = now ? 0 : 0.35;
+  for (const k in clips) if (clips[k] !== next && clips[k] !== old) clips[k].stop();
+  next.reset().setLoop(d.loop ? THREE.LoopRepeat : THREE.LoopOnce); next.clampWhenFinished = true; next.setEffectiveWeight(1).play();
+  if (old && old !== next) { if (T) old.crossFadeTo(next, T, false); else old.stop(); }
+  move = name; again = 0; showAt = now ? 0 : performance.now() + T * 1000; for (const k in props) props[k].visible = now ? d.props.includes(k) : false;
+  sessionStorage.setItem("move", name); paint();
+};
+// ---- face: blinking, talking, moods
+const morphs = []; const W = {}; let blinkT = 2, blinkP = -1, vis = {}, visT = 0;
+const VIS = [{ jawOpen: 0.5 }, { jawOpen: 0.32, mouthWide: 0.5 }, { jawOpen: 0.28, mouthO: 0.7 }, { mouthPress: 0.9 }, { jawOpen: 0.12, mouthF: 0.8 }, { jawOpen: 0.2, lipsOpen: 0.6 }, { jawOpen: 0.4, mouthO: 0.35 }, { jawOpen: 0.18, mouthWide: 0.7 }];
+const drive = dt => {
+  const want = { ...(face ? FACES[face] : MOOD[move] || (WHO === "woman" ? { smile: 0.3, squint: 0.08 } : {})) }, talking = face === "talk" || (!face && TALKS.has(move));
+  if (talking) { visT -= dt; if (visT < 0) { vis = Math.random() < 0.14 ? {} : VIS[Math.floor(Math.random() * VIS.length)]; visT = 0.085 + Math.random() * 0.08 + (vis.jawOpen === undefined && !vis.mouthPress ? 0.25 : 0); } for (const k in vis) want[k] = (want[k] || 0) + vis[k]; }
+  for (const k in W) if (!/blink|lidArc/.test(k)) W[k] += ((want[k] || 0) - W[k]) * (1 - Math.exp(-dt * (/jaw|mouth|lips/.test(k) && talking ? 22 : 9)));
+  blinkT -= dt; if (blinkT < 0 && blinkP < 0) { blinkP = 0; blinkT = 2 + Math.random() * 3.5; }
+  let t = 0; if (blinkP >= 0) { blinkP += dt / 0.2; t = blinkP < 0.4 ? blinkP / 0.4 : Math.max(0, 1 - (blinkP - 0.4) / 0.6); if (blinkP > 1) blinkP = -1; }
+  if (window.studio.lid !== undefined) t = window.studio.lid;
+  t *= 1 - 0.38 * (W.squint || 0);   // squinting already closes part of the way
+  for (const s of "LR") { W["blink" + s] = t; W["lidArc" + s] = 4 * t * (1 - t); }
+  for (const m of morphs) for (const k in m.morphTargetDictionary) m.morphTargetInfluences[m.morphTargetDictionary[k]] = W[k] || 0;
+};
+const BASE = "models/";
+new GLTFLoader().load(`models/${WHO}.glb`, g => {
+  const hair = [];
+  g.scene.traverse(o => { if (!o.isMesh) return; o.castShadow = o.receiveShadow = true; o.frustumCulled = false; const m = o.material;
+    if (/Hair_/.test(m.name)) { m.side = THREE.DoubleSide; m.transparent = false; m.alphaTest = 0.5; m.map.anisotropy = 16; hair.push(o); }
+    for (const k of ['map','normalMap','roughnessMap']) if (m[k]) m[k].anisotropy = 16;
+    if (/Brow|Lash|PaperWhite|Shirt|Trousers|Shoes/.test(m.name)) m.side = THREE.DoubleSide;
+    if (/Lash|Brow/.test(m.name)) o.castShadow = false; });
+  // hair: solid strands first, then the soft see-through ends blended over them
+  hair.forEach(o => { const s = o.clone(); s.material = o.material.clone(); Object.assign(s.material, { transparent: true, alphaTest: 0.02, depthWrite: false }); s.castShadow = false; s.renderOrder = 2; s.bind(o.skeleton, o.bindMatrix); o.parent.add(s); });
+  g.scene.traverse(o => { const k = /^Prop_([A-Za-z]+)$/.exec(o.name); if (k) { props[k[1]] = o; o.visible = false; } if (o.morphTargetDictionary) { morphs.push(o); for (const n in o.morphTargetDictionary) W[n] = 0; } });
+  mixer = new THREE.AnimationMixer(g.scene); g.animations.forEach(c => { clips[c.name] = mixer.clipAction(c); });
+  mixer.addEventListener("finished", () => { again = performance.now() + 1300; });
+  scene.add(g.scene); Object.assign(window.studio, { body: g.scene, setMove, props, clips, mixer, W, morphs }); const m0 = sessionStorage.getItem("move"); group = Object.keys(GROUPS).find(k => GROUPS[k][clips[m0] ? m0 : "Stand"]) || group; setMove(clips[m0] ? m0 : "Stand", true); $("msg").remove(); openCloset({ THREE, who: WHO, body: g.scene, renderer, scene, base: BASE }).then(async c => { window.studio.closet = c; window.studio.world = await openWorld({ THREE, scene, renderer, camera, controls, key, floor, grid, body: g.scene, moveNow: () => move }); });
+}, undefined, e => { document.getElementById("msg").textContent = `The ${WHO} could not load. Reload this page.`; console.error(e); });
+
+new EventSource("/changes").onmessage = () => location.reload();
+renderer.setAnimationLoop(() => {
+  if (goal) { camera.position.lerp(goal.p, 0.14); controls.target.lerp(goal.t, 0.14); if (camera.position.distanceTo(goal.p) < 0.004) goal = null; }
+  clock.update(); const dt = Math.min(clock.getDelta(), 0.05);
+  if (mixer && !window.studio.hold) { mixer.update(dt); drive(dt); const d = clips[move].getClip().userData, now = performance.now();
+    if (showAt && now > showAt) { showAt = 0; for (const k in props) props[k].visible = d.props.includes(k); }
+    if (again && now > again) { again = 0; clips[move].reset().play(); }
+    ground += (d.speed - ground) * (1 - Math.exp(-dt * 8)); dist += ground * dt; grid.position.z = -(dist % 0.5); } controls.update(); window.studio.world?.tick(dt); renderer.render(scene, camera); });
+window.studio = { go, THREE, scene, camera, controls, renderer };
+</script></body></html>

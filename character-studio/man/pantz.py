@@ -1,0 +1,6 @@
+import sys,numpy as np; sys.path.insert(0,'../build'); import contact_audit as A
+G=A.Glb('../build/man_test.glb'); n=next(q for q in G.N if q.get('name')=='Trousers'); V=[];F=[];o=0
+for p in G.j['meshes'][n['mesh']]['primitives']: v=G.acc(p['attributes']['POSITION']).astype(float); V.append(np.c_[v[:,0],-v[:,2],v[:,1]]); F.append(G.acc(p['indices']).reshape(-1,3).astype(int)+o); o+=len(v)
+np.savez('trousers_final.npz',V=np.concatenate(V),F=np.concatenate(F)); V=np.concatenate(V); print('final trousers top',V[:,2].max().round(4)); w=V[(V[:,2]>.99)]; print('front y',w[:,1].min().round(4),'back',w[:,1].max().round(4))
+C=A.Glb('closet.glb'); n=next(q for q in C.N if q.get('name')=='Top_Jumper'); v=np.concatenate([C.acc(p['attributes']['POSITION']) for p in C.j['meshes'][n['mesh']]['primitives']]); v=np.c_[v[:,0],-v[:,2],v[:,1]]; h=v[v[:,2]<1.03]; h=h[np.abs(h[:,0])<.2]; print('jumper hem z',h[:,2].min().round(4),'front y',h[:,1].min().round(4),'back',h[:,1].max().round(4))
+for x in np.arange(-.1,.11,.04): a=V[(np.abs(V[:,0]-x)<.012)&(V[:,2]>.985)&(V[:,1]<0)]; b=v[(np.abs(v[:,0]-x)<.012)&(v[:,2]<1.03)&(v[:,1]<0)]; print(round(x,2),'trouser front',a[:,1].min().round(4) if len(a) else None,'z',a[:,2].max().round(3),'jumper',b[:,1].min().round(4) if len(b) else None)

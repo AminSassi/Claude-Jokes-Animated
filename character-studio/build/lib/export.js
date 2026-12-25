@@ -1,0 +1,17 @@
+import * as F from "/engine/film.js"; import * as X from "/engine/sets.js"; const { THREE, scene, renderer } = F; await document.fonts.load("900 80px Montserrat");
+const V = (...a) => new THREE.Vector3(...a), IDS = [...Array(15)].map((_, i) => String(i + 1).padStart(2, "0"));
+const idle = async (n = 400) => { const m = THREE.DefaultLoadingManager; await new Promise(r => setTimeout(r, n)); for (let i = 0; i < 100 && window.pending > 0; i++) await new Promise(r => setTimeout(r, 100)); };
+window.pending = 0; THREE.DefaultLoadingManager.onStart = () => { pending = 1; }; THREE.DefaultLoadingManager.onLoad = () => { pending = 0; };
+const film = st => ({ st, actors: new Proxy({}, { get: () => undefined }), temps: [], tmp(n, o) { this[n] = o; return o; }, sets: {} });
+export const stories = {}; export async function story(id) { return stories[id] ??= (await import(`/stories/${id}.js`)).default; }
+/** the room exactly as in the first shot that uses it */
+export async function room(id, n) { const st = await story(id), f = film(st), g = await st.sets[n](f); let s = null, first; for (const [, o] of st.shots) { s = o.set || s; if (s === n) { first ??= { ...o, set: s, a: 0, b: 2, i: 0 }; } } try { g.userData.tick?.(0.5, 0.5, { ...first, fe: undefined }, f); } catch (e) { console.warn(id, n, "tick", e.message); } g.userData.used = !!first; return g; }
+const clear = () => { for (const o of [...scene.children]) if (o.userData.lib) { o.removeFromParent(); } };
+export async function photo(g, { w = 480, h = 360, az = 25, el = 28, tod = "day", far } = {}) {
+  clear(); g.userData.lib = 1; scene.add(g); await idle(); g.updateWorldMatrix(true, true); const U = g.userData, inside = !!U.walls; renderer.setSize(w, h, false); const cam = new THREE.PerspectiveCamera(inside ? 46 : 42, w / h, .05, 200), b = new THREE.Box3();
+  if (inside) for (const W of U.walls) b.expandByPoint(W.getWorldPosition(V())); else b.set(V(-3.5, 0, -4), V(3.5, 2, 4)); b.expandByPoint(b.getCenter(V()).setY(1.6)); const c = b.getCenter(V()), s = b.getSize(V()), D = far || (inside ? Math.max(s.x, s.z) * 1.35 + 1 : 9), A = az * Math.PI / 180, E = el * Math.PI / 180; c.y = .8; cam.position.set(c.x + D * Math.sin(A) * Math.cos(E), .8 + D * Math.sin(E), c.z + D * Math.cos(A) * Math.cos(E)); cam.lookAt(c);
+  const hid = []; if (inside) { for (const W of U.walls) { const q = W.userData.wall; if (cam.position.clone().sub(q.p).dot(q.n) < 0) { W.visible = false; hid.push(W); } } if (U.ceil) { U.ceil.visible = false; hid.push(U.ceil); } }
+  F.key.position.set(c.x + 3, 7, c.z + 5); F.key.target.position.copy(c); Object.assign(F.key.shadow.camera, { left: -8, right: 8, top: 8, bottom: -8, near: .1, far: 30 }); F.key.shadow.camera.updateProjectionMatrix(); F.fill.position.set(-5, 4, 4); F.rim.position.set(0, 5, -6); F.hemi.intensity = 1.2; scene.background = new THREE.Color("#b9d4e4"); scene.environmentIntensity = .55; F.key.target.updateMatrixWorld();
+  renderer.render(scene, cam); hid.forEach(o => { o.visible = true; }); return renderer.domElement; }
+export function stats(g) { let t = 0, m = 0; const names = new Set(); g.traverse(o => { if (o.isMesh) { m++; t += (o.geometry.index ? o.geometry.index.count : o.geometry.attributes.position.count) / 3 * (o.isInstancedMesh ? o.count : 1); } if (/^(ph:|lib\/)/.test(o.name)) names.add(o.name); }); return { m, t: Math.round(t), names: [...names] }; }
+window.L = { F, X, THREE, story, room, photo, stats, idle, IDS, clear }; window.list = {}; window.libReady = 1; document.body.append(renderer.domElement);

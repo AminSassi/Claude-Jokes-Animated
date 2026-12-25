@@ -16,6 +16,7 @@ Built between 2026-11-16 and 2026-11-27 by Amin Sassi with Claude Code. Three fi
 | [`STORY_FORMULAS.md`](STORY_FORMULAS.md) | Comedy and narrative patterns: script format, pacing, camera grammar for 9:16, reaction cuts, captions, SFX triggers, @nuri.sse analysis |
 | [`TECHNICAL_PATTERNS.md`](TECHNICAL_PATTERNS.md) | Engine API and boilerplate: stage, loadActor normalisation, Film timeline, gestures, hands/grips, IK, sit/bend layers, lip-sync, captions, render pipeline, solved bugs |
 | [`EPISODE_LOG.md`](EPISODE_LOG.md) | Chronological log of every episode: scripts, owner feedback (verbatim), fixes, outputs, pending ideas |
+| [`character-studio/`](character-studio/) | **Newest (2026-12-25).** 38 ready rooms and 105 objects as `.glb`, the closets, the side-panel page, the contact checks and the code of the 15 Weird Stories |
 | [`studio/`](studio/) | **Full code snapshot** of the studio (engine, sets, props, tools, the 3 story pages, the 29 character GLBs, audio scripts). Copy it out and run it. |
 
 ## Tech stack
