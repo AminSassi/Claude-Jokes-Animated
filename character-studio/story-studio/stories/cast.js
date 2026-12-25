@@ -1,0 +1,4 @@
+import * as X from "/engine/sets.js";
+const P = { son: { base: "man", face: 0 }, wife: { base: "woman", face: 0 }, gran: { base: "oldwoman" }, gramps: { base: "oldman" } }, row = (o, n = {}) => Object.fromEntries(Object.keys(P).map((k, i) => [k, { at: [-1.05 + i * .7, 0], ...o, ...(n[k] || {}) }]));
+export default { raw: true, cast: P, sets: { hall: () => X.living({ noArm: true }).then(g => { g.userData.ct.position.z = -.75; return g; }) },
+shots: [[0, { set: "hall", cam: { p: [0, 1.25, 4.6], t: [0, .95, 0], fov: 40 }, ...row({ do: "Stand" }) }], [2, { cam: { p: [-.7, 1.6, 2.1], t: [-.7, 1.45, 0], fov: 38 }, ...row({ do: "Talk", mood: "happy" }) }], [4, { cam: { p: [.7, 1.6, 2.1], t: [.7, 1.42, 0], fov: 38 }, ...row({ do: "ArmsFolded", mood: "suspicious" }) }], [6, { cam: { p: [0, 1.25, 4.6], t: [0, .95, 0], fov: 40 }, ...row({ do: "Phone" }, { gran: { do: "Cup" }, gramps: { do: "Paper" } }) }]] };

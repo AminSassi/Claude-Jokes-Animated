@@ -1,0 +1,25 @@
+// Puts clothes from the approved closet on one person. Same rules as the studio page (character-studio/closet.js), without its buttons.
+import * as THREE from "three";
+export const START = { woman: { top: "Top_Knit", topC: "#b3524f", bottom: "Bottom_Wide", bottomC: "#2b3148", shoes: "Shoes_Boots", shoesC: "#25201f" }, man: { top: "Top_Shirt", topC: "#90b0d3", bottom: "Bottom_Chinos", bottomC: "#4d4e58", shoes: "Shoes_Leather", shoesC: "#7a4b33" },
+  oldman: { top: "Top_Jumper", topC: "#8a5a44", bottom: "Bottom_Suit", bottomC: "#5d5a52", shoes: "Shoes_Leather", shoesC: "#4a2f22" }, oldwoman: { top: "Top_Blouse", topC: "#a98fb5", bottom: "Bottom_Wide", bottomC: "#54505c", shoes: "Shoes_Flats", shoesC: "#5b3a36" } };
+const his = { Top_Shirt: /^(Shirt|Belt|Buckle)/, Bottom_Chinos: /^(Trousers|BeltLoops)/, Shoes_Leather: /^Shoes/ }, OWN = { man: his, oldman: his };   // pieces that are part of the character's own model
+const KEEP = /_Sole|Lace|Leather$|Belt|Buckle|Metal/, plainOf = new Map();
+const plain = (map, uv) => { if (plainOf.has(map.uuid)) return plainOf.get(map.uuid);
+  const w = Math.min(2048, map.image.width), h = Math.min(2048, map.image.height), c = document.createElement("canvas"); c.width = w; c.height = h; const x = c.getContext("2d", { willReadFrequently: true }); x.drawImage(map.image, 0, 0, w, h); const d = x.getImageData(0, 0, w, h), p = d.data; let t = [0, 0, 0], n = 0;
+  for (let j = 0; j < uv.count; j += 5) { const f = v => v - Math.floor(v), i = 4 * (Math.floor(f(uv.getY(j)) * (h - 1)) * w + Math.floor(f(uv.getX(j)) * (w - 1))); t[0] += p[i]; t[1] += p[i + 1]; t[2] += p[i + 2]; n++; } t = t.map(v => v / n); const k = 226 / (.3 * t[0] + .59 * t[1] + .11 * t[2]);
+  for (let i = 0; i < p.length; i += 4) p[i] = p[i + 1] = p[i + 2] = Math.min(255, k * (.3 * p[i] + .59 * p[i + 1] + .11 * p[i + 2])); x.putImageData(d, 0, 0);
+  const q = new THREE.CanvasTexture(c); Object.assign(q, { flipY: map.flipY, wrapS: map.wrapS, wrapT: map.wrapT, colorSpace: map.colorSpace, anisotropy: 16, channel: map.channel }); q.repeat.copy(map.repeat); q.offset.copy(map.offset); plainOf.set(map.uuid, q); return q; };
+const bright = c => { const k = new THREE.Color(c); return .3 * k.r + .59 * k.g + .11 * k.b; };
+/** body: this person's own copy (materials already their own). wear: { top, topC, bottom, bottomC, shoes, shoesC }. Clothes that are not worn are taken off the model. */
+export function dress(body, closet, who, wear) {
+  const own = OWN[who] || {}, bones = {}, G = {}; let holder; body.traverse(o => { if (o.isBone) bones[o.name] = o; if (o.isSkinnedMesh) holder ??= o.parent; });
+  const has = { top: wear.top, bottom: wear.bottom, shoes: wear.shoes }, drop = [], seen = new Map();
+  body.traverse(o => { if (!o.isMesh) return; const n = [o.name, o.parent.name].find(q => /^(Shirt|Trousers|Shoes|Belt|BeltLoops|Buckle)/.test(q)); if (!n) return; const piece = Object.keys(own).find(k => own[k].test(n)); if (!piece || !Object.values(has).includes(piece) || (/^(Belt|Buckle)(?!Loops)/.test(n) && has.top !== "Top_Shirt")) { drop.push(o); return; }
+    if (!KEEP.test(o.material.name) && o.material.map) { if (!seen.has(o.material)) { const m = o.material; m.map = plain(m.map, o.geometry.attributes.uv); seen.set(m, 1); } } o.userData.piece = piece; (G[piece] ??= []).push(o); }); drop.forEach(o => o.removeFromParent());
+  const skin = n => ({ Skin_Arms: /Tee|Polo/.test(has.top), Skin_Neck: /Jumper|Tee/.test(has.top), Skin_Wrists: /Jumper|Turtle|Blouse/.test(has.top), Skin_Ankles: /Crop|Jeans/.test(has.bottom) || /Flats|Sneakers|Leather/.test(has.shoes) })[n];
+  closet.scene.updateMatrixWorld(true); const src = []; closet.scene.traverse(o => { if (!o.isSkinnedMesh) return; const n = (/^(Top|Bottom|Shoes|Skin)_[A-Za-z]+/.exec(o.name) || /^(Top|Bottom|Shoes|Skin)_[A-Za-z]+/.exec(o.parent.name) || [o.material.name.replace("_Sole", "")])[0]; if (n.startsWith("Skin_") ? skin(n) : Object.values(has).includes(n)) src.push([n, o]); });
+  const mats = new Map(); for (const [n, o] of src) { if (!mats.has(o.material)) mats.set(o.material, o.material.clone()); const m = new THREE.SkinnedMesh(o.geometry, mats.get(o.material)); m.name = n; m.userData.piece = n; const s = new THREE.Skeleton(o.skeleton.bones.map(b => { if (!bones[b.name]) throw new Error("closet bone " + b.name); return bones[b.name]; }), o.skeleton.boneInverses); holder.add(m); m.bind(s, new THREE.Matrix4());
+    m.material.side = THREE.DoubleSide; if (n.startsWith("Skin_")) { m.material.polygonOffset = true; m.material.polygonOffsetFactor = 1; m.material.polygonOffsetUnits = 2; } (G[n] ??= []).push(m); }
+  for (const s of ["top", "bottom", "shoes"]) { if (!G[has[s]]) throw new Error(`${who} has no ${has[s]} in the closet`); for (const m of G[has[s]]) { if (KEEP.test(m.material.name) && !/^BeltLoops/.test(m.name)) continue; const q = m.material; q.color.set(wear[s + "C"]); if (q.sheen && q.sheenColor) q.sheenColor.multiplyScalar(Math.min(1, bright(wear[s + "C"]) / bright(START[who][s + "C"]))); } }
+  return { G, put() {} };
+}
