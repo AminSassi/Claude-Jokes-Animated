@@ -3,7 +3,7 @@ import sys,os,json; sys.path.insert(0,os.path.dirname(os.path.abspath(__file__))
 from common import *
 from mathutils.kdtree import KDTree
 from mathutils.bvhtree import BVHTree
-out=sys.argv[-1]; S='C:/Users/ma267/AppData/Local/Temp/claude/s/885726633797/scratchpad'; Z=np.load(S+'/jface.npz'); E=json.load(open(out+'/joints.json'))['eyes']; E={k:np.array(v) for k,v in E.items()}
+out=sys.argv[-1]; S='C:/Users/me/AppData/Local/Temp/claude/s/885726633797/scratchpad'; Z=np.load(S+'/jface.npz'); E=json.load(open(out+'/joints.json'))['eyes']; E={k:np.array(v) for k,v in E.items()}
 B=bpy.data.objects['Body']; me=B.data; co=vco(me); fs=np.empty(len(me.polygons),int); me.attributes['fset'].data.foreach_get('value',fs); lab=np.zeros(len(co),int); eyeset=np.zeros(len(co),bool)
 for p in me.polygons:
     if fs[p.index] in (7,8): lab[list(p.vertices)]=1 if fs[p.index]==7 else -1
@@ -110,7 +110,7 @@ for n in ('Brows','Lashes'):
         if np.abs(q).max()>2e-5: D[k]=q
     addkeys(o,D)
 # teeth and tongue
-have=set(bpy.data.objects); bpy.ops.import_scene.gltf(filepath='C:/Users/ma267/Downloads/Randoms/3D Assets/characters/Jake.glb'); new=[o for o in bpy.data.objects if o not in have]; rig=bpy.data.objects['Rig']
+have=set(bpy.data.objects); bpy.ops.import_scene.gltf(filepath='C:/Users/me/Downloads/Randoms/3D Assets/characters/Jake.glb'); new=[o for o in bpy.data.objects if o not in have]; rig=bpy.data.objects['Rig']
 for n,nm in (('CC_Base_Teeth','Teeth'),('CC_Base_Tongue','Tongue')):
     o=[q for q in new if q.name.split('.')[0]==n][0]; new.remove(o); 
     if o.data.shape_keys: o.shape_key_clear()

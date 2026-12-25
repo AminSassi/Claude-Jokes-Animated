@@ -1,16 +1,17 @@
 # Character Studio: people, clothes, places and objects for every story
 
-Open `serve.mjs` with Node (`node serve.mjs`) and go to http://localhost:5190. Buttons at the top: Woman, Man, Closet, Places, Objects.
+Open `serve.mjs` with Node (`node serve.mjs`) and go to http://localhost:5190. Buttons at the top: Woman, Man, Old man, Closet, People, Places, Objects.
 
 | Folder | What is in it |
 |---|---|
 | `library/places` | 38 rooms and outdoor sets from the 15 Weird Stories videos, as `.glb` |
 | `library/objects` | 105 pieces of furniture and props, at the size they had in the videos |
+| `library/people.json`, `library/people` | 143 people of the Weird Stories, and a picture of each. **Inside one story nobody shares a face**: `faces.js` has 16 men's and 8 women's faces, `build/lib/castlist.mjs` hands them out |
 | `library/shared` | Pictures and big meshes that several files use. **Keep it next to the other two folders**: the `.glb` files point at it |
 | `library/library.json` | The list the page reads: name, group, light, size |
 | `library/CREDITS.md` | Who made each model. CC-BY makers must be named in the video description |
 | `models/closet_*.glb` | The clothes, on the characters' bones |
-| `build/`, `man/`, `woman/` | The scripts that made and check all of it |
+| `build/`, `man/`, `woman/`, `old/` | The scripts that made and check all of it |
 | `story-cast/` | 148 looks for the story characters |
 | `weird-stories/` | Code of the video engine and the 15 stories |
 
@@ -18,7 +19,7 @@ Open `serve.mjs` with Node (`node serve.mjs`) and go to http://localhost:5190. B
 
 This repository is public, so these stay on the owner's PC:
 
-- `models/man.glb` and `models/woman.glb`. They still contain parts of a bought CGTrader character. Without them the page cannot show a person.
+- `models/man.glb`, `models/woman.glb` and `models/oldman.glb`. They still contain parts of a bought CGTrader character. Without them the page cannot show a person.
 - 10 places, 5 vehicles and 4 animals that contain CGTrader models.
 - Sound, finished videos and the original downloads.
 

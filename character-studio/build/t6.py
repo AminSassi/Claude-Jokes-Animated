@@ -1,7 +1,7 @@
 import sys,os,json,pickle; sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 from stance import *
 from types import SimpleNamespace as NS
-out=sys.argv[-1]; S_='C:/Users/ma267/AppData/Local/Temp/claude/s/885726633797/scratchpad'; J={k:np.array(v) for k,v in json.load(open(out+'/joints.json'))['J'].items()}
+out=sys.argv[-1]; S_='C:/Users/me/AppData/Local/Temp/claude/s/885726633797/scratchpad'; J={k:np.array(v) for k,v in json.load(open(out+'/joints.json'))['J'].items()}
 g=pickle.load(open(out+'/grips.pkl','rb')); Hd={k:NS(**v) for k,v in g['H'].items()}
 rig=bpy.data.objects['Rig']; par={b.name:(b.parent.name if b.parent else None) for b in rig.data.bones}; order=[b.name for b in rig.data.bones]; rest={b.name:np.array(b.matrix_local) for b in rig.data.bones}
 for pb in rig.pose.bones: pb.rotation_mode='QUATERNION'

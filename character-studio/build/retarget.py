@@ -52,7 +52,7 @@ class Retarget:
             h=J[head(b)]; M[b]=mat(R[b],h,ap(M[s.par[b]],h[None])[0])
         if feet:
             for sd in 'LR':
-                a0=s.p0('foot_'+sd.lower()); a=sp('foot_'+sd.lower()); s.leg(M,sd,(J['ankle'+sd]+s.k*(a-a0))*np.array([getattr(s,'narrow',1.),1,1]),R['foot.'+sd],R['toe.'+sd],getattr(s,'kneedir',{}).get(sd))
+                a0=s.p0('foot_'+sd.lower()); a=sp('foot_'+sd.lower()); s.leg(M,sd,(J['ankle'+sd]+s.k*(a-a0)*[1,1,getattr(s,'lift',1.)])*np.array([getattr(s,'narrow',1.),getattr(s,'stride',1.),1]),R['foot.'+sd],R['toe.'+sd],getattr(s,'kneedir',{}).get(sd))
         for sd in 'LR': s.twist(M,sd)
         return M
     def leg(s,M,sd,ank,Rf,Rt,knee=None):

@@ -16,7 +16,7 @@ nav button:not([aria-pressed=true]):hover{background:#fff}nav button:focus-visib
 .outfits>div{display:flex;gap:4px;margin-bottom:6px}.wear{flex:1;min-width:0;display:flex;align-items:center;gap:4px;font:inherit;color:inherit;background:#fff;border:1px solid #9aa0a9;border-radius:6px;padding:7px 9px;cursor:pointer;text-align:left}.wear span{margin-left:5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.wear i{width:12px;height:12px;border-radius:50%;border:1px solid #7d838d;flex:none}.wear[aria-pressed=true]{border-color:#23272e;box-shadow:inset 0 0 0 1px #23272e;font-weight:600}.x{width:30px;border:1px solid #9aa0a9;border-radius:6px;background:none;color:inherit;font-size:16px;cursor:pointer}.x:hover,.wear:hover{background:#dfe2e6}
 .save{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.save input{flex:1 1 110px;min-width:0;font:inherit;padding:7px 9px;border:1px solid #9aa0a9;border-radius:6px;background:#fff;color:inherit}.save button{font:600 13px system-ui,sans-serif;padding:7px 11px;border-radius:6px;border:1px solid #23272e;background:#23272e;color:#fff;cursor:pointer}.note{margin:8px 0 0;color:#4a505a}#closet :focus-visible,#world :focus-visible{outline:2px solid #23272e;outline-offset:2px}
 .closetOpen #bar,.closetOpen #who{--w:min(272px,46vw)}.closetOpen #bar{right:var(--w)}.closetOpen #bar nav{max-width:calc(100vw - var(--w) - 16px)}.closetOpen #who{left:calc((100% - var(--w))/2)}
-#world .places{grid-template-columns:repeat(auto-fill,minmax(100px,1fr))}#world .places img{aspect-ratio:4/3}#world .note{margin:0 0 10px}#world .note:empty{display:none}#world .wear{display:flex;width:100%;box-sizing:border-box}@media(max-width:620px){#who{flex-wrap:wrap;justify-content:center;width:calc(100vw - var(--w,0px) - 16px)}}
+#world .people{grid-template-columns:repeat(auto-fill,minmax(70px,1fr))}#world .people img{aspect-ratio:3/4}#world .places{grid-template-columns:repeat(auto-fill,minmax(100px,1fr))}#world .places img{aspect-ratio:4/3}#world .note{margin:0 0 10px}#world .note:empty{display:none}#world .wear{display:flex;width:100%;box-sizing:border-box}@media(max-width:620px){#who{flex-wrap:wrap;justify-content:center;width:calc(100vw - var(--w,0px) - 16px)}}
 #msg{position:fixed;left:50%;top:45%;transform:translate(-50%,-50%);font:500 15px system-ui,sans-serif;color:#23272e}</style>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.186.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.186.0/examples/jsm/"}}</script>
 </head><body><div id="msg" role="status">Loading…</div>
@@ -28,6 +28,7 @@ import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 import { openCloset } from "/closet.js";
 import { openWorld } from "/world.js";
+import { openPeople } from "/people.js";
 import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
 
 const BG = "#c9ccd1";
@@ -57,8 +58,8 @@ const grid = new THREE.GridHelper(40, 80, "#7c828d", "#7c828d");
 grid.material.transparent = true; grid.material.opacity = 0.9; scene.add(grid);
 
 // ---- who is on stage: the page opens on the newest character
-const Q = new URLSearchParams(location.search), CAST = { woman: "Woman", man: "Man" }, WHO = /^(woman|man)$/.test(Q.get("who")) ? Q.get("who") : "woman";
-document.getElementById("who").replaceChildren(...Object.entries(CAST).map(([k, t]) => { const b = document.createElement("button"); b.textContent = t; b.setAttribute("aria-pressed", WHO.startsWith(k)); b.onclick = () => { if (k !== WHO) location.search = "?who=" + k; }; return b; }), Object.assign(document.createElement("button"), { id: "closetBtn", textContent: "Closet", hidden: true }));
+const Q = new URLSearchParams(location.search), CAST = { woman: "Woman", man: "Man", oldman: "Old man" }, WHO = /^(woman|man|oldman)$/.test(Q.get("who")) ? Q.get("who") : "woman";
+document.getElementById("who").replaceChildren(...Object.entries(CAST).map(([k, t]) => { const b = document.createElement("button"); b.textContent = t; b.setAttribute("aria-pressed", k === WHO); b.onclick = () => { if (k !== WHO || sessionStorage.getItem("person")) { sessionStorage.removeItem("person"); if (k === WHO) location.reload(); else location.search = "?who=" + k; } }; return b; }), Object.assign(document.createElement("button"), { id: "closetBtn", textContent: "Closet", hidden: true }));
 const camera = new THREE.PerspectiveCamera(35, 1, 0.02, 100);
 const controls = new OrbitControls(camera, renderer.domElement);
 controls.enableDamping = true; controls.minDistance = 0.25; controls.maxDistance = 14; controls.maxPolarAngle = Math.PI * 0.52;
@@ -132,7 +133,9 @@ new GLTFLoader().load(`models/${WHO}.glb`, g => {
   g.scene.traverse(o => { const k = /^Prop_([A-Za-z]+)$/.exec(o.name); if (k) { props[k[1]] = o; o.visible = false; } if (o.morphTargetDictionary) { morphs.push(o); for (const n in o.morphTargetDictionary) W[n] = 0; } });
   mixer = new THREE.AnimationMixer(g.scene); g.animations.forEach(c => { clips[c.name] = mixer.clipAction(c); });
   mixer.addEventListener("finished", () => { again = performance.now() + 1300; });
-  scene.add(g.scene); Object.assign(window.studio, { body: g.scene, setMove, props, clips, mixer, W, morphs }); const m0 = sessionStorage.getItem("move"); group = Object.keys(GROUPS).find(k => GROUPS[k][clips[m0] ? m0 : "Stand"]) || group; setMove(clips[m0] ? m0 : "Stand", true); $("msg").remove(); openCloset({ THREE, who: WHO, body: g.scene, renderer, scene, base: BASE }).then(async c => { window.studio.closet = c; window.studio.world = await openWorld({ THREE, scene, renderer, camera, controls, key, floor, grid, body: g.scene, moveNow: () => move }); });
+  scene.add(g.scene); Object.assign(window.studio, { body: g.scene, setMove, props, clips, mixer, W, morphs }); const m0 = sessionStorage.getItem("move"); group = Object.keys(GROUPS).find(k => GROUPS[k][clips[m0] ? m0 : "Stand"]) || group; setMove(clips[m0] ? m0 : "Stand", true); $("msg").remove(); openCloset({ THREE, who: WHO, body: g.scene, renderer, scene, base: BASE }).then(async c => { window.studio.closet = c; const P = await openPeople({ THREE, who: WHO, body: g.scene, closet: c }), kept = sessionStorage.getItem("person"), hit = P.list.find(p => p.f === kept && p.who === WHO); if (hit) P.put(hit);
+  const people = { list: P.list, main: Object.entries(CAST).map(([k, t]) => ({ f: k, label: t, group: "Main characters", who: k })), now: () => sessionStorage.getItem("person") || WHO, pick: d => { const main = d.f in CAST; if (main) sessionStorage.removeItem("person"); else sessionStorage.setItem("person", d.f); if (main || d.who !== WHO) { location.search = "?who=" + d.who; if (d.who === WHO) location.reload(); return false; } P.put(d); return true; } }; window.studio.people = P;
+  window.studio.world = await openWorld({ THREE, scene, renderer, camera, controls, key, floor, grid, body: g.scene, people, moveNow: () => move }); });
 }, undefined, e => { document.getElementById("msg").textContent = `The ${WHO} could not load. Reload this page.`; console.error(e); });
 
 new EventSource("/changes").onmessage = () => location.reload();

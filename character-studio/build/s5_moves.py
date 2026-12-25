@@ -3,7 +3,7 @@ import sys,os,json,pickle; sys.path.insert(0,os.path.dirname(os.path.abspath(__f
 from stance import *
 from types import SimpleNamespace as NS
 from mathutils.bvhtree import BVHTree
-out=sys.argv[-1]; ONLY=os.environ.get('MOVES','').split(',') if os.environ.get('MOVES') else None; S_='C:/Users/ma267/AppData/Local/Temp/claude/s/885726633797/scratchpad'
+out=sys.argv[-1]; ONLY=os.environ.get('MOVES','').split(',') if os.environ.get('MOVES') else None; S_='C:/Users/me/AppData/Local/Temp/claude/s/885726633797/scratchpad'
 J={k:np.array(v) for k,v in json.load(open(out+'/joints.json'))['J'].items()}; g=pickle.load(open(out+'/grips.pkl','rb')); Hd={k:NS(**v) for k,v in g['H'].items()}; GR,REL=g['GR'],g['REL']
 rig=bpy.data.objects['Rig']; par={b.name:(b.parent.name if b.parent else None) for b in rig.data.bones}; order=[b.name for b in rig.data.bones]; rest={b.name:np.array(b.matrix_local) for b in rig.data.bones}
 rt=Retarget([S_+'/ual1.npz',S_+'/ual2.npz'],J,par,order); TN=next((json.load(open(out+q)) for q in ('/tune.json','/gait.json') if os.path.exists(out+q)),{}); st=Stand(rt,Hd,REL,TN.get('stance')); TW=['twist.L','twist.R']
@@ -88,10 +88,21 @@ def resample(C,n):   # same motion over n frames
         i=int(x); j=min(i+1,len(C)-1); k=x-i; S=C[i]*(1-k)+C[j]*k
         U,_,Vt=np.linalg.svd(S[:,:3,:3]); S[:,:3,:3]=U@Vt; o.append(S)
     return np.array(o)
+def calm(C,k):   # smaller arm swing: each arm bone stays nearer its average
+    H=[]
+    for S in C: rt.frame(S); H.append({b:rt.R[b].copy() for b in rt.R if b[:-2] in('upperarm','forearm','hand')})
+    o=[{} for _ in H]
+    for b in H[0]:
+        U,_,Vt=np.linalg.svd(np.mean([h[b] for h in H],0)); m=Matrix((U@Vt).tolist()).to_quaternion()
+        for i,h in enumerate(H): o[i][b]=np.array(m.slerp(Matrix(h[b].tolist()).to_quaternion(),k).to_matrix())
+    return o
+STP=TN.get('stance',{}).get('stoop',0); HOLD=np.array(TN.get('hold',[0,0,0.]))
+def front(M,p):   # a point carried in front of the chest, level even when the back is bent
+    h=J['upper']; return ap(M['upperchest'],h[None])[0]+euler(-STP,0,0)@M['upperchest'][:3,:3]@(np.asarray(p,float)-h)+HOLD
 def fromclip(name,fing=REL,mod=None,side='LR',n=0):
-    C=rt.clip(name); C=resample(C,n) if n else C; F=[]; g_=TN.get('gait',{}).get(name); amp=None
+    n=TN.get('frames',{}).get(name,n); C=rt.clip(name); C=resample(C,n) if n else C; F=[]; g_=TN.get('gait',{}).get(name); amp=None
     if g_:   # her own way of moving: feet closer to one line, more hip, elbows nearer
-        rt.narrow=g_.get('narrow',1.)
+        rt.narrow=g_.get('narrow',1.); rt.stride=g_.get('stride',1.); rt.lift=g_.get('lift',1.); arms_=calm(C,g_['calm']) if 'calm' in g_ else None
         if 'knee' in g_: rt.kneedir={'L':np.array([g_['knee'],-1,.25]),'R':np.array([-g_['knee'],-1,.25])}
         if g_.get('sway'):
             H=[]
@@ -102,21 +113,23 @@ def fromclip(name,fing=REL,mod=None,side='LR',n=0):
         def md(R,i_=i_):
             if mod: mod(R)
             if amp is not None: R['hips']=amp[i_]
+            if g_ and arms_: R.update(arms_[i_])
+            stoop(R,STP*(g_ or {}).get('stoop',1.),True)
         M=rt.frame(S,arms_out=(g_ or {}).get('arms',0),mod=md)
         if fing:
             for s in side: rt.fingers(M,s,fing[s])
         F.append(M)
-    rt.narrow=1.; rt.kneedir={}; return F
+    rt.narrow=1.; rt.stride=1.; rt.lift=1.; rt.kneedir={}; return F
 def overstand(name,fing=REL,keep='LR'):   # his own legs and stance, the clip's upper body
     C=rt.clip(name); n=len(C); F=[]
     for i,S in enumerate(C):
         rt.frame(S); Rc={k:v.copy() for k,v in rt.R.items()}; I=Rc['hips'].T; ph=i/(n-1)
         def ex(R):
             for k in ('spine','chest','upperchest','neck','head'): R[k]=R[k]@I@Rc[k]
-        M=st.frame(ph,extra=ex,arms=False); R_,_,_=st.torso(ph); A=R_['upperchest']@I
+        M=st.frame(ph,extra=ex,arms=False); R_,_,_=st.torso(ph); A=R_['upperchest']@I; Ac=A; A=euler(-.85*STP,0,0)@A if STP else A
         for s in 'LR':
             for b in ['clavicle.'+s,'upperarm.'+s,'forearm.'+s]+HN[s]:
-                h=J[rt.head(b)]; R=A@Rc[b]
+                h=J[rt.head(b)]; R=(Ac if b[:4]=='clav' else A)@Rc[b]
                 if b[:-2]=='forearm': d0=J['wrist'+s]-J['elbow'+s]; Ru=M['upperarm.'+s][:3,:3]; R=swing(Ru@d0,R@d0)@Ru
                 M[b]=mat(R,h,ap(M[par[b]] if b[:-2]!='hand' else M['forearm.'+s],h[None])[0])
             rt.twist(M,s)
@@ -153,7 +166,7 @@ if want('Wave'):
         rt.arm(M,'R',np.array(q.to_matrix()),w,np.array([-.62,1,0])*(1-k)+np.array([-.75,.25,-1])*k); rt.fingers(M,'R',blendF(REL['R'],g['OPEN']['R'],k))
     add('Wave',standing('',wv,105,lambda R,ph:R.update(head=R['head']@euler(0,-3*math.sin(math.pi*ph),0)))[0],loop=False)
 hold0=np.array([-.165,-.345,1.185])
-def follow(M,p): B=st.frame(0,arms=False); return ap(M['upperchest']@np.linalg.inv(B['upperchest']),np.asarray(p)[None])[0]
+def follow(M,p): B=st.frame(0,arms=False); return ap(M['upperchest']@np.linalg.inv(B['upperchest']),(np.asarray(p)+HOLD)[None])[0]
 if want('Cup'):
     F,P=standing('',lambda M,ph:(lambda W:(hold(M,'R','cup',W,POLE),W)[1])(cupF(follow(M,hold0)))); add('Cup',F,pr={'Cup':P})
 if want('Drink'):
@@ -204,11 +217,11 @@ if want('PickUp'):
 if want('Walk'): add('Walk',fromclip('Walk_Formal_Loop',mod=lean(4,.6)))
 if want('WalkFast'): add('WalkFast',fromclip('Walk_Loop',mod=lean(3),n=31))
 if want('WalkCup'):
-    F=fromclip('Walk_Formal_Loop',mod=lean(4,.6)); P=[]; pc=[ap(M['upperchest'],np.array([-.15,-.345,1.19])[None])[0] for M in F]; pm=np.mean(pc,0)
+    F=fromclip('Walk_Formal_Loop',mod=lean(4,.6)); P=[]; pc=[front(M,[-.15,-.345,1.19]) for M in F]; pm=np.mean(pc,0)
     for M,p in zip(F,pc): W=cupF(pm*.45+p*.55); hold(M,'R','cup',W,POLE); P.append(W)
     add('WalkCup',F,pr={'Cup':P})
 if want('CarryBox'):
-    F=fromclip('Walk_Formal_Loop',mod=lean(5,.8)); P=[]; pc=[ap(M['upperchest'],np.array([0,-.345,1.13])[None])[0] for M in F]; pm=np.mean(pc,0)
+    F=fromclip('Walk_Formal_Loop',mod=lean(5,.8)); P=[]; pc=[front(M,[0,-.345,1.13]) for M in F]; pm=np.mean(pc,0)
     for M,p in zip(F,pc):
         W=np.eye(4); W[:3,:3]=euler(3,0,0); W[:3,3]=pm*.5+p*.5-np.array([0,TN.get('box',[0,0])[1],0])
         for s in 'LR':

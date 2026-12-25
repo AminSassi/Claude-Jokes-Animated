@@ -6,6 +6,7 @@ const TITLE = { top: "Top", bottom: "Trousers", shoes: "Shoes" };
 export const START = { woman: { top: "Top_Knit", topC: "#b3524f", bottom: "Bottom_Wide", bottomC: "#2b3148", shoes: "Shoes_Boots", shoesC: "#25201f" }, man: { top: "Top_Shirt", topC: "#90b0d3", bottom: "Bottom_Chinos", bottomC: "#4d4e58", shoes: "Shoes_Leather", shoesC: "#7a4b33" } };
 // pieces that are part of the character's own model
 const OWN = { man: { Top_Shirt: /^(Shirt|Belt|Buckle)/, Bottom_Chinos: /^Trousers/, Shoes_Leather: /^Shoes/ } };
+START.oldman = { top: "Top_Jumper", topC: "#8a5a44", bottom: "Bottom_Suit", bottomC: "#5d5a52", shoes: "Shoes_Leather", shoesC: "#4a2f22" }; OWN.oldman = OWN.man;
 const KEEP = /_Sole|Lace|Leather$|Belt|Buckle|Metal/;   // soles, laces and the belt keep their own colour
 const plain = (THREE, map, uv) => {   // the same cloth picture without its colour, so any colour can go on it
   const w = Math.min(2048, map.image.width), h = Math.min(2048, map.image.height), c = document.createElement("canvas"); c.width = w; c.height = h; const x = c.getContext("2d", { willReadFrequently: true }); x.drawImage(map.image, 0, 0, w, h); const d = x.getImageData(0, 0, w, h), p = d.data; let t = [0, 0, 0], n = 0;
@@ -31,13 +32,16 @@ export async function openCloset({ THREE, who, body, renderer, scene, base = "mo
     if (n.startsWith("Skin_")) { m.material.polygonOffset = true; m.material.polygonOffsetFactor = 1; m.material.polygonOffsetUnits = 2; }
     (G[n] ??= []).push(m);
   }
+  const bright = c => { const k = new THREE.Color(c); return .3 * k.r + .59 * k.g + .11 * k.b; };   // a dark cloth shines less
   const has = s => Object.keys(G).filter(n => !n.startsWith("Skin_") && slotOf(n) === s);
-  const tint = (n, c) => G[n].forEach(m => { if (!KEEP.test(m.material.name)) m.material.color.set(/^BeltLoops/.test(m.name) ? wear.bottomC : c); });   // the loops belong to the trousers
+  const tint = (n, c) => G[n].forEach(m => { if (!KEEP.test(m.material.name)) { const q = m.material; q.color.set(/^BeltLoops/.test(m.name) ? wear.bottomC : c); if (q.sheen && q.sheenColor) { q.userData.shine ??= q.sheenColor.clone(); q.sheenColor.copy(q.userData.shine).multiplyScalar(Math.min(1, bright(c) / bright(START[who][slotOf(n) + "C"]))); } } });   // the loops belong to the trousers
   const apply = () => {
     const loose = OWN[who] && wear.top !== "Top_Shirt"; if (!OWN[who]) own.forEach(o => { o.visible = false; });
     for (const n in G) if (!n.startsWith("Skin_")) { const on = wear[slotOf(n)] === n; G[n].forEach(m => { m.visible = on && !(loose && /^(Belt|Buckle)/.test(m.name)); });   // a loose top hangs over the belt
       if (on) tint(n, wear[slotOf(n) + "C"]); }
     G.Skin_Arms?.forEach(m => { m.visible = /Tee|Polo/.test(wear.top); });
+    G.Skin_Neck?.forEach(m => { m.visible = /Jumper|Tee/.test(wear.top); });
+    G.Skin_Wrists?.forEach(m => { m.visible = /Jumper|Turtle|Blouse/.test(wear.top); });
     G.Skin_Ankles?.forEach(m => { m.visible = /Crop|Jeans/.test(wear.bottom) || /Flats|Sneakers|Leather/.test(wear.shoes); });
   };
   for (const s of ["top", "bottom", "shoes"]) if (!has(s).includes(wear[s])) wear[s] = has(s)[0];

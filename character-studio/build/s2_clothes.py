@@ -4,7 +4,7 @@ from common import *
 from mathutils.bvhtree import BVHTree
 from mathutils.kdtree import KDTree
 out=sys.argv[-1]; D=json.load(open(out+'/joints.json')); J={k:np.array(v) for k,v in D['J'].items()}
-before=set(bpy.data.objects); bpy.ops.import_scene.gltf(filepath="C:/Users/ma267/Downloads/Randoms/3D Assets/characters/Jake.glb"); new=[o for o in bpy.data.objects if o not in before]
+before=set(bpy.data.objects); bpy.ops.import_scene.gltf(filepath="C:/Users/me/Downloads/Randoms/3D Assets/characters/Jake.glb"); new=[o for o in bpy.data.objects if o not in before]
 ja=next(o for o in new if o.type=='ARMATURE'); ja.animation_data_clear()
 H={b.name:np.array((ja.matrix_world@b.head_local)[:]) for b in ja.data.bones}
 if '-list' in sys.argv: print('INFO',{k:v.round(3).tolist() for k,v in H.items() if 'CC' in k and not any(x in k for x in('Thumb','Index','Mid','Ring','Pinky','Tongue','Teeth'))})

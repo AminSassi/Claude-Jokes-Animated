@@ -1,6 +1,6 @@
 // node engine/drive.mjs still ID t1,t2,.. OUTDIR [scale]   |   sheet ID OUTDIR [perShot]   |   render ID [workers]   |   eval ID "js"
 import {spawn,execFileSync} from "node:child_process"; import http from "node:http"; import fs from "node:fs"; import path from "node:path"; import os from "node:os";
-const ROOT="D:/Work/Weird Stories/",FF="C:/Users/ma267/tools/ffmpeg/bin/ffmpeg.exe",[mode,id,...a]=process.argv.slice(2),sleep=t=>new Promise(r=>setTimeout(r,t));
+const ROOT="D:/Work/Weird Stories/",FF="C:/Users/me/tools/ffmpeg/bin/ffmpeg.exe",[mode,id,...a]=process.argv.slice(2),sleep=t=>new Promise(r=>setTimeout(r,t));
 const MT={html:"text/html",js:"text/javascript",json:"application/json",glb:"model/gltf-binary",gltf:"model/gltf+json",jpg:"image/jpeg",png:"image/png",webp:"image/webp",ttf:"font/ttf",bin:"application/octet-stream",hdr:"application/octet-stream"};
 const srv=http.createServer((q,r)=>{const u=new URL(q.url,"http://x"),p=decodeURIComponent(u.pathname); if(p==="/save"){const f=ROOT+"renders/tmp/"+path.basename(u.searchParams.get("f")),b=[];q.on("data",c=>b.push(c));q.on("end",()=>{fs.appendFileSync(f,Buffer.concat(b));r.end("ok");});return;} const f=path.join(ROOT,p); if(!path.resolve(f).startsWith(path.resolve(ROOT))||!fs.existsSync(f)||fs.statSync(f).isDirectory()){r.writeHead(404);return r.end();} r.writeHead(200,{"content-type":MT[f.split(".").pop()]||"application/octet-stream","cache-control":"no-store"}); fs.createReadStream(f).pipe(r);});
 // graphics card queue: waits while engine/HOLD exists, then for one of 2 slots

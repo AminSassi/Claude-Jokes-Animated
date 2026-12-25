@@ -1,7 +1,7 @@
 import sys,os; sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 from common import *
 from mathutils.bvhtree import BVHTree
-S='C:/Users/ma267/AppData/Local/Temp/claude/s/885726633797/scratchpad'; z=np.load(S+'/jface.npz'); B=bpy.data.objects['Body']; co=vco(B.data)
+S='C:/Users/me/AppData/Local/Temp/claude/s/885726633797/scratchpad'; z=np.load(S+'/jface.npz'); B=bpy.data.objects['Body']; co=vco(B.data)
 def prof(co,F,n,z0,z1):
     b=BVHTree.FromPolygons(co.tolist(),F); 
     for x in (0,):

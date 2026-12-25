@@ -1,6 +1,6 @@
 """mix.py ID : voice + effects + ambience + quiet music -> renders/ID.wav, then muxes the final mp4"""
 import sys,json,os,subprocess,numpy as np,soundfile as sf
-R='D:/Work/Weird Stories/'; FF='C:/Users/ma267/tools/ffmpeg/bin/ffmpeg.exe'; SR=48000; i=sys.argv[1]
+R='D:/Work/Weird Stories/'; FF='C:/Users/me/tools/ffmpeg/bin/ffmpeg.exe'; SR=48000; i=sys.argv[1]
 q=json.load(open(R+f'stories/{i}.cues.json')); tl=json.load(open(R+f'stories/{i}.tl.json',encoding='utf8')); N=int(round(q['dur']*SR)); C={}
 def snd(n):
     if n not in C: C[n]=sf.read(R+f'audio/sfx/{n}.wav',dtype='float32')[0] if os.path.exists(R+f'audio/sfx/{n}.wav') else None

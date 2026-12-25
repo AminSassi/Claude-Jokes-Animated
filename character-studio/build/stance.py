@@ -3,17 +3,24 @@ from retarget import *
 def handR(H,fdir,pdir):
     f1=unit(fdir); p=np.asarray(pdir,float); p1=unit(p-f1*(p@f1)); return np.array([f1,p1,np.cross(f1,p1)]).T@np.array([H.f,H.p,np.cross(H.f,H.p)])
 def euler(x=0,y=0,z=0): return rotv([0,0,1],z)@rotv([0,1,0],y)@rotv([1,0,0],x)   # x>0 nods/bends forward? see sign below
+STOOP=dict(spine=.35,chest=.75,upperchest=1.,neck=1.25,head=.12)
+def stoop(R,deg,local=False):   # an old back: bent at the ribs, head pushed forward but still looking ahead
+    if not deg: return
+    H=R['hips'] if local else np.eye(3); k=deg*(float(np.clip(H[2,2],0,1)) if local else 1)
+    for b,w in STOOP.items(): R[b]=H@euler(k*w,0,0)@H.T@R[b]
+    if local:
+        for s in 'LR': R['clavicle.'+s]=H@euler(k,0,0)@H.T@R['clavicle.'+s]
 class Stand:
     """ph in 0..1 over the loop. Blender axes: -y is his front, +x his left."""
     def __init__(s,rt,Hd,REL,P=None): s.rt=rt; s.H=Hd; s.REL=REL; s.J=rt.J; s.P=dict(hips=(3.2,-5),sp=.8,ch=-1.4,up=-2.2,neck=-1.0,head=(-.8,4),R=(-.116,.022,-9),L=(.122,-.040,19),kneeL=19,off=-.030,hang=.205,hangz=1.); s.P.update(P or {})
     def torso(s,ph):
         b=math.sin(2*math.pi*ph*2); w=math.sin(2*math.pi*ph)     # breath (2 per loop), sway (1 per loop)
-        p=s.P; R={}; R['hips']=euler(0,p['hips'][0]+.35*w,p['hips'][1]); R['spine']=euler(-1.0,p['sp'],-3); R['chest']=euler(-2.0-.3*b,p['ch'],-1); R['upperchest']=euler(-3.2-.7*b,p['up']-.3*w,1); R['neck']=euler(1.5,p['neck'],2); R['head']=euler(1.0+.4*b,p['head'][0],p['head'][1]+1.6*w); return R,b,w
+        p=s.P; R={}; R['hips']=euler(0,p['hips'][0]+.35*w,p['hips'][1]); R['spine']=euler(-1.0,p['sp'],-3); R['chest']=euler(-2.0-.3*b,p['ch'],-1); R['upperchest']=euler(-3.2-.7*b,p['up']-.3*w,1); R['neck']=euler(1.5,p['neck'],2); R['head']=euler(1.0+.4*b,p['head'][0],p['head'][1]+1.6*w); stoop(R,p.get('stoop',0)); return R,b,w
     def frame(s,ph,arms=True,extra=None,width=1.):
         rt,J=s.rt,s.J; R,b,w=s.torso(ph)
         if extra: extra(R)
         M={}; hc=(J['hipL']+J['hipR'])/2; p_=s.P; FT={'R':np.array([p_['R'][0]*width,p_['R'][1],J['ankleR'][2]]),'L':np.array([p_['L'][0]*width,p_['L'][1],J['ankleL'][2]])}
-        off=np.array([p_['off']+.004*w,.004,0.]); hr=ap(mat(R['hips'],hc,hc+off),J['hipR'][None])[0]; ln=(np.linalg.norm(J['kneeR']-J['hipR'])+np.linalg.norm(J['ankleR']-J['kneeR']))*.9965; dz=FT['R'][2]+math.sqrt(ln**2-((hr-FT['R'])[:2]**2).sum())-hr[2]; off[2]=dz   # standing leg straight, not locked
+        off=np.array([p_['off']+.004*w,.004,0.]); hr=ap(mat(R['hips'],hc,hc+off),J['hipR'][None])[0]; ln=(np.linalg.norm(J['kneeR']-J['hipR'])+np.linalg.norm(J['ankleR']-J['kneeR']))*p_.get('leg',.9965); dz=FT['R'][2]+math.sqrt(ln**2-((hr-FT['R'])[:2]**2).sum())-hr[2]; off[2]=dz   # standing leg straight, not locked
         M['hips']=mat(R['hips'],hc,hc+off)
         for q in 'LR': R['clavicle.'+q]=R['upperchest']@euler(0,(2.6-.5*b)*(1 if q=='L' else -1),(4 if q=='L' else -4))
         for k in ('spine','chest','upperchest','neck','head','clavicle.L','clavicle.R','thigh.L','thigh.R','shin.L','shin.R'):

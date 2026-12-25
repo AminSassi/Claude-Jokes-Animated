@@ -7,7 +7,7 @@ from mathutils.kdtree import KDTree
 from mathutils.bvhtree import BVHTree
 out=sys.argv[-1]; t0=time.time(); TOP=1.035; J={k:np.array(v) for k,v in json.load(open(out+'/joints.json'))['J'].items()}; g=pickle.load(open(out+'/grips.pkl','rb')); Hd={k:NS(**v) for k,v in g['H'].items()}
 rig=bpy.data.objects['Rig']; par={b.name:(b.parent.name if b.parent else None) for b in rig.data.bones}; order=[b.name for b in rig.data.bones]; rest={b.name:np.array(b.matrix_local) for b in rig.data.bones}
-S_='C:/Users/ma267/AppData/Local/Temp/claude/s/885726633797/scratchpad'; st=Stand(Retarget([S_+'/ual1.npz',S_+'/ual2.npz'],J,par,order),Hd,g['REL']); M1=st.frame(0)
+S_='C:/Users/me/AppData/Local/Temp/claude/s/885726633797/scratchpad'; st=Stand(Retarget([S_+'/ual1.npz',S_+'/ual2.npz'],J,par,order),Hd,g['REL']); M1=st.frame(0)
 o=bpy.data.objects['Shirt']; co0=vco(o.data).copy()
 # split: panels / trims (buttons, stitches)
 bm=bmesh.new(); bm.from_mesh(o.data); bm.verts.ensure_lookup_table(); seen=set(); big=set(); small=[]

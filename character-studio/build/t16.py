@@ -1,6 +1,6 @@
 import sys,os; sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 from common import *
-S=sys.argv[-1]+'/' ; S='C:/Users/ma267/AppData/Local/Temp/claude/s/885726633797/scratchpad/prev/'
+S=sys.argv[-1]+'/' ; S='C:/Users/me/AppData/Local/Temp/claude/s/885726633797/scratchpad/prev/'
 for n in ('lambert3SG_Diffuse','PantsFabric_Diffuse'):
     i=bpy.data.images[n]; i.filepath_raw=S+n+'.png'; i.file_format='PNG'; i.save()
 o=bpy.data.objects['Body']; me=o.data; co=vco(me); uv=np.empty(len(me.uv_layers[0].data)*2); me.uv_layers[0].data.foreach_get('uv',uv); uv=uv.reshape(-1,2); me.calc_loop_triangles(); T=np.array([t.loops[:] for t in me.loop_triangles]); V=np.array([t.vertices[:] for t in me.loop_triangles])
