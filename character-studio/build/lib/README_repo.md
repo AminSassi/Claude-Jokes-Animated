@@ -1,6 +1,6 @@
 # Character Studio: people, clothes, places and objects for every story
 
-Open `serve.mjs` with Node (`node serve.mjs`) and go to http://localhost:5190. Buttons at the top: Woman, Man, Old man, Closet, People, Places, Objects.
+Open `serve.mjs` with Node (`node serve.mjs`) and go to http://localhost:5190. Buttons at the top: Woman, Man, Old man, Old woman, Closet, People, Places, Objects.
 
 | Folder | What is in it |
 |---|---|
@@ -11,7 +11,7 @@ Open `serve.mjs` with Node (`node serve.mjs`) and go to http://localhost:5190. B
 | `library/library.json` | The list the page reads: name, group, light, size |
 | `library/CREDITS.md` | Who made each model. CC-BY makers must be named in the video description |
 | `models/closet_*.glb` | The clothes, on the characters' bones |
-| `build/`, `man/`, `woman/`, `old/` | The scripts that made and check all of it |
+| `build/`, `man/`, `woman/`, `old/`, `oldw/` | The scripts that made and check all of it |
 | `story-cast/` | 148 looks for the story characters |
 | `weird-stories/` | Code of the video engine and the 15 stories |
 

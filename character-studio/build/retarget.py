@@ -42,7 +42,7 @@ class Retarget:
             for b in ('upperarm.','forearm.','hand.'): R[b+sd]=A@R[b+sd]
             for n in FING:
                 for i in (1,2,3): R[f'{n}{i}.{sd}']=A@R[f'{n}{i}.{sd}']
-        hc=(sp('thigh_l')+sp('thigh_r'))/2; tgt=s.ht+s.k*(hc-s.hs); M={'hips':mat(R['hips'],s.ht,tgt)}
+        hc=(sp('thigh_l')+sp('thigh_r'))/2; tgt=s.ht+s.k*(hc-s.hs); tgt=tgt+np.array([0,0,getattr(s,'rise',0.)*max(0.,s.ht[2]-tgt[2])]); M={'hips':mat(R['hips'],s.ht,tgt)}
         head=lambda b:{'hips':'hips','spine':'spine','chest':'chest','upperchest':'upper','neck':'neck','head':'head'}.get(b) or {'clavicle':'clav','upperarm':'shoulder','forearm':'elbow','hand':'wrist','thigh':'hip','shin':'knee','foot':'ankle','toe':'ball'}.get(b[:-2],b[:-2])+b[-1]
         s.head=head; s.R=R
         for b in s.order:

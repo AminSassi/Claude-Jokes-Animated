@@ -102,7 +102,7 @@ def front(M,p):   # a point carried in front of the chest, level even when the b
 def fromclip(name,fing=REL,mod=None,side='LR',n=0):
     n=TN.get('frames',{}).get(name,n); C=rt.clip(name); C=resample(C,n) if n else C; F=[]; g_=TN.get('gait',{}).get(name); amp=None
     if g_:   # her own way of moving: feet closer to one line, more hip, elbows nearer
-        rt.narrow=g_.get('narrow',1.); rt.stride=g_.get('stride',1.); rt.lift=g_.get('lift',1.); arms_=calm(C,g_['calm']) if 'calm' in g_ else None
+        rt.narrow=g_.get('narrow',1.); rt.stride=g_.get('stride',1.); rt.lift=g_.get('lift',1.); rt.rise=g_.get('rise',0.); arms_=calm(C,g_['calm']) if 'calm' in g_ else None
         if 'knee' in g_: rt.kneedir={'L':np.array([g_['knee'],-1,.25]),'R':np.array([-g_['knee'],-1,.25])}
         if g_.get('sway'):
             H=[]
@@ -119,7 +119,7 @@ def fromclip(name,fing=REL,mod=None,side='LR',n=0):
         if fing:
             for s in side: rt.fingers(M,s,fing[s])
         F.append(M)
-    rt.narrow=1.; rt.stride=1.; rt.lift=1.; rt.kneedir={}; return F
+    rt.narrow=1.; rt.stride=1.; rt.lift=1.; rt.rise=0.; rt.kneedir={}; return F
 def overstand(name,fing=REL,keep='LR'):   # his own legs and stance, the clip's upper body
     C=rt.clip(name); n=len(C); F=[]
     for i,S in enumerate(C):
@@ -156,6 +156,7 @@ if want('ArmsFolded'):   # solved in fold.py: both hands lie flat on the opposit
     def af(M,ph):
         for b in _k: M[b]=M['upperchest']@_f[b]
         if 'fold' in TN: shift(M,'R',np.array(TN['fold']))
+        if 'fold2' in TN: [shift(M,s,np.array(TN['fold2'])) for s in 'LR']   # both arms forward together, the hands keep their places on each other
     add('ArmsFolded',standing('',af)[0],fix=False)
 if want('Point'): add('Point',overstand('Interact',fing=None),loop=False)
 if want('ThumbsUp'): add('ThumbsUp',overstand('Yes',fing=REL,keep='R'),loop=False)
@@ -244,7 +245,7 @@ def rest_on(M,s,to):   # let the hand sink until the skin just touches the cloth
             if h[0] is not None: d=min(d,p[2]-h[0].z)
         if d==9 or abs(d-.001)<.0006: break
         shift(M,s,np.array([0,0,-(d-.001)]),pole=to)
-AX_=[float(v) for v in os.environ.get('ARC','0,0,0').split(',')]
+AX_=[float(v) for v in os.environ.get('ARC',','.join(map(str,TN.get('arc',(0,0,0))))).split(',')]
 def seated(F,n,arms=True):   # the recording had no chair and stepped back into it: both feet stay planted in front of the seat, the hips swing up and over them
     CV,CB=chairbv(); h=np.array([ap(M['hips'],J['hips'][None])[0] for M in F]); z0=ap(rt.frame(rt.clip('Sitting_Idle_Loop')[0])['hips'],J['hips'][None])[0]; z1=h[:,2].max() if n in('SitDown','StandUp') else z0[2]; out_=[]; tv=np.nonzero(trous.co[:,2]>.40)[0][::2]; up_=None
     stand=st.frame(0); iu=np.linalg.inv(stand['upperchest'])
@@ -313,6 +314,8 @@ for n,m in mv.items():
     for i,M in enumerate(F): up.append(floor(M))
     if n in ('Fall','GetUp'):   # lifted smoothly, never in one frame
         u=np.array(up); w=np.array([u[max(0,i-3):i+4].max() for i in range(N)]); w=np.convolve(np.pad(w,3,'edge'),np.array([1,2,3,4,3,2,1])/16,'valid'); [shiftall(M,[0,0,max(0,b-a)]) for M,a,b in zip(F,u,w)]
+        if n=='Fall' and 'fall_up' in TN:   # thick clothes: a few mm higher once the body is down
+            for i,M in enumerate(F): c_=min(1,max(0,(i/(N-1)-.36)/.14)); shiftall(M,[0,0,TN['fall_up']*c_*c_*(3-2*c_)])
     if m['pr'] and max(up)>.0: 
         for k in m['pr']:
             if k in ('Cup','Box','Phone','Paper','Drill'): m['pr'][k]=[T([0,0,u])@W for u,W in zip(up,m['pr'][k])]

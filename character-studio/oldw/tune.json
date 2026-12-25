@@ -1,0 +1,144 @@
+{
+ "lip": [
+  -0.00018189580825275922,
+  -0.16663741406967364,
+  1.5768807961797566
+ ],
+ "ear": [
+  -0.11584614639203271,
+  -0.02963579315335731,
+  1.6168596198336105
+ ],
+ "cup_table": [
+  -0.165,
+  -0.385,
+  0.9155
+ ],
+ "lean": 0.8,
+ "height_scale": 0.918,
+ "sit_feet": 0.1,
+ "stance": {
+  "hips": [
+   3.0,
+   -4
+  ],
+  "sp": 1.6,
+  "ch": -2.6,
+  "up": -3.8,
+  "neck": 0.4,
+  "head": [
+   2.4,
+   5
+  ],
+  "R": [
+   -0.066,
+   0.02,
+   -6
+  ],
+  "L": [
+   0.1,
+   -0.06,
+   15
+  ],
+  "kneeL": 2,
+  "off": -0.05,
+  "hang": 0.205,
+  "hangR": 0.275,
+  "hangL": 0.24,
+  "stoop": 15,
+  "leg": 0.986
+ },
+ "gait": {
+  "Walk_Formal_Loop": {
+   "narrow": 0.9,
+   "sway": 1.4,
+   "turn": 1.25,
+   "arms": -2,
+   "stride": 0.66,
+   "calm": 0.6,
+   "lift": 0.72
+  },
+  "Walk_Loop": {
+   "narrow": 0.9,
+   "sway": 1.4,
+   "turn": 1.25,
+   "arms": -2,
+   "stride": 0.72,
+   "calm": 0.6,
+   "lift": 0.72
+  },
+  "Jog_Fwd_Loop": {
+   "narrow": 0.7,
+   "sway": 1.4,
+   "turn": 1.1,
+   "stride": 0.8,
+   "stoop": 0.8
+  },
+  "Sprint_Loop": {
+   "narrow": 0.75,
+   "stride": 0.85,
+   "stoop": 0.7
+  },
+  "Sitting_Idle_Loop": {
+   "narrow": 0.6,
+   "knee": 0.0
+  },
+  "Sitting_Talking_Loop": {
+   "narrow": 0.6,
+   "knee": 0.0
+  },
+  "Sitting_Enter": {
+   "narrow": 0.6
+  },
+  "Sitting_Exit": {
+   "narrow": 0.6,
+   "stoop": 0.45
+  },
+  "Jump_Start": {
+   "arms": 5,
+   "rise": 0.45
+  },
+  "Jump_Land": {
+   "arms": 9,
+   "rise": 0.45
+  },
+  "LayToIdle": {
+   "stoop": 1.0
+  },
+  "Crouch_Fwd_Loop": {
+   "stoop": 0.6,
+   "rise": 0.5
+  },
+  "Dance_Loop": {
+   "stoop": 0.8
+  },
+  "Fixing_Kneeling": {
+   "stoop": 0.35,
+   "arms": 10
+  },
+  "Death01": {
+   "stoop": 0.8,
+   "arms": 3
+  }
+ },
+ "hold": [
+  0,
+  -0.028,
+  -0.028
+ ],
+ "frames": {
+  "Walk_Formal_Loop": 42,
+  "Walk_Loop": 35
+ },
+ "fold2": [
+  0,
+  -0.007,
+  0
+ ],
+ "arc": [
+  0.022,
+  -0.01,
+  0.018
+ ],
+ "fall_up": 0.0055
+}

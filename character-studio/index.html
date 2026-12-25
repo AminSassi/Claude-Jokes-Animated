@@ -58,7 +58,7 @@ const grid = new THREE.GridHelper(40, 80, "#7c828d", "#7c828d");
 grid.material.transparent = true; grid.material.opacity = 0.9; scene.add(grid);
 
 // ---- who is on stage: the page opens on the newest character
-const Q = new URLSearchParams(location.search), CAST = { woman: "Woman", man: "Man", oldman: "Old man" }, WHO = /^(woman|man|oldman)$/.test(Q.get("who")) ? Q.get("who") : "woman";
+const Q = new URLSearchParams(location.search), CAST = { woman: "Woman", man: "Man", oldman: "Old man", oldwoman: "Old woman" }, WHO = /^(woman|man|oldman|oldwoman)$/.test(Q.get("who")) ? Q.get("who") : "woman";
 document.getElementById("who").replaceChildren(...Object.entries(CAST).map(([k, t]) => { const b = document.createElement("button"); b.textContent = t; b.setAttribute("aria-pressed", k === WHO); b.onclick = () => { if (k !== WHO || sessionStorage.getItem("person")) { sessionStorage.removeItem("person"); if (k === WHO) location.reload(); else location.search = "?who=" + k; } }; return b; }), Object.assign(document.createElement("button"), { id: "closetBtn", textContent: "Closet", hidden: true }));
 const camera = new THREE.PerspectiveCamera(35, 1, 0.02, 100);
 const controls = new OrbitControls(camera, renderer.domElement);
@@ -110,7 +110,7 @@ const setMove = (name, now) => {
 const morphs = []; const W = {}; let blinkT = 2, blinkP = -1, vis = {}, visT = 0;
 const VIS = [{ jawOpen: 0.5 }, { jawOpen: 0.32, mouthWide: 0.5 }, { jawOpen: 0.28, mouthO: 0.7 }, { mouthPress: 0.9 }, { jawOpen: 0.12, mouthF: 0.8 }, { jawOpen: 0.2, lipsOpen: 0.6 }, { jawOpen: 0.4, mouthO: 0.35 }, { jawOpen: 0.18, mouthWide: 0.7 }];
 const drive = dt => {
-  const want = { ...(face ? FACES[face] : MOOD[move] || (WHO === "woman" ? { smile: 0.3, squint: 0.08 } : {})) }, talking = face === "talk" || (!face && TALKS.has(move));
+  const want = { ...(face ? FACES[face] : MOOD[move] || (WHO === "woman" ? { smile: 0.3, squint: 0.08 } : WHO === "oldwoman" ? { smile: 0.38, squint: 0.3 } : {})) }, talking = face === "talk" || (!face && TALKS.has(move));
   if (talking) { visT -= dt; if (visT < 0) { vis = Math.random() < 0.14 ? {} : VIS[Math.floor(Math.random() * VIS.length)]; visT = 0.085 + Math.random() * 0.08 + (vis.jawOpen === undefined && !vis.mouthPress ? 0.25 : 0); } for (const k in vis) want[k] = (want[k] || 0) + vis[k]; }
   for (const k in W) if (!/blink|lidArc/.test(k)) W[k] += ((want[k] || 0) - W[k]) * (1 - Math.exp(-dt * (/jaw|mouth|lips/.test(k) && talking ? 22 : 9)));
   blinkT -= dt; if (blinkT < 0 && blinkP < 0) { blinkP = 0; blinkT = 2 + Math.random() * 3.5; }

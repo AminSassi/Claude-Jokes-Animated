@@ -7,6 +7,7 @@ export const START = { woman: { top: "Top_Knit", topC: "#b3524f", bottom: "Botto
 // pieces that are part of the character's own model
 const OWN = { man: { Top_Shirt: /^(Shirt|Belt|Buckle)/, Bottom_Chinos: /^Trousers/, Shoes_Leather: /^Shoes/ } };
 START.oldman = { top: "Top_Jumper", topC: "#8a5a44", bottom: "Bottom_Suit", bottomC: "#5d5a52", shoes: "Shoes_Leather", shoesC: "#4a2f22" }; OWN.oldman = OWN.man;
+START.oldwoman = { top: "Top_Blouse", topC: "#a98fb5", bottom: "Bottom_Wide", bottomC: "#54505c", shoes: "Shoes_Flats", shoesC: "#5b3a36" };
 const KEEP = /_Sole|Lace|Leather$|Belt|Buckle|Metal/;   // soles, laces and the belt keep their own colour
 const plain = (THREE, map, uv) => {   // the same cloth picture without its colour, so any colour can go on it
   const w = Math.min(2048, map.image.width), h = Math.min(2048, map.image.height), c = document.createElement("canvas"); c.width = w; c.height = h; const x = c.getContext("2d", { willReadFrequently: true }); x.drawImage(map.image, 0, 0, w, h); const d = x.getImageData(0, 0, w, h), p = d.data; let t = [0, 0, 0], n = 0;

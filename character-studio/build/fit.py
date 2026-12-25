@@ -66,9 +66,11 @@ for n in [q['name'] for q in C.N if 'mesh' in q]:
                     o=V0[:,0]*sd>0; m=np.nonzero((V[:,0]*sd>0)&(g[:,0]>0))[0]
                     if len(m): S=V0[o]*[1,1,1]; d,i=cKDTree(S*[1,2.5,1]).query(V[m]*[1,2.5,1],k=4); u=1/(d+.002); u/=u.sum(1)[:,None]; tg=(S[i]*u[:,:,None]).sum(1); far=np.linalg.norm(V[m]-tg,axis=1)[:,None]; V[m]+=(tg-V[m])*g[m]*(((V[m]-tg)*(N0[o][i]*u[:,:,None]).sum(1)).sum(1)[:,None]>0)
             ow=np.zeros((len(V),len(jn))); [np.add.at(ow,(np.arange(len(V)),p['J'][:,c]),p['W'][:,c]) for c in range(4)]
-            def follow(ow,Vb,Wb,jb,t):   # bend the way that garment bends
-                q_,i=cKDTree(Vb).query(V,k=4); u=1/(q_+.004); u/=u.sum(1)[:,None]; nw=np.zeros_like(ow); np.add.at(nw,(slice(None),[jn.index(q) for q in jb]),(Wb[i]*u[:,:,None]).sum(1)); t=(t*np.clip((.030-q_[:,0])/.012,0,1))[:,None]; return ow*(1-t)+nw*t
+            def follow(ow,Vb,Wb,jb,t,reach=.030):   # bend the way that garment bends
+                q_,i=cKDTree(Vb).query(V,k=4); u=1/(q_+.004); u/=u.sum(1)[:,None]; nw=np.zeros_like(ow); np.add.at(nw,(slice(None),[jn.index(q) for q in jb]),(Wb[i]*u[:,:,None]).sum(1)); t=(t*np.clip((reach-q_[:,0])/.012,0,1))[:,None]; return ow*(1-t)+nw*t
             ow=follow(ow,V0,W0,j0,w)
+            if k=='Top' and n not in LOOSE and __import__('os').environ.get('TUCKED'):   # under the belt line a tucked top bends with the waistband (old woman)
+                Vb,Nb,Wb,jb=D['Bottom']; t=np.clip((waist+.004-V[:,1])/.030,0,1); ow=follow(ow,Vb,Wb,jb,t*t*(3-2*t)*~arm,.075)
             if n in LOOSE:   # the hem follows the waistband
                 Vb,Nb,Wb,jb=D['Bottom']; q_,i=cKDTree(Vb).query(V,k=1); i=i[:,None]
                 t=np.clip((waist+.10-V[:,1])/.09,0,1); ow=follow(ow,Vb,Wb,jb,t*t*(3-2*t)*~arm)

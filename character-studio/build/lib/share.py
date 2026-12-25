@@ -3,8 +3,8 @@ import json,os,shutil,sys,glob,re
 S=os.path.abspath(os.path.join(os.path.dirname(__file__),'../..')); D=os.path.join(os.path.abspath(sys.argv[1]),'character-studio'); W='D:/Work/Weird Stories'
 if os.path.isdir(D): shutil.rmtree(D)
 def cp(a,b): os.makedirs(os.path.dirname(b),exist_ok=True); shutil.copyfile(a,b)
-for f in('index.html','closet.js','world.js','people.js','faces.js','serve.mjs','models/closet_man.glb','models/closet_woman.glb','models/closet_oldman.glb','library/people.json','old/gait.json','library/CREDITS.md'): cp(f'{S}/{f}',f'{D}/{f}')
-for d in('build','build/lib','man','woman','old','story-cast'):
+for f in('index.html','closet.js','world.js','people.js','faces.js','serve.mjs','models/closet_man.glb','models/closet_woman.glb','models/closet_oldman.glb','models/closet_oldwoman.glb','library/people.json','old/gait.json','oldw/tune.json','library/CREDITS.md'): cp(f'{S}/{f}',f'{D}/{f}')
+for d in('build','build/lib','man','woman','old','oldw','story-cast'):
     for f in glob.glob(f'{S}/{d}/*'):
         if re.search(r'\.(py|js|mjs|sh|html|md)$',f) and not re.search(r'backup|index_|_v\d+\.html',os.path.basename(f)): cp(f,f'{D}/{d}/{os.path.basename(f)}')
 for f in glob.glob(S+'/library/people/*.jpg'): cp(f,f'{D}/library/people/{os.path.basename(f)}')
