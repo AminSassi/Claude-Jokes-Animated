@@ -6,6 +6,15 @@ Built between 2026-11-16 and 2026-11-27 by Amin Sassi with Claude Code. Three fi
 
 > **New agent? Read in this order:** `AGENT_RULES.md`, then `TECHNICAL_PATTERNS.md`, then the file for your task. The owner reviews frame by frame, and every rule in `AGENT_RULES.md` exists because something got rejected.
 
+## Which style? Decide this first
+
+| The story is | Use | Camera |
+|---|---|---|
+| **Funny, naughty, weird** | [`STORY_FORMULAS.md`](STORY_FORMULAS.md) and `character-studio/story-studio/engine/GUIDE.md` | Cuts to faces, reaction shots, comic sound effects |
+| **Sad, meaningful, clever, from history** | [`ONE_SHOT_STORY_STYLE.md`](ONE_SHOT_STORY_STYLE.md) | One continuous flying camera, no visible cuts, no comic sounds |
+
+**Both** start with the hook in [`HOOK_OPEN_LOOPS.md`](HOOK_OPEN_LOOPS.md).
+
 ## Index
 
 | File | What it gives you |
@@ -14,6 +23,8 @@ Built between 2026-11-16 and 2026-11-27 by Amin Sassi with Claude Code. Three fi
 | [`CHARACTERS.md`](CHARACTERS.md) | Character bible: all 29 library models (ids, rigs, clips, material names, sources, licences), every cast we used (colours, heights), props attached to faces, voices |
 | [`APIS_AND_ASSETS.md`](APIS_AND_ASSETS.md) | Asset and API registry: Poly Pizza / Quaternius, Wikimedia Commons API, Freesound / Openverse SFX, three.js CDN, ElevenLabs, every verified asset with its licence |
 | [`STORY_FORMULAS.md`](STORY_FORMULAS.md) | Comedy and narrative patterns: script format, pacing, camera grammar for 9:16, reaction cuts, captions, SFX triggers, @nuri.sse analysis |
+| [`HOOK_OPEN_LOOPS.md`](HOOK_OPEN_LOOPS.md) | **2026-12-27.** The hook for every script: each line answers one question and opens the next. Recipe, pause test, examples, template |
+| [`ONE_SHOT_STORY_STYLE.md`](ONE_SHOT_STORY_STYLE.md) | **2026-12-27.** Style for sad and meaningful stories: story shape, choosing stories from history, second-by-second camera map, hidden joins, build plan |
 | [`TECHNICAL_PATTERNS.md`](TECHNICAL_PATTERNS.md) | Engine API and boilerplate: stage, loadActor normalisation, Film timeline, gestures, hands/grips, IK, sit/bend layers, lip-sync, captions, render pipeline, solved bugs |
 | [`EPISODE_LOG.md`](EPISODE_LOG.md) | Chronological log of every episode: scripts, owner feedback (verbatim), fixes, outputs, pending ideas |
 | [`character-studio/`](character-studio/) | **Newest (2026-12-25).** 38 ready rooms and 105 objects as `.glb`, the closets, the side-panel page, the contact checks and the code of the 15 Weird Stories |
