@@ -1,0 +1,85 @@
+# one voice line per row. "~0.6" at the end = silence after the line, in seconds
+=t1 proof | Proof scene
+She says, oh my God. Who is this? ~0.3
+Your mother goes very quiet. ~0.35
+You say, must be the weather. ~0.35
+And she says, eleven years, we were married. ~0.3
+One problem. Everybody hated grandpa. ~0.3
+And he says, nobody move. ~0.4
+
+=c1 gladys | Gladys Won't Leave It Alone
+Your eighty one year old neighbor can't keep her hands off your cucumber. ~0.4
+Every summer, the village gives a prize for the biggest one. And Gladys has won, nineteen years in a row.
+So she leans over the fence. She looks at yours. And she gives it a little flick. ~0.5
+Don't worry, honey. My husband's just hung there too. ~0.5
+So you water it. You talk to it. You turn the lights down, and play it some Barry White.
+Nothing. It's shy. ~0.4
+Then one night, you drop your little blue pill, in the watering can. ~0.4
+And in the morning, something is knocking on your bedroom window.
+From the garden. ~0.7
+And this is real! Scientists put Viagra in a vase, and the flowers stood up straight, for an extra week.
+So you give it the whole box.
+Now it's four feet long. And it won't go down. ~0.4
+The box says, after four hours, call a doctor.
+So you call. The doctor says, how big is it?
+You say, four feet. ~0.6
+He says, sir, where are you right now?
+You say, in the garden. Gladys is holding the other end. ~0.8
+That night, it gets cold. So Gladys knits it a turtleneck. ~0.5
+On Sunday, you carry it through the village, just as church is letting out.
+The priest drops his Bible.
+And a very old nun looks it up and down, and says. ~0.3
+I've seen bigger. ~0.6
+And you win! Nineteen years, and you finally beat her!
+But Gladys is smiling. Because Gladys has read the rules. ~0.4
+The winner gets sliced into a salad. For the whole village. ~0.6
+Sixty old men. Two plates each.
+Gladys isn't hungry. ~0.5
+Ten minutes later, it goes very quiet.
+Nobody's looking at anybody.
+Sixty hats go down, on sixty laps. ~0.5
+And slowly, the whole table goes up. Two inches. ~0.8
+Then Gladys walks over to the microphone.
+And she says, gentlemen. Please stand for the national anthem. ~0.9
+Nobody moves. ~0.8
+Technically, they already were.
+
+=ci gladys-intro | Gladys Won't Leave It Alone (intro only, same lines as c1)
+Your eighty one year old neighbor can't keep her hands off your cucumber. ~0.4
+Every summer, the village gives a prize for the biggest one. And Gladys has won, nineteen years in a row.
+So she leans over the fence. She looks at yours. And she gives it a little flick. ~0.5
+Don't worry, honey. My husband's just hung there too. ~0.9
+
+=si soldier-intro | The Dead Soldier's Letters (intro only)
+For three years, a dead soldier wrote home to his mother. ~0.7
+The letters came from the army clerk. His job was to tell mothers that their sons were dead. ~0.4
+But this one had died in his arms, begging him. ~0.35
+Don't tell her. It would kill her. ~0.7
+So the clerk hid the death notice. And he wrote, dear mother, I am fine. ~0.6
+And every single week, she wrote back. ~0.9
+
+=s1 soldier | The Dead Soldier's Letters (full; first 7 lines = the approved intro)
+For three years, a dead soldier wrote home to his mother. ~0.7
+The letters came from the army clerk. His job was to tell mothers that their sons were dead. ~0.4
+But this one had died in his arms, begging him. ~0.35
+Don't tell her. It would kill her. ~0.7
+So the clerk hid the death notice. And he wrote, dear mother, I am fine. ~0.6
+And every single week, she wrote back. ~0.9
+He had to guess everything. Once, he even got the name of the dog wrong.
+She never corrected him. He thought she was just being kind. ~0.5
+Then one winter, she wrote, Anna still asks about you.
+Anna. The girl the soldier had promised to marry. ~0.4
+The clerk stared at the page all night. Then he wrote, tell her to wait for me. ~0.8
+And then, the war ended.
+So he walked to her house, with the death notice in his pocket. ~0.3
+The whole way, he practiced one sentence. Your son is dead. ~0.5
+He knocked. ~0.9
+But it wasn't an old woman who opened the door. It was a girl, in a wedding dress. ~0.6
+She didn't look at him. She looked behind him, at the empty road. ~0.6
+And she said, where is he? ~1.0
+The mother had died, the very first winter. ~0.4
+Her last words were, don't tell him. He needs a reason to come home. ~0.7
+So every single week, Anna had written back. ~0.9
+He had written, tell her to wait. ~0.7
+And she had waited. ~0.45
+For a man who was already dead.

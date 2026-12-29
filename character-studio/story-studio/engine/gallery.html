@@ -1,0 +1,6 @@
+<!doctype html><meta charset="utf8"><script type="importmap">{"imports":{"three":"/engine/lib/three.module.js","three/addons/":"/engine/lib/addons/"}}</script>
+<script type="module">
+const F=await import("/engine/film.js"); window.F=F; const {THREE}=F;
+window.shot=async(n)=>{ let o; try{o=await F.prop(n);}catch(e){return "ERR "+e.message.slice(0,80);} const r=F.renderer; r.setSize(300,300,false); const s=F.scene; F.key.position.set(3,5,4); s.background=new THREE.Color("#c8d0d6"); s.add(o); const z=o.userData.size,m=Math.max(z.x,z.y,z.z); const c=new THREE.PerspectiveCamera(30,1,m/100,m*50); c.position.set(m*1.1,m*.95+z.y*.3,m*1.75); c.lookAt(0,z.y*.45,0); r.render(s,c); const d=r.domElement.toDataURL("image/jpeg",.85); s.remove(o); return [n,z.x.toFixed(2)+"x"+z.y.toFixed(2)+"x"+z.z.toFixed(2),d]; };
+window.ready=1;
+</script>

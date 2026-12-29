@@ -79,3 +79,6 @@ Everybody now wears clothes from a closet; the old shirt and trousers are gone. 
 - woman: `top` Knit | Blouse | Tee | Turtleneck | Jumper, `bottom` Jeans | Wide | Crop, `shoes` Boots | Sneakers | Flats
 - colours: `shirt`, `pants`, `shoesC` (hex). `shoes:"#hex"` still works as a colour.
 Pick by person: boss = Shirt + Suit + Leather, grandpa = Jumper, teenager = Tee + Sneakers. Two people in one shot never wear the same top AND colour. The woman's hair is loose and hangs by itself now.
+
+## Smooth camera (owner, 2026-12-27)
+Every one-shot story sets `smooth: true` next to `fly`. Same route, but easy-ease on every move, even speed along the path, soft drifts, longer flights (they start earlier than `at`). Tune with `smooth: { stretch: 1.5, soft: .11 }`. Measure with `check/pen/camstat.py`. The approved intro `si` stays without it.
