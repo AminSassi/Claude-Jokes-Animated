@@ -25,6 +25,7 @@ Built between 2026-11-16 and 2026-11-27 by Amin Sassi with Claude Code. Three fi
 | [`STORY_FORMULAS.md`](STORY_FORMULAS.md) | Comedy and narrative patterns: script format, pacing, camera grammar for 9:16, reaction cuts, captions, SFX triggers, @nuri.sse analysis |
 | [`HOOK_OPEN_LOOPS.md`](HOOK_OPEN_LOOPS.md) | **2026-12-27.** The hook for every script: each line answers one question and opens the next. Recipe, pause test, examples, template |
 | [`ONE_SHOT_STORY_STYLE.md`](ONE_SHOT_STORY_STYLE.md) | **2026-12-27.** Style for sad and meaningful stories: story shape, choosing stories from history, second-by-second camera map, hidden joins, build plan |
+| [`blender-intro/`](blender-intro/README.md) | **2026-12-30.** Blender intro test: one camera, each object becomes the next (ring, cup, sea, moon). Next time for a sad story, with far more realism |
 | [`TECHNICAL_PATTERNS.md`](TECHNICAL_PATTERNS.md) | Engine API and boilerplate: stage, loadActor normalisation, Film timeline, gestures, hands/grips, IK, sit/bend layers, lip-sync, captions, render pipeline, solved bugs |
 | [`EPISODE_LOG.md`](EPISODE_LOG.md) | Chronological log of every episode: scripts, owner feedback (verbatim), fixes, outputs, pending ideas |
 | [`character-studio/`](character-studio/) | **Newest (2026-12-25).** 38 ready rooms and 105 objects as `.glb`, the closets, the side-panel page, the contact checks and the code of the 15 Weird Stories |
