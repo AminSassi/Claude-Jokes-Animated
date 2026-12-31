@@ -130,3 +130,4 @@ We cannot know. Many viewers write that they think he uses Claude, and four film
 6. **Dialogue test:** print only the spoken lines. Most have under six words. People ask about small practical things. Nobody explains a feeling or the lesson.
 7. **Give the owner one file.** Replace the old version, never leave v1, v2, v3 next to each other.
 8. **Eyes-closed test:** search the spoken words for every payoff. Its setup must be *heard* earlier, not only drawn. Then check every date against every line, and ask "why doesn't he just...?" after each win. Our first script failed all three.
+9. **The turn must be an event, and it must be said.** When something impossible happens (time runs back, a wish comes true), show its cause, show the change on the person's body, and let the narrator say it in plain words at the same moment. Use an object that already belongs to the story as the cause. Test: once without sound, once with eyes closed.

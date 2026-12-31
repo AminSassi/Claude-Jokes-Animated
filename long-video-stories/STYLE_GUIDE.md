@@ -186,3 +186,10 @@ Eyebrows, eyes and mouth always move, also when nobody speaks. Studied drawing b
 **What we did wrong:** ready-made brows, eyes and mouths that snapped together, then froze.
 **Use:** `kit/face.js`. `faceAt()` gives every part its own delay, blinks, small life and speech; `features()` is a plain test face. Example at frames 120-259 of `kit/example.js`. Check with `tools/face_motion.py`.
 **Rule for close-ups:** at least one face change every 10 drawings, and never two faces frozen in the same shot.
+
+## Lessons from our own first minute
+1. **Movement was not why it felt boring.** Light was. Give each room one strong source and dark, coloured surroundings, and measure light shape against the reference.
+2. **Poses, not waves:** wind up, snap, go past, settle, then hold with a little drift. Never both arms the same.
+3. **Over-the-shoulder shots are real 3D:** the object sits in front of the face, and the camera moves until we see past the head.
+4. **Put the next thing behind the current thing.** The radio wakes up in the background of the phone shot, so the camera has a reason to move.
+5. **Sound of a turn:** a small sound that is wrong, the tune, one heavy hit, true silence, then the same tune backwards and faster.
