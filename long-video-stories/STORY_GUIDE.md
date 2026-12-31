@@ -120,3 +120,12 @@ We cannot know. Many viewers write that they think he uses Claude, and four film
 
 ## 10. Warning from his own numbers (seen 2026-12-31)
 5.8 million, 313 thousand, 97 thousand, 15 thousand views, from oldest to newest. The newest was posted the same day, so it cannot be compared yet, and older films had more days. Still, the money question travelled furthest, and the best-made film is not automatically the most watched. **The title question must be something people already daydream about.**
+
+## 11. Rules from the first script of our own (owner notes, 2026-12-31)
+1. **Never easy.** The hero starts happy and sure. Each win causes the next problem. The goal changes at least twice, and he does not get what he first wanted.
+2. **Real twists, at least four.** A twist comes from something already shown. It changes what the hero wants, not only what happens.
+3. **The hero makes something worse** near the middle, and someone else pays for it.
+4. **Every side character has a life of their own:** a job, a worry they hide, a thing they refuse, and one action that changes the plot. If a character only exists so the hero can feel something, rewrite them.
+5. **True events of the time enter the room.** They come through the radio, the paper or a bill, and they change the plot. A date on a wall is not enough.
+6. **Dialogue test:** print only the spoken lines. Most have under six words. People ask about small practical things. Nobody explains a feeling or the lesson.
+7. **Give the owner one file.** Replace the old version, never leave v1, v2, v3 next to each other.
