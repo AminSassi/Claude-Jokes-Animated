@@ -228,3 +228,13 @@ The first version was one kitchen for a whole minute. The second had 15 places a
 10. **Natural voice.** Never tell the voice to hurry. Set the pace with the pauses.
 11. **Whole bodies** when someone moves a thing. Signs stay out of the top-left corner. The story clock agrees with the counter.
 12. **Ten finished seconds first,** set beside a reference shot, then the owner judges. Only then build the minute.
+
+## Lessons from the finished minute 2 (12 places in 86 seconds of story)
+1. **Props act.** A page curls, bends and shows its back; a hand pulls it. A blank card that slides away looks like no effort (M-131).
+2. **Things left behind must hang on something and mean something.** For a death: his cardigan folded over the chair back, his ticket, his magnifier, the last piece not played (M-132).
+3. **Put the idea in the picture, not in a caption.** A big secret told by a child = his shadow on the wall is the grown man he was. A count of 27 = tin men in a shooting gallery. History = a dark lane where each pitcher gets his own light, and one empty mound at the end.
+4. **Go in through an object, come out of another one:** a red piece becomes a pizza, a dial becomes a stadium.
+5. **Quiet is a sound.** When everything depends on a look, take the music away and leave the room. Bring it back on the kind gesture.
+6. **One long music take per minute,** which steps back and returns. Do not chop it at every scene.
+7. **Consistency:** build in pieces of ten seconds, but check them all on one sheet side by side: same light level, same line weight, same amount of movement.
+8. **Leave 2 seconds for a face.** The pitcher's smile is the best moment; the storyteller must wait for it.
