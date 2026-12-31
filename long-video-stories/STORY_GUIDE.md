@@ -129,3 +129,4 @@ We cannot know. Many viewers write that they think he uses Claude, and four film
 5. **True events of the time enter the room.** They come through the radio, the paper or a bill, and they change the plot. A date on a wall is not enough.
 6. **Dialogue test:** print only the spoken lines. Most have under six words. People ask about small practical things. Nobody explains a feeling or the lesson.
 7. **Give the owner one file.** Replace the old version, never leave v1, v2, v3 next to each other.
+8. **Eyes-closed test:** search the spoken words for every payoff. Its setup must be *heard* earlier, not only drawn. Then check every date against every line, and ask "why doesn't he just...?" after each win. Our first script failed all three.
