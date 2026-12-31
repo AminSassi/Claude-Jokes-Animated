@@ -214,15 +214,17 @@ Eyebrows, eyes and mouth always move, also when nobody speaks. Studied drawing b
 11. **Things come from hands.** A cloth that lands on a head must leave the fingers first.
 12. **Sound:** compare the level of the music with the last approved minute, in the words and in the gaps. Ours was 4 dB too low and passed every other check.
 
-## The rhythm rule (the first version of minute 2 was rejected as slow and boring)
-What was wrong: one kitchen for a whole minute, 142 words a minute, 33 of 73 seconds without speech, a middle shot of 3.3 s. The rebuilt minute: about 15 places, 213 words a minute, no hold without a new event.
-1. **Write a rhythm table before drawing:** each spoken line, its place, its event, its length. Two lines in a row in the same place with no new event: rewrite.
-2. **Every claim becomes a place you can walk into.** "Only twenty pitchers" is a hall of statues with one empty stand. "Half a billion" is a tower taller than the frame. "Some fortune-teller" is a tent that falls down.
-3. **Join the places side by side** and let the hero run through them in one camera move, stopping about half a second to two seconds in each. Clip each place to its own strip, so nothing spills into the next.
-4. **Something is carried through the run** (four dollars, then the lollipop, then the graduation cap), so the places add up to one story.
-5. **Explain with a joke that is also a fact.** Check the date and the number, and do the sum again.
-6. **Whole bodies.** When someone moves a chair, we see the person, the hands on the chair and the feet. Never only the furniture.
-7. **Jump between quiet and loud:** the radio kitchen, then suddenly the full stadium, then silence and one look.
-8. **Signs stay out of the top-left corner** (the counters live there), and are never hidden by a head or cut by the frame while they are being read.
-9. **Check the story clock.** Any "ten days ago" or "next night" must agree with the counter on screen in every shot.
-10. **End the minute on a promise** of something strange that is still to come.
+## The rhythm rule (minute 2 was rejected twice: once slow, once fast)
+The first version was one kitchen for a whole minute. The second had 15 places and 213 words a minute, and was called slop. **Speed was never the problem. Nothing caused the next thing, and the sets were flat.**
+1. **Cause first.** Between two beats you must be able to say "so" or "but". If you can only say "and then", cut it. A list of places (bank, lottery, class) is not a story.
+2. **The partner is the obstacle.** They ask one question from their own life, and the answer blocks the hero. That question makes the next scene necessary.
+3. **Real rooms.** Angled walls, floor and ceiling, one strong light, shadows that fall towards us, something close to the lens. Never a flat side-on set with a sideways pan.
+4. **One camera move per place, and it goes somewhere:** in through a dial, round a counter, up from the wheels to the one radio that matters.
+5. **Show time without saying it.** The queue gets shorter, his hair turns white, the seasons pass in the window.
+6. **Every event has a hand on it.** The shutter falls because he pulls the cord.
+7. **Cut on the same object in the same place in the frame** (her radio on the cart, then on the shelf).
+8. **Sets agree with each other.** The shelf in the close-up is the shelf from the wide shot.
+9. **Boxes have undersides.** Seen from below, draw the bottom of a shelf, or things seem to hang through it.
+10. **Natural voice.** Never tell the voice to hurry. Set the pace with the pauses.
+11. **Whole bodies** when someone moves a thing. Signs stay out of the top-left corner. The story clock agrees with the counter.
+12. **Ten finished seconds first,** set beside a reference shot, then the owner judges. Only then build the minute.
