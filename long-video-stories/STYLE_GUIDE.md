@@ -213,3 +213,16 @@ Eyebrows, eyes and mouth always move, also when nobody speaks. Studied drawing b
 10. **Check frames from the middle of a render, not only the first one.** A canvas setting leaked from one frame to the next, and two characters vanished after the first frame of every batch. Always `save()` and `restore()` around `globalCompositeOperation`, then measure that the character is there in every frame.
 11. **Things come from hands.** A cloth that lands on a head must leave the fingers first.
 12. **Sound:** compare the level of the music with the last approved minute, in the words and in the gaps. Ours was 4 dB too low and passed every other check.
+
+## The rhythm rule (the first version of minute 2 was rejected as slow and boring)
+What was wrong: one kitchen for a whole minute, 142 words a minute, 33 of 73 seconds without speech, a middle shot of 3.3 s. The rebuilt minute: about 15 places, 213 words a minute, no hold without a new event.
+1. **Write a rhythm table before drawing:** each spoken line, its place, its event, its length. Two lines in a row in the same place with no new event: rewrite.
+2. **Every claim becomes a place you can walk into.** "Only twenty pitchers" is a hall of statues with one empty stand. "Half a billion" is a tower taller than the frame. "Some fortune-teller" is a tent that falls down.
+3. **Join the places side by side** and let the hero run through them in one camera move, stopping about half a second to two seconds in each. Clip each place to its own strip, so nothing spills into the next.
+4. **Something is carried through the run** (four dollars, then the lollipop, then the graduation cap), so the places add up to one story.
+5. **Explain with a joke that is also a fact.** Check the date and the number, and do the sum again.
+6. **Whole bodies.** When someone moves a chair, we see the person, the hands on the chair and the feet. Never only the furniture.
+7. **Jump between quiet and loud:** the radio kitchen, then suddenly the full stadium, then silence and one look.
+8. **Signs stay out of the top-left corner** (the counters live there), and are never hidden by a head or cut by the frame while they are being read.
+9. **Check the story clock.** Any "ten days ago" or "next night" must agree with the counter on screen in every shot.
+10. **End the minute on a promise** of something strange that is still to come.
