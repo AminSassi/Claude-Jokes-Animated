@@ -133,7 +133,7 @@ Code to reuse: `long-video-stories/kit` in the Claude-Jokes-Animated repo.
 **Big ships and buildings:** render the 3D model twice, on black and on white, to get a transparent plate, then put it over the hand-drawn sky and sea.
 
 ## 8. Not proven yet
-- One film was studied. Watch two more before calling every rule a rule.
+- Story and writing: all four films of the channel were read in full (see `STORY_GUIDE.md`). Picture, movement and sound were measured on one film only (Titanic), so check those on a second film before calling them rules. The creator calls the Titanic look a "new style", so the older films look different on purpose.
 - Sound numbers come from software that separates voice, music and effects. It leaks, so read them as "about".
 - Our own characters in this drawing style do not exist yet. They come first in our own video.
 
@@ -168,8 +168,21 @@ Check for every shot: `tools/motion.py` for all shots at once, then `tools/alive
 - The hum, the silence after a joke and the chopped fanfare (section 5) matter more than any single effect.
 
 ## 12. Start our own video like this
-1. Story: sections 1, 2 and the open-loop hook. Choose the steady sound and the one object.
+1. Story: fill in the worksheet in `STORY_GUIDE.md` first, then sections 1, 2 and the open-loop hook. Choose the steady sound and the one object.
 2. Design OUR hero (one loud colour nobody else has) and OUR partner. Show one close-up of each to the owner before any scene.
 3. Build one set in metres, one light. Make one finished shot, get it approved, then the rest.
 4. Shot table: move + idea, no row twice.
 5. For each part: draw, `motion.py`, look close up for things passing through each other, voice, sounds per action, listen once with the picture off.
+
+## 13. Faces never stand still (owner rule, 2026-12-31)
+Eyebrows, eyes and mouth always move, also when nobody speaks. Studied drawing by drawing on his close-ups:
+1. **Parts change one after another, not together.** From surprise to anger in 12 frames: lids drop first, the mouth changes next, a blink hides the switch, then the new brows appear.
+2. **A blink is a cut inside the face.** Use it for every change of mood.
+3. **The two brows are not twins.** One leads, the other follows, and they rest at different heights.
+4. **A held face still lives:** pupils hop to a new spot, lids sag, the mouth corner creeps, the head tilts.
+5. **Talking:** a new mouth shape about every 3 drawings, closed between words. The eyes move between phrases, not on every word.
+6. **Stillness is short.** In four face shots we measured, the longest frozen moment was 0.04 to 0.42 seconds. (The tool also sees light and line movement, so use it to find frozen faces, not as a score.)
+
+**What we did wrong:** ready-made brows, eyes and mouths that snapped together, then froze.
+**Use:** `kit/face.js`. `faceAt()` gives every part its own delay, blinks, small life and speech; `features()` is a plain test face. Example at frames 120-259 of `kit/example.js`. Check with `tools/face_motion.py`.
+**Rule for close-ups:** at least one face change every 10 drawings, and never two faces frozen in the same shot.
