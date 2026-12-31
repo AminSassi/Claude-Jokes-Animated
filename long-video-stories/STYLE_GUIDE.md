@@ -238,3 +238,14 @@ The first version was one kitchen for a whole minute. The second had 15 places a
 6. **One long music take per minute,** which steps back and returns. Do not chop it at every scene.
 7. **Consistency:** build in pieces of ten seconds, but check them all on one sheet side by side: same light level, same line weight, same amount of movement.
 8. **Leave 2 seconds for a face.** The pitcher's smile is the best moment; the storyteller must wait for it.
+
+## Lessons from minute 3 (about 20 places in 87 seconds)
+1. **Every shot is an event with a hand on it.** The camera waits inside the fridge until he opens it; the washing machine looks at her; a drawer called COMBS is full of bets.
+2. **Turn the camera when the story turns.** "Now you can read upside down" = the letter is upside down, and the whole picture rolls until we can read it.
+3. **A big number needs one small thing at its end.** A million windows go dark, the camera comes down to the last lit one, and it goes off too.
+4. **A joke needs its own cut.** Good news with a crayon crown; then her face; then the gas going out under the kettle.
+5. **The can beside the man, never in front of him.** Faces stay free: put the object on his acting side, and let the elbow go around, not across.
+6. **Leave through a door.** The last shot is taken from outside: he closes it, the light on the floor gets narrow, one line of light stays under it.
+7. **Give an action its time:** four slaps of money need 2 seconds. If the line is shorter, lengthen the pause after it, not the line.
+8. **Characters about 3 dB louder than the narrator. Captions on everything** (one line, white / warm yellow).
+9. **Before joining, one sheet with a frame every 0.7 s:** black gaps at the edge of a set, flashes when a shelf crosses the camera and crowded faces show there at once.
