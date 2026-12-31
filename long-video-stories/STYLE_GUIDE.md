@@ -198,3 +198,18 @@ Eyebrows, eyes and mouth always move, also when nobody speaks. Studied drawing b
 4. **Put the next thing behind the current thing.** The radio wakes up in the background of the phone shot, so the camera has a reason to move.
 5. **Sound of a turn:** a small sound that is wrong, the tune, one heavy hit, true silence, then the same tune backwards and faster.
 6. **A big event builds:** something impossible in a normal place, then worse, then the hero tries to stop it and fails. There must be one picture a viewer would describe to a friend.
+
+## Lessons from our second minute (owner rule: always creative, two audits, redo what is boring)
+**Audit A, animation and characters. Audit B, creativity.** Do them separately, because a clean shot can still be a boring one.
+1. **Audit B test:** write one sentence per shot, "the picture that explains this line". If the sentence is "they talk", redo it. Two shots with the same sentence: redo one.
+2. **Draw what the line means, not what it says.** "I don't know" = the JUNE 3 drawer in his memory opens and only a moth comes out. "He dies this winter" = it snows on him in his own kitchen and he does not notice. "Sixteen years" = ten fingers, five toes and one more big toe.
+3. **Give objects a life.** The radios nobody came back for follow him home like ducklings, and the last one keeps looking back. One object with a feeling is worth more than a new background.
+4. **When a place must not be shown, let the room play it.** The ball game is told by shadows of the salt and pepper on the wall, and the score is a pile of radio knobs. The pile falls on the bad call.
+5. **No pose longer than about 3 seconds.** A long line needs a second action inside it (the boy acts out the umpire) or a cut to an idea.
+6. **Pay a prop twice.** The cloth that polishes the radio becomes the fortune-teller's turban. Dust blown off a radio becomes the cut to the next scene.
+7. **Count what you draw.** Our first "sixteen" showed twenty toes and fingers.
+8. **Shadows are one solid shape.** Draw the whole figure on its own sheet and lay it down once; see-through limbs show the joints.
+9. **Dust and smoke:** one shared ink outline round all puffs, curls inside. Soft blur looks like fog from another film, separate circles look like stones.
+10. **Check frames from the middle of a render, not only the first one.** A canvas setting leaked from one frame to the next, and two characters vanished after the first frame of every batch. Always `save()` and `restore()` around `globalCompositeOperation`, then measure that the character is there in every frame.
+11. **Things come from hands.** A cloth that lands on a head must leave the fingers first.
+12. **Sound:** compare the level of the music with the last approved minute, in the words and in the gaps. Ours was 4 dB too low and passed every other check.
