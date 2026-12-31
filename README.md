@@ -12,8 +12,9 @@ Built between 2026-11-16 and 2026-11-27 by Amin Sassi with Claude Code. Three fi
 |---|---|---|
 | **Funny, naughty, weird** | [`STORY_FORMULAS.md`](STORY_FORMULAS.md) and `character-studio/story-studio/engine/GUIDE.md` | Cuts to faces, reaction shots, comic sound effects |
 | **Sad, meaningful, clever, from history** | [`ONE_SHOT_STORY_STYLE.md`](ONE_SHOT_STORY_STYLE.md) | One continuous flying camera, no visible cuts, no comic sounds |
+| **Long, horizontal, 8-15 minutes, "you" inside a real event** | [`long-video-stories/`](long-video-stories/README.md) | Hand-drawn look, moving 3D camera, fast cuts early, slow later |
 
-**Both** start with the hook in [`HOOK_OPEN_LOOPS.md`](HOOK_OPEN_LOOPS.md).
+**All** start with the hook in [`HOOK_OPEN_LOOPS.md`](HOOK_OPEN_LOOPS.md).
 
 ## Index
 

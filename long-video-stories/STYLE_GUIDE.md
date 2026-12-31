@@ -1,0 +1,175 @@
+# Long Video Stories: style guide
+
+Third house style, next to the sad and the funny Shorts. Horizontal, 8-15 minutes, one story.
+Learned from one film: "Could You Save the Titanic If You Woke Up on Board?" (channel "ends", 14:21), studied 2026-12-31.
+**We copy the method, never the material.** New story, own characters, own drawings, own voice, own sound. His hero, Mr. Hobday, the penguin pyjamas, the red skin and the duck are his. The 5-second clone and the first-minute exact copy are private training: never publish them.
+
+"Measured" = counted from the file. "Seen" = my reading of frames taken every 2 seconds.
+
+## 1. The story
+- **"You" are the hero, dropped into a real disaster with one useless piece of knowledge.** The title is a question; the ending answers it.
+- **First sentence: a deadline and an irony.** No greeting, no topic introduction.
+- **The easy plan is destroyed in the first 30 seconds**, with a daydream of it working first.
+- **Every try fails for a sensible reason, and each failure hands over the next clue.** Nobody is stupid or evil. That is why the plot feels written and not listed.
+- **One object carries the plot.** Here a piece of paper: asked for at 2:35, sent at 2:43, found stuck at 8:45, replaced by the real one at 9:03, handed over by someone else at 11:39.
+- **The second character is the heart.** He enters as a joke (a steward who wants a nap), gets a name and a wish at 4:14, and makes the decision that matters. The hero's last plan is a selfish one, and he refuses it.
+- **His one habit becomes the climax.** We are told twice that he never interrupts an officer. At 11:39 he does.
+- **Planted early, paid later:** suit, name label, three dollars, tea, clocks going back, the hum. Nothing planted is left unused.
+- **A false ending in the middle.** The countdown reaches zero at 7:26, the crash does not come, and a worse problem starts.
+- **Truth at the end, spoken quietly (12:50 on):** what was real, what nobody knows, who died, which character was invented. Then back to the warm scene, and the last line repeats an early joke, now tender.
+
+| Time | Beat |
+|---|---|
+| 0:00 | Deadline and irony |
+| 0:08 | Easy plan, daydream, collapse |
+| 0:28 | Partner enters as a joke |
+| 0:55-3:45 | Five tries, five sensible failures, one clue each |
+| 3:49 | Time jump, night, 1:40 left |
+| 4:14 | Partner becomes a person; he gives the list of three ways |
+| 5:32-6:54 | List crossed out, the plan, the wait, the act |
+| 7:05 | It works: silence |
+| 7:28 | False ending, new and bigger problem |
+| 8:26-9:44 | The object is found, but the hero cannot use it |
+| 10:04 | Moral choice, partner says no |
+| 10:45-12:15 | Partner's climax, watched through a window |
+| 12:18-13:42 | Morning, then the real history |
+| 13:42 | Tender callback, end card inside the world |
+
+## 2. The writing (why it does not sound like AI)
+- 2,672 words in 14:21, **186 words a minute** (measured). Short plain words, present tense, "you".
+- **Joined with so, but, because, and then.** Each sentence is caused by the one before.
+- **Exact small numbers** make it feel true: 47 minutes, 18 men, 22 years, three dollars.
+- **Jokes are understatement**, never announced, never explained. A polite answer to a terrible fact.
+- **A phrase returns with a new meaning.** The steward's polite reply is first a joke, then sad, then the hero waits for it and gets "no".
+- He says "you don't know" when he does not know. Honest gaps build trust.
+- Never write: "little did you know", "but here's the thing", lists of three adjectives, a moral at the end, a rhetorical question every paragraph.
+- **Test:** delete a sentence. If the next one still makes sense, the first was filler.
+
+## 3. The picture
+- **3D sets, hand-drawn people.** Rooms are real 3D with a moving camera; people are cut-paper shapes with uneven ink outlines, big eyes, long arms, small clear face changes. (Corrected 2026-12-31: "flat vector people with an even outline" was wrong and got rejected.)
+- **Engraving everywhere:** flat tones plus thin parallel lines at a constant distance on screen (about 9 px at 1080p). Sky lines follow height above the horizon.
+- **The hero is one loud colour nobody else has.** You find him in a crowd of hundreds.
+- **Light tells the time and the mood:** cream morning, teal day, orange engine room, purple evening, navy night with small warm lamps, pink dawn. The same cabin appears in five lights.
+- **Information is an object in the world:** the countdown stands on the horizon as a giant 3D thing with a reflection; seats are flags on lifeboats; the list is handwriting on the ceiling; what is missing is a dashed outline.
+- No subtitles, no logo, no title card. The end card is a banner on an iceberg.
+
+### Does he repeat himself?
+He repeats **places and objects**, never the **idea of a shot**. Cabin, corridor and bridge return many times, each time with new light, camera and something changed on the table. Cup, duck, cat, seagull, calendar and medal come back as running jokes, changed every time.
+**Rule: a set may return; a camera move plus a joke may not.** Keep a table (shot, move, visual idea) and reject any row that is there already.
+
+Twelve different ways he shows a thought: giant hero over a toy ship, a statue, an endless archive called the future, a map that becomes the sea, a cake that is a clock, a ship in a teacup, a cinema in his head, handwriting on the ceiling, paper cut-outs, shadow play on the wall, dashed outlines, sea seen through a giant hand.
+
+## 4. Movement
+- **Drawn at 24 pictures a second inside a 30 fps file** (measured: every 5th frame repeats). That gives the film feel.
+- **The camera is where the smoothness is.** The opening is one unbroken 5-second flight: slow approach, fast turn, rise, run along the ship. Speed changes gradually, never on a straight line.
+- **People move little and clearly:** one pose, one gesture, hold, blink. Something small is always alive: steam, a feather, breath, water in a glass, a curtain.
+- **336 cuts, middle shot length 1.7 s, average 2.6 s** (measured, automatic, so roughly right).
+- **The pace is a curve:** 57 and 52 cuts in the first two minutes, about 30 in minutes 3-5, 9-19 after that. Fast for jokes, slow for feeling. Longest shots 15-22 s, all in the emotional half.
+
+### Transitions
+1. **Fly through:** along the hull, through the porthole, into the bed (0:05). The reverse at 0:11.
+2. **Pose match:** statue with raised cup, cut to the hero in bed with raised cup (0:23). Best way out of a daydream.
+3. **Follow the object:** the telegram tube climbs through the floors, bath included (3:05).
+4. **Light change without a cut:** day, sunset and night in about 2 seconds while the hero sits still (3:46).
+5. **Hard cut on the joke's last word.** The normal one.
+6. **Object becomes place:** map to sea, tea to ocean, hand to window.
+No whooshes, no wipes, no flashes, no zoom blur.
+
+## 5. Sound: the most important part
+**Voice first.** While he speaks, music and effects sit roughly **20-30 dB under the voice** (measured after separation, so approximate). You feel them, you do not notice them.
+
+**One steady sound tells the story.** A low engine hum (about 40-70 Hz):
+| When | Hum |
+|---|---|
+| Any shot inside the ship | On |
+| Daydream, 0:11-0:23 | Off; returns exactly on the cut back to the cabin |
+| After the milk joke, 0:39.6 | Everything off for 1.2 s |
+| Engines stop, 7:05 | Dies in about 5 s, then roughly 25-30 dB lower for four minutes |
+| Ship moves again, about 11:12 | Creeps back **before** anyone reacts |
+| Final stop, 12:15 | Cut dead |
+The hum is in the first cabin shot, seven minutes before the voice mentions it. **Choose this sound before writing the script.** Bakery: the fridge. Hospital: the monitor. Train: the rails.
+
+**Music is a guest.** None in the first 5 s. Light plucked notes and bass in daydreams and jokes, almost nothing in talk, nothing after the engines stop, a rise from about 11:23 to 12:15, then silence. Mostly around G. The loudest music in the film is a 1.4-second fanfare on the statue at 0:21.6, chopped off on the cut: the joke *is* the chop.
+
+**Effects belong to actions, not to cuts.** Only 23 % of cuts have a sound within 0.1 s, and 21 % would by pure chance (measured). So: footstep, cup, paper, door, water, click. No whoosh on a cut.
+
+**Silence is an effect.** The voice is silent for 13 % of the film; 30 pauses are longer than 1.2 s, placed after jokes and before turns.
+
+**Order of work:** voice, story sound, room, actions, music, silences. Then listen once with the picture off.
+**The first 5 s:** one hit at 0:00 (about 0.2 s), water that swells as the camera comes near, voice. Level about -17 LUFS.
+
+## 6. Checklist
+- [ ] Deadline and irony in sentence one
+- [ ] Easy plan dead by 0:30
+- [ ] Every failure gives the next clue
+- [ ] One object, one steady sound, one partner with a habit he finally breaks
+- [ ] False ending near the middle
+- [ ] Every number checked; real and invented separated at the end
+- [ ] Shot table: no visual idea used twice
+- [ ] Cuts slow down after the middle
+- [ ] Every whoosh deleted
+- [ ] At least three moments of real silence
+- [ ] Last line repeats an early joke with a new meaning
+
+## 7. How we build the look (replaces the old three.js method)
+Our first version (three.js rooms, flat vector people) was rejected by the owner: right timing, wrong drawing. What works is **drawing every frame by hand in code with Canvas2D**, over a real 3D camera. It is also faster: 1,744 frames in about 40-60 seconds with six Chrome processes.
+Code to reuse: `long-video-stories/kit` in the Claude-Jokes-Animated repo.
+
+| Need | Use |
+|---|---|
+| Cut-paper shape with a slightly wrong edge | `kit.js` `facet`, `cut` |
+| Ink line that swells and thins | `kit.js` `brush` |
+| Pencil shading that crawls | `kit.js` `lines`, `set3d.js` `hatch` |
+| Room: walls, panels, wood, all from real metres | `set3d.js` `quad`, `panels`, `wood`, `ink` |
+| Acting | `stage.js` `keys`, `actor`, `carry` |
+| Sky, clouds, sea, smoke, sun | `sea2d.js` |
+| Cup, steam, blanket, pillow, confetti | `props.js` |
+| All sounds and music, made by us | `soundkit.py` |
+
+**Colour:** draw a little too bright, then grade each shot. Cabin: contrast 1.1, brightness .95, saturation .98. Outdoors is quieter: saturation about .75-.85. Shadows are pencil lines first and darker colour second. Dark wood about `#8a5a3f` to `#5b3527`, walls warm grey `#a39bab`, ink `#1d0e1c` and never pure black.
+
+**Acting method:** write each pose in SCREEN pixels at the frame where it is held (x, y, size, elbow, hand, eyes, mouth). `actor()` turns that into a place in the room, so the person stays put while the camera moves. 3-8 poses per shot. Fast move, long hold.
+
+**Big ships and buildings:** render the 3D model twice, on black and on white, to get a transparent plate, then put it over the hand-drawn sky and sea.
+
+## 8. Not proven yet
+- One film was studied. Watch two more before calling every rule a rule.
+- Sound numbers come from software that separates voice, music and effects. It leaks, so read them as "about".
+- Our own characters in this drawing style do not exist yet. They come first in our own video.
+
+## 9. Lessons from rebuilding the first minute (33 shots)
+1. **Compare the picture first.** His frame above ours, same frame number, full size. Then motion, then sound. Good timing hides a bad drawing.
+2. **Compare motion as a number for every shot** (`tools/motion.py`). It found what still pictures hid: three corridor shots where his camera moves and ours stood still, and an arm that jumped in one frame.
+3. **The camera does half of the acting.** Rising with a walking man, sinking while a door opens, drifting while someone only stares.
+4. **Solve cameras, do not guess.** Read a few points off the picture and solve (`tools/solve_camera.py`). Always include one vertical edge: with floor corners only, the answer fitted and still leaned 13 degrees. Start each frame from the one before.
+5. **Things have an order.** Curtain in front of the sleeper, cup before the hand that holds it, door over the person behind it. Check both sides of a closing door: a finger stuck out behind it.
+6. **Never use a yes/no value inside smooth keys.** It becomes 0.4 between two keys. Test it with `> .5`. Give an arm a middle pose when it goes from high to low, or it jumps.
+7. **Text on the back of a door shows mirrored.** Hide it when the camera sees the back.
+8. **Look at feet.** The steward had no shoes for a whole round.
+9. **The voice must describe THIS picture.** When the picture changed (tea, nap, suit), the old voice still said pie and hoodie, and the old eating sounds were still there. Reread the script and the sound list after every picture change.
+10. **Exact cuts:** use his frame numbers, not rounded seconds.
+
+## 10. The whole scene is alive (owner rule, 2026-12-31) `kit/kit.js`
+Measured on his video: it is NOT random shaking. Jitter is only about 0.1-0.4 px per drawing. It feels alive because nothing ever fully stops:
+1. Camera always drifts, never a frozen frame; near, middle and far layers slide at different speeds (1-10 px apart in half a second).
+2. Pencil shading is not glued to objects: lines crawl slowly and their ends breathe (`lines()`, `LIVE.crawl`).
+3. Ink edges breathe in a slow smooth field, neighbours together (`sway()`, `LIVE.amp` about 0.5-0.7 px). Never re-randomise lines per frame.
+4. Cloth hangs and swings more the lower it is; blankets keep settling.
+5. Window light creeps over things and swells a little; steam curls, dust floats, focus softens and sharpens.
+6. All on 24 drawings per second (`drawTime()`), so everything moves together.
+Check for every shot: `tools/motion.py` for all shots at once, then `tools/alive.py` on a doubtful one. No frozen area, no area jittering clearly more than the reference.
+**Reference values** (share of the picture that changes from one drawing to the next): quiet cabin shot 25-40 %, talking and acting 40-55 %, outdoors 60-85 %. A shot under 20 % looks dead.
+
+
+## 11. Sound for this picture style
+- **One sound per action you can see, on the exact frame.** The first minute has about 90 small hits, nearly two per second, almost all quiet.
+- **Give every action its own material:** pour (noise that rises in pitch as the cup fills), pat on a bolster, latch, tissue paper, one thread, a flat body on a mattress. Never the same cloth sound for everything.
+- **His track is brighter than our first mix** by about 6 dB between 2 and 6 kHz. Lift the detail of the effects, not the music.
+- The hum, the silence after a joke and the chopped fanfare (section 5) matter more than any single effect.
+
+## 12. Start our own video like this
+1. Story: sections 1, 2 and the open-loop hook. Choose the steady sound and the one object.
+2. Design OUR hero (one loud colour nobody else has) and OUR partner. Show one close-up of each to the owner before any scene.
+3. Build one set in metres, one light. Make one finished shot, get it approved, then the rest.
+4. Shot table: move + idea, no row twice.
+5. For each part: draw, `motion.py`, look close up for things passing through each other, voice, sounds per action, listen once with the picture off.
