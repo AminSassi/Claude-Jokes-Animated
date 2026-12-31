@@ -124,7 +124,7 @@ Code to reuse: `long-video-stories/kit` in the Claude-Jokes-Animated repo.
 | Acting | `stage.js` `keys`, `actor`, `carry` |
 | Sky, clouds, sea, smoke, sun | `sea2d.js` |
 | Cup, steam, blanket, pillow, confetti | `props.js` |
-| All sounds and music, made by us | `soundkit.py` |
+| Sounds and music | Real recordings only (section 11). `soundkit.py` makes synthetic sound: do not use it in our films |
 
 **Colour:** draw a little too bright, then grade each shot. Cabin: contrast 1.1, brightness .95, saturation .98. Outdoors is quieter: saturation about .75-.85. Shadows are pencil lines first and darker colour second. Dark wood about `#8a5a3f` to `#5b3527`, walls warm grey `#a39bab`, ink `#1d0e1c` and never pure black.
 
@@ -162,8 +162,12 @@ Check for every shot: `tools/motion.py` for all shots at once, then `tools/alive
 
 
 ## 11. Sound for this picture style
-- **One sound per action you can see, on the exact frame.** The first minute has about 90 small hits, nearly two per second, almost all quiet.
-- **Give every action its own material:** pour (noise that rises in pitch as the cup fills), pat on a bolster, latch, tissue paper, one thread, a flat body on a mattress. Never the same cloth sound for everything.
+- **Never synthesize a sound or a melody (owner rule, 2026-12-31).** No oscillators, no generated noise, no AI sound generator. Effects are real recordings, music is played by people, and both need a licence that allows monetized videos. Code may only cut, place, filter, reverse, layer and level them. Write the source and licence of each file next to it, and never push the files here.
+- **Few effects, on the big moments, on the exact frame.** The reference has about 90 small hits in its first minute; our version of that felt too busy, so we cut our cues from 131 to 68. Drop cloth rustles and swishes first. Build a big hit from two or three real sounds together (knob: metal hit + switch + timpani).
+- **One tune can carry a story.** The same waltz is the score, then comes out of a tiny radio speaker (keep only 380-2900 Hz), then runs backwards, then plays in full.
+- **Check the voice line by line, only while words are spoken.** The average of the whole film hid four lines buried under music. At least 9 dB above everything else.
+- **Let sentences end.** Keep the breath before the first word and the natural fade after the last one, with quiet room sound under every gap.
+- **Give every action its own material:** pour, pat on a bolster, latch, tissue paper, one thread, a flat body on a mattress. Never the same cloth sound for everything.
 - **His track is brighter than our first mix** by about 6 dB between 2 and 6 kHz. Lift the detail of the effects, not the music.
 - The hum, the silence after a joke and the chopped fanfare (section 5) matter more than any single effect.
 
@@ -193,3 +197,4 @@ Eyebrows, eyes and mouth always move, also when nobody speaks. Studied drawing b
 3. **Over-the-shoulder shots are real 3D:** the object sits in front of the face, and the camera moves until we see past the head.
 4. **Put the next thing behind the current thing.** The radio wakes up in the background of the phone shot, so the camera has a reason to move.
 5. **Sound of a turn:** a small sound that is wrong, the tune, one heavy hit, true silence, then the same tune backwards and faster.
+6. **A big event builds:** something impossible in a normal place, then worse, then the hero tries to stop it and fails. There must be one picture a viewer would describe to a friend.
