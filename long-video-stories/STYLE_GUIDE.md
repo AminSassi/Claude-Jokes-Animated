@@ -263,3 +263,12 @@ The first version was one kitchen for a whole minute. The second had 15 places a
 10. **Real grips only.** Look at a photo of a hand holding that exact thing first. A glass: one hand wrapped round, four fingers across the front.
 11. **A head always has its body,** in every angle, upside down and from above too.
 12. **Voice balance:** narrator x1.27, characters x1.08, voices 12 dB or more over the sounds, film at -15 LUFS.
+
+## Lessons from minute 5 (36 places in 76 seconds)
+1. **A side character grows by being exact.** Priya does not say she is hurt: she opens four drawers with four dates. Facts hit harder than feelings said out loud.
+2. **Put the big news and the small news on the same beat.** The world watches a man come out of the ground; at home, a mother puts her bag down. Cut from one to the other.
+3. **Before a big joy, hold the breath.** Music off, everybody still, about a second and a half. Then give the cheer two full seconds, not one.
+4. **After the joy, an empty chair.** Say what is missing with an object and a quiet room. Nobody explains it.
+5. **Check the dark shots twice, once brightened.** Night hid a coat with no legs under it and a drip splashing in mid-air. Keep average brightness near 45 or more (0 to 255) so a phone can show it.
+6. **Measure a child's voice.** About 280 Hz sounds like a ten-year-old girl; 180 Hz is a grown woman. Make one good reference line, then build all of that character's lines from it.
+7. **Very short lines come out wrong from a voice tool.** Record a longer sentence and cut out the words you need.
