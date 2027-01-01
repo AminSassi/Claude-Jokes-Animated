@@ -132,3 +132,8 @@ Do not write the script until 1, 2, 7, 10, 11 and 15 are good.
 - [ ] Dates, prices and ages agree everywhere
 - [ ] No boring part left after three readings
 - [ ] **One script file only.** Replace the old one, no v1, v2, v3 **(owner)**
+
+## Written for adults (owner, 2027-01-01)
+- The hero is an adult, so his plans must be clever. Give a money goal several different ideas, each with real progress, a price and a turn. One idea (Bitcoin) is not enough.
+- The viewer should leave with something useful for their own life, shown in the story and never preached.
+- Silly jokes are seasoning. If a stretch is only silly, it feels like a children's video.

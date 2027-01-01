@@ -73,6 +73,11 @@ Share of the picture that changes per drawing: quiet shot 25-40 %, talking 40-55
 - A bottle or a magnifying glass: draw the object, then the fingers over it, and move both together with the body.
 - A hand always continues the line of the forearm. Turn it with the arm; a fist hanging back over the sleeve looks broken.
 - A newspaper: arms behind the paper, only the fingers in front of its edge.
+- **Anything in a fist (owner):** palm behind, then the thing, then four fingers **over** it, and the forearm in line. The thing comes out on both sides of the fist. Helper: `grip()` in the film's m15.js. A thing drawn beside a closed fist is floating.
+- The thing must be recognisable alone: a flashlight has a barrel, a wide head, a lens and a **beam**.
+- A tray: palms under, fingers over the front edge. A pencil: two fingers across it, the tip on the line. Scissors: dark outline, or they vanish on a mirror.
+- **Shoes change with the camera (owner):** side, front (laces and toe cap) and sole are three drawings. A blank white shape with stripes is not a shoe.
+- **No body part turned into an object (owner).** Springs for young knees read as weird shoes. Act it: he jumps, bends his knees twice, and listens.
 - Keep the joke readable: no hand over a stamp, and no person in front of a sign until it has been read.
 
 ## 9. Props

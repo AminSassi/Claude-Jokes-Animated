@@ -19,6 +19,8 @@
 Each minute is better than the last. An approved part is not touched again.
 
 ## 2. Audit A: animation
+
+**First, the holds sheet (owner):** crop every held object and every shoe at full size, one tile each, and name what you see. If you can't name it, or the fingers don't cross it, redraw it. A whole-frame sheet hides this.
 - [ ] Every shot on a sheet at start, middle and end, and in-between frames of busy shots (one frame every 0.7 s shows gaps and flashes)
 - [ ] Every contact looked at close up: hands, chairs, doors, cloth
 - [ ] Whole bodies, whole props, nothing floating, nothing disappearing
