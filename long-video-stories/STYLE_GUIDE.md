@@ -48,6 +48,7 @@ Share of the picture that changes per drawing: quiet shot 25-40 %, talking 40-55
 - Give an action its time: four slaps of money need 2 seconds. Make the pause after the line longer, not the line.
 - Leave 2 seconds for a face after a big moment.
 - Never put a yes/no value inside smooth keys without `> .5`. Give an arm a middle pose when it goes from high to low, or it jumps.
+- **Nobody changes place in one frame.** Hands on a piano lift, travel and land. Somebody who gets into a car runs to it, ducks in and comes up in the window. The way there is often the joke.
 
 ## 7. Faces never stand still **(owner)**
 - Eyebrows, eyes and mouth always move, also when nobody speaks, and **one after another, not together**.

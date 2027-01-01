@@ -101,6 +101,7 @@ Before drawing a section, answer:
 - Say the setup out loud, do not only draw it. Test with closed eyes.
 - Ask "why doesn't he just...?" after every win, and answer it in the story.
 - An object that matters keeps its place in the set for the whole film.
+- **Big events arrive gradually, never suddenly (owner).** Before drawing a part, read every scene that comes after it and list its big turns. Each turn needs two or three small signs in earlier parts, each a little stronger than the last. If the script already has them, leave the script alone and add signs in the picture only: a hidden thing nudged out of sight with a foot, a message on a screen, a hand on a chest for one breath. The narrator never points at a sign; one character may notice it.
 
 ## 10. Worksheet: fill this in before writing a word
 1. **The goal in one sentence,** with number, deadline and who loses what:

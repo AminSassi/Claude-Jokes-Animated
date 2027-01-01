@@ -28,6 +28,8 @@ Choose one before writing: a fridge, rails, a radio hum. It is there from the fi
 - **It stops for a reason:** a door shuts, the wrong paper, everybody holds their breath. It returns on the good news or the kind gesture.
 - Compare its level with the last approved part, under words and in the gaps.
 
+- **The big tune is earned.** Before the emotional peak, thin it out (one instrument, filtered, with wrong notes), then silence, then the full piece with no voice over it. Measure: the peak must be at least as loud as the talking before it.
+
 ## 5. Effects
 - **They belong to actions, not to cuts.** No whoosh on a cut.
 - **Few, and on the exact frame.** Keep the big moments, drop cloth rustles first.

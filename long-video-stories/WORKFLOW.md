@@ -77,10 +77,12 @@ Do the audits separately: a clean shot can still be boring. With a reference, co
 - A black tile on a sheet means a wrong folder, not a black shot.
 - Cuts on exact frames, not rounded seconds.
 
-- Speech reader: it writes numbers as digits ("26", "75") and "gonna". Map them to words before matching lines, and fix them in the captions.
-- Shot names and recording names must not share one table in the mix script ("bell" and "swing" were both).
+- Speech reader: it writes numbers as digits ("26", "75") and "gonna". Map them to words before matching lines, and fix them in the captions. "$8,000" comes back as two pieces ("$8" and ",000"): join them first.
+- Shot names and recording names must not share one table in the mix script ("bell" and "swing" were both). Two shots in one film never have the same name either: the second one silently takes the sounds of the first.
 - A close-up of something that bounces: shrink the bounce as the camera comes in, or the head leaves the picture. Look at the top and bottom of each bounce.
 - Check a fast action (a grab, a catch) on 8 to 12 pictures in a row, not on three. Same for any repeated hand action.
+- On a shot's first frame the time can be a hair below zero. Clamp it (`Math.max(0,t-start)`) before using it to pick from a list, or a whole tenth of the render stops. Count the frames after every render.
+- In the jump report, a jump that repeats at a steady beat is a thing that teleports. Look at those frames one by one.
 - A failed render leaves the old contact sheet on disk. New sheet name each time, and read the page error first.
 - Two drawing files that wait for each other at load never start. Load the second one from the entry file.
 
