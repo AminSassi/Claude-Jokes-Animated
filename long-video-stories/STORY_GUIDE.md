@@ -131,3 +131,11 @@ We cannot know. Many viewers write that they think he uses Claude, and four film
 7. **Give the owner one file.** Replace the old version, never leave v1, v2, v3 next to each other.
 8. **Eyes-closed test:** search the spoken words for every payoff. Its setup must be *heard* earlier, not only drawn. Then check every date against every line, and ask "why doesn't he just...?" after each win. Our first script failed all three.
 9. **The turn must be an event, and it must be said.** When something impossible happens (time runs back, a wish comes true), show its cause, show the change on the person's body, and let the narrator say it in plain words at the same moment. Use an object that already belongs to the story as the cause. Test: once without sound, once with eyes closed.
+
+## Play on the viewer's feelings (owner rule, 2027-01-01)
+Before drawing a section, answer three questions. If one has no answer, fix the script first.
+1. **What does the viewer feel here?** Alternate: tension, a happy moment, tension again. Never the same feeling twice in a row.
+2. **What is the viewer waiting for?** Make them wait: the doctor listens, moves over, and listens again. Let them know something the hero doesn't.
+3. **Which side character changes?** One small act each time: a bag put down, a slice of cake left with a fork.
+
+**Hope before every fall.** An empty can is sad; an empty can with a bow on it hurts.
