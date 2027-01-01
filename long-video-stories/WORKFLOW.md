@@ -1,0 +1,81 @@
+# Workflow: from idea to finished file
+
+## 1. Steps
+1. **Idea:** a few lines, the owner says yes or no.
+2. **Worksheet and goal table** (`STORY_GUIDE.md` sections 1 and 10).
+3. **Script:** one file. Audit it again and again until nothing is boring, then the owner approves it.
+4. **Characters:** one moving close-up of each, holding their own object. Owner approves.
+5. **Ten finished seconds** beside a reference shot. Owner judges. Only then a full minute.
+6. **One minute at a time,** built ten seconds by ten seconds:
+   1. Shot table: line, what it means, picture idea, camera move, feeling, **how it moves the goal**. No row twice.
+   2. Look up real objects, grips and dates.
+   3. Voices, then real word times. The drawing follows the voice.
+   4. Draw. Look at a sheet of every shot while building.
+   5. Sound, captions.
+   6. Audit A, fix, audit B, fix.
+   7. Render, encode, check the finished file, put it on the Desktop.
+7. The owner watches. Fix every note, log it, write the lesson into the right guide. Then the next minute.
+
+Each minute is better than the last. An approved part is not touched again.
+
+## 2. Audit A: animation
+- [ ] Every shot on a sheet at start, middle and end, and in-between frames of busy shots (one frame every 0.7 s shows gaps and flashes)
+- [ ] Every contact looked at close up: hands, chairs, doors, cloth
+- [ ] Whole bodies, whole props, nothing floating, nothing disappearing
+- [ ] Faces and scene alive, no freeze longer than half a second by accident
+- [ ] No jumps, no black gaps at the edge of a set, no flash
+- [ ] Dark shots checked brightened (average 45 or more)
+- [ ] Real objects right for the year
+- [ ] After every small fix, the frames looked at again
+
+## 3. Audit B: story and creativity
+- [ ] **Each scene moves the goal. Say how in one sentence**
+- [ ] Every shot has an idea, and no idea comes twice
+- [ ] So / but between all beats
+- [ ] The feeling changes, and a side character grows
+- [ ] Rhythm beside the reference sheet: places, movement, pauses
+- [ ] Once without sound: is it clear? Once with eyes closed: is it clear?
+- [ ] The voice describes this picture, and the counter agrees with the story
+
+Do the audits separately: a clean shot can still be boring. With a reference, compare the picture first, then movement, then sound: good timing hides a bad drawing. **Passing numbers is not proof that it is good.**
+
+## 4. Finished file
+- [ ] One file per part on the Desktop, same name, overwritten **(owner)**
+- [ ] Plays to the end, right length, 1920x1080, 30 fps, -15 LUFS
+- [ ] Captions read once from top to bottom
+- [ ] A small phone copy
+- [ ] Say what was measured and what nobody has listened to yet
+
+## 5. Tools
+| Tool | What it does |
+|---|---|
+| `kit/drive.mjs` | Draws frames: `node drive.mjs OUT 0-300 ENTRY`, or a list `10,45,90` |
+| `kit/kit.js` `facet` `cut` `brush` `lines` | Paper shapes, ink lines, crawling pencil |
+| `kit/set3d.js`, `kit/world.js` | 3D rooms, camera flights, blocks, giant numbers, sky |
+| `kit/stage.js` `keys` `actor` `carry` | Poses over time, people who stay put while the camera moves |
+| `kit/face.js` `faceAt` | Living faces |
+| `kit/props.js`, `kit/sea2d.js` | Cup, steam, blanket, sea, smoke |
+| `tools/render.sh` | Whole film, ten processes at once (2,291 frames in 30 s on our PC) |
+| `tools/sheet.py` | Many frames in one picture |
+| `tools/shot_check.py` | Brightness, freezes and jumps per shot |
+| `tools/motion.py`, `alive.py`, `face_motion.py` | Movement in numbers |
+| `tools/pair.py`, `solve_camera.py` | Reference above ours, camera from points |
+| `tools/voice_timing_example.py` | Takes to phrases, pauses and word times |
+| `tools/voice_levels.py`, `mix_real.py` | Voice balance, the mix from real recordings |
+| `tools/captions.py` | Captions |
+| `tools/encode.sh` | Final file and phone copy |
+
+## 6. Technical traps
+- Write poses in screen pixels at the frame where they are held. `actor()` turns them into a place in the room.
+- `save()` and `restore()` around `globalCompositeOperation`. A leaked setting made two people vanish after the first frame of every batch. Check frames from the middle of a render, not only the first.
+- Blur a background once on its own layer, never with a filter around many strokes.
+- Order matters: curtain in front of the sleeper, cup before the hand that holds it. Check both sides of a closing door.
+- Big ships and buildings: render the 3D model on black and on white to get a clean cut-out, then put it over the drawn sky.
+- A black tile on a sheet means a wrong folder, not a black shot.
+- Cuts on exact frames, not rounded seconds.
+
+## 7. Working with the owner
+- Say the plan in a sentence or two, then work without questions until the part is done.
+- Show finished things, never drafts with known mistakes.
+- Log every correction the same day, in the mistakes ledger and here.
+- Stop when told to stop, and close everything you started.

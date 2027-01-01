@@ -11,7 +11,7 @@ export const depth=p=>V(p)[2];
 // world point under a screen pixel, on the plane z=const or x=const
 export function pin(px,py,{z,x,d}){const q=[(px-960)/C[6],-(py-540)/C[6],1],v=[0,1,2].map(i=>M[0][i]*q[0]+M[1][i]*q[1]+M[2][i]*q[2]);const t=d??(z!==undefined?(z-C[2])/v[2]:(x-C[0])/v[0]);return[0,1,2].map(i=>C[i]+v[i]*t);}
 function clip(a){const o=[];for(let i=0;i<a.length;i++){const p=a[i],q=a[(i+1)%a.length],s=p[2]>NZ,t=q[2]>NZ;if(s)o.push(p);if(s!==t){const k=(NZ-p[2])/(q[2]-p[2]);o.push([p[0]+(q[0]-p[0])*k,p[1]+(q[1]-p[1])*k,NZ]);}}return o;}
-export const flat=pts=>{const c=clip(pts.map(V)).map(Q).map(([x,y])=>[Math.max(-9000,Math.min(9000,x)),Math.max(-9000,Math.min(9000,y))]);return c;};
+export const flat=pts=>{let c=clip(pts.map(V)).map(Q);for(const[k,s]of[[0,1],[0,-1],[1,1],[1,-1]]){const L=5200,o=[];for(let i=0;i<c.length;i++){const a=c[i],b=c[(i+1)%c.length],da=L-a[k]*s,db=L-b[k]*s;if(da>=0)o.push(a);if(da>=0!==db>=0){const t=da/(da-db);o.push([a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t]);}}c=o;}return c;};
 export function quad(pts,c){const q=flat(pts);if(q.length<3)return null;const p=path(facet(q,{soft:0,wob:.4,k:1}));if(c){G.fillStyle=c;G.fill(p);}return p;}
 function seg2(a,b){let p=V(a),q=V(b);if(p[2]<NZ&&q[2]<NZ)return null;if(p[2]<NZ||q[2]<NZ){const s=p[2]<NZ,k=(NZ-p[2])/(q[2]-p[2]),m=[0,1,2].map(i=>p[i]+(q[i]-p[i])*k);m[2]=NZ;s?p=m:q=m;}return[Q(p),Q(q)];}
 let sid=0;

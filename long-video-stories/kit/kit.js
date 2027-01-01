@@ -2,7 +2,7 @@
 export const rng=s=>()=>{s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};
 export const INK="#1d0e1c",INKLIT="#3b272b";
 // LIVING PICTURE. t = drawing time in seconds (24 drawings/s), amp = how far ink edges breathe (px), crawl = hatch lines passed per second.
-export const LIVE={t:0,amp:.7,crawl:.7};
+export const LIVE={t:0,amp:.7,crawl:.7,boil:.55};
 export const drawTime=(f,rep=4)=>{let n=0;for(let i=1;i<=f;i++)if(i%5!==rep)n++;return n/24;}; // 30 fps file, 24 drawings
 export const mix=(a,b,t)=>a+(b-a)*t;
 // slow smooth field: neighbours move together, so shapes breathe and never buzz
@@ -11,8 +11,8 @@ const lv=(x,y)=>{const s=sway(x,y);return[x+s[0]*LIVE.amp,y+s[1]*LIVE.amp];};
 export const map=(k,ox,oy)=>p=>p.map(([x,y])=>[ox+x/k,oy+y/k]);
 const cr=(a,b,c,d,t)=>.5*((2*b)+(-a+c)*t+(2*a-5*b+4*c-d)*t*t+(-a+3*b-3*c+d)*t*t*t);
 // smooth curve through points, then broken into small straight facets with a tiny wobble (his scissor-cut edge)
-export function facet(p,{closed=true,step=20,wob=.7,seed=1,soft=.85,k:K=0}={}){const r=rng(seed+p.length*77),o=[],n=p.length,g=i=>closed?p[(i+n)%n]:p[Math.max(0,Math.min(n-1,i))];
- for(let i=0;i<(closed?n:n-1);i++){const a=g(i-1),b=g(i),c=g(i+1),d=g(i+2),k=K||Math.max(1,Math.round(Math.hypot(c[0]-b[0],c[1]-b[1])/step));for(let j=0;j<k;j++){const t=j/k,q=[0,1].map(m=>{const l=b[m]+(c[m]-b[m])*t;return l+(cr(a[m],b[m],c[m],d[m],t)-l)*soft;});o.push(lv(q[0]+(r()-.5)*2*wob,q[1]+(r()-.5)*2*wob));}}
+export function facet(p,{closed=true,step=20,wob=.7,seed=1,soft=.85,k:K=0}={}){const r=rng(seed+p.length*77),bo=rng(seed*13+p.length*31+Math.floor(LIVE.t*8+seed*.37)*101),bw=LIVE.boil*Math.min(1.6,wob+.5),o=[],n=p.length,g=i=>closed?p[(i+n)%n]:p[Math.max(0,Math.min(n-1,i))];
+ for(let i=0;i<(closed?n:n-1);i++){const a=g(i-1),b=g(i),c=g(i+1),d=g(i+2),k=K||Math.max(1,Math.round(Math.hypot(c[0]-b[0],c[1]-b[1])/step));for(let j=0;j<k;j++){const t=j/k,q=[0,1].map(m=>{const l=b[m]+(c[m]-b[m])*t;return l+(cr(a[m],b[m],c[m],d[m],t)-l)*soft;});o.push(lv(q[0]+(r()-.5)*2*wob+(bo()-.5)*bw,q[1]+(r()-.5)*2*wob+(bo()-.5)*bw));}}
  if(!closed)o.push(lv(...p[n-1]));return o;}
 export const path=(p,closed=true)=>{const q=new Path2D();p.forEach(([x,y],i)=>i?q.lineTo(x,y):q.moveTo(x,y));if(closed)q.closePath();return q;};
 export const cut=(p,o)=>path(facet(p,o));
