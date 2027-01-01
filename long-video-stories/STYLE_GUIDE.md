@@ -164,6 +164,7 @@ Ten good seconds and then weak ones is a failure. Same light level, line weight 
 
 - **Before drawing a shot, list its objects, clothes and holds and look each one up**, in the right year. One second on screen is no excuse.
 - **Paper, letter, phone:** palm and four fingers, then the object, then the thumb on top (`holdA`, object, `holdB` in m19.js). Never a fist in front.
+- **Things inside a container are behind its front wall (owner, the flour tin).** Draw in three layers: back wall, the thing, front wall. A letter coming out of an envelope goes: open flap, letter, front pocket. Look at every "in", "into" and "out of" in the script and check the order in a large picture.
 - **Umbrella:** the shaft goes through the fist at chest height, the hook comes out under it, the ribbed canopy is over the head.
 - **Clothes are garments:** own collar, sleeves, seams, closing and shoes. Winter is a quilted coat, knitted hat, mittens and a scarf wound twice with a hanging end.
 - **Money:** the real note of the year, redrawn by hand (`one` in m19.js, `twenty` in bill.js). Open close enough for the viewer to see the work. The portrait may move its eyes.

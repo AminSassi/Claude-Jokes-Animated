@@ -71,6 +71,7 @@ Do the audits separately: a clean shot can still be boring. With a reference, co
 | `tools/encode.sh` | Final file (one, full quality) |
 | `tools/quiet_music.py` | The low music under everything: `under()` and `holes()` |
 - `joint_check.py SEGDIR times.js`: is any piece of voice played twice? Must say `repeated 0`.
+- `voice_check.py SEGDIR times.js`: what two speech readers hear in every phrase. `caption_words.py PART`: captions in the script's own words.
 
 ## 6. Technical traps
 - Write poses in screen pixels at the frame where they are held. `actor()` turns them into a place in the room.
@@ -91,6 +92,9 @@ Do the audits separately: a clean shot can still be boring. With a reference, co
 - A crashed render process leaves old frames that look fine. `render.sh` now counts frames older than its start: wait for "every frame is new".
 - A file pattern that misses some recordings looks like "no take". Count files per line before recording again.
 - Two drawing files that wait for each other at load never start. Load the second one from the entry file.
+- Voice check on the graphics card (`voice_check.py`, `device="cuda"`): all phrases of four minutes in two minutes. Four checks at once on the processor run out of memory and make the drawing processes hang.
+- After cutting a voice, measure the first 40 ms and last 60 ms of each phrase. Louder than about -10 dB there means a word was clipped. Use another take, or record again with a blank line between the sentences.
+- Captions take their words from the script, not from the speech reader (`caption_words.py`): it heard "waltz" for "Walt's" and "you attend" for "you were ten".
 
 ## 7. Working with the owner
 - Say the plan in a sentence or two, then work without questions until the part is done.

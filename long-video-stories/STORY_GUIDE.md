@@ -138,6 +138,8 @@ Do not write the script until 1, 2, 7, 10, 11 and 15 are good.
 ## Written for adults (owner, 2027-01-01)
 - The hero is an adult, so his plans must be clever. Give a money goal several different ideas, each with real progress, a price and a turn. One idea (Bitcoin) is not enough.
 - The viewer should leave with something useful for their own life, shown in the story and never preached.
+- **People ask what a real person would ask (owner, 2027-01-01).** "His dad been missing for years and he didn't even ask his mom. That's weird, that cannot be true." For every big absence or secret, write down: who would ask, when, and what they were told. If a child knows, say that they asked and what the mother answered; what stays hidden is the one thing nobody can say.
+- **The ending is the first scene again with the answer in it.** Same message, same table, same rocking leg, same coffee. Each time one thing has changed, and the last change is the happy one. Plant the object in the first minute (the cup she catches without looking) and let it explain everything in the last.
 - Silly jokes are seasoning. If a stretch is only silly, it feels like a children's video.
 
 ## The informative half (owner, 2027-01-01)
