@@ -2,3 +2,8 @@ renders/
 *.mp4
 *.m4a
 node_modules/
+
+# paid/licensed packs: use in videos only, never redistribute
+**/assets-dl/packs/
+# CGTrader characters/vehicles/houses copied from Desktop 3D Assets: no redistribution
+**/assets-dl/twix/

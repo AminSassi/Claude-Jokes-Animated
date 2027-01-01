@@ -57,6 +57,15 @@ Owner: *"split the story to small parts and make only first part audit it fix it
 - Premiere gotcha: `overwriteClip` on a video track also writes the clip's audio onto A1 and trims the VO. Render parts video-only (no `--audio`), or delete the part's audio and re-lay the VO.
 - Premiere gotcha: **never overwrite a part file that Premiere already imported.** Its stale frame index causes "Error retrieving frame N … substituting frame N-1" glitches. Also, render-chunks output (long GOP, B-frames, joined chunks) seeks badly. Before placing, always make an edit copy under a new name: `ffmpeg -i P05.mp4 -an -c:v libx264 -preset slow -crf 14 -bf 0 -g 15 -keyint_min 15 -sc_threshold 0 -pix_fmt yuv420p -r 30 -fps_mode cfr -movflags +faststart edit/P05_edit.mp4`. For a re-render, write `P05_edit_v2.mp4` and relink with `projectItem.changeMediaPath(newPath, true)`.
 
+## 0d. No boring silences: every story is cut tight (owner's rule, 2026-12-02)
+
+Owner: *"this is a very important rule we should add no boring silences in stories they all should be cut"*.
+
+- **Tighten the VO first, before staging anything.** Measure every pause between words from the audio level (not only Whisper word times: they end early and clip word tails). Cut each pause longer than ~0.25 s down to a ~0.12-0.2 s beat, keeping 50 ms of silence padding on both sides of every edit. Then build the whole story on the tightened VO, so the pacing is fast and no picture edits are needed later.
+- **Longer pauses only where the action needs the time:** a grab, a gulp, a chew, a turn, a deadpan reaction before the punchline. Even these get trimmed to the shortest time that still reads (about 0.3-0.5 s).
+- **If a story was built on an untightened VO**, cut the dead air from the finished render with `threejs-film/pipeline/tighten_twix.py` (template). Place each removal so it straddles an existing camera cut, where the edit is invisible. Inside a single shot, use a 3-frame dissolve. Never leave a fragment of a shot shorter than 0.3 s. Then re-split into the 10 parts, put them on V1 and the tightened VO on A1.
+- **QA:** check the audio level at both edges of every cut. Each edge must be below about -40 dB. A louder edge means a clipped word.
+
 ## 1. Asset-first rule
 
 **Always look for a real asset or API before building it from primitives.**

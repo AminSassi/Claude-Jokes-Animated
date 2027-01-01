@@ -116,6 +116,23 @@ Owner quotes are verbatim. Times are 2026, Europe/Tunis local.
   - **Declined:** staging him behind the mule "in position", and full nudity with blur (both sexualise the animal gag).
   - Gotcha: re-laying P01 with `overwriteClip` put its embedded audio on A1 again. Re-lay the VO after placing.
 
+## 2026-12-02: "The Magic Trick" (twix), P08–P10 + full HyperFrames assembly, 67.3 s, 9:16
+- **Built unattended overnight** (the owner ordered non-stop execution, so §0c was overridden). P01–P07 were kept bit-identical: the bone/camera diff came back IDENTICAL, and pixel PSNR vs the old page was 50.9 dB against a 51.0 dB run-to-run GPU noise floor.
+- **P08 [35.7–45.4]:** the American eats the three tray bars one by one. Each eat goes pre → grab → lift → far → near → out, then drops a crumpled gold wrapper ball. A chomp, cheeks and chew follow, then a belly rub on "Mmm-hmm". The Canadian gives a horrified lean-back, the Clerk a stare and a nod.
+- **P09 [45.4–55.5]:** the Clerk shakes his head and leans in ("Where's the magic, buddy?"). The American raises the "Hold on" index, then holds up three fingers, and the Clerk nods ("Yeah, I saw you").
+- **P10 [55.5–67.3]:** a deadpan point at the Canadian (a short 0.17 m reach, never into his body), then a whip pan of the Clerk's head. The reaction is a "...Sorry?" close-up with a sheepish arm, then a fade to black.
+- **Gotchas worth remembering:**
+  - **`want.max ?? 1.5` on a THREE.Vector3 returns `Vector3.prototype.max` (a function).** The clamp became NaN, which made NaN bones: stair-step holes in the hoodie and a missing arm. Never name a custom field after a Vector3 method; it is now `lim`, with NaN guards.
+  - Any change to shared layers (thumb guard, lean key extensions) can shift earlier parts. Gate new behaviour by time (`t >= 35.7`), then confirm with a bone diff plus a bisect script against a pre-edit copy of the page.
+  - The bar axis follows the fist frame: UP → hand lateral axis over grab→lift, then → −approach. The scan flags anything more than 0.6 rad off.
+  - Thumb tuck on the CC rig: `TS: -1` (original fold direction) with T ≈ 1.2–1.3.
+- **HyperFrames:**
+  - Captions are now chunked reel-style (3 words / 16 chars for speech, 4 / 22 for narration) instead of whole sentences.
+  - Captions are driven by GSAP visibility rather than `class="clip"`, and sit in the safe band: `left 150 / right 280 / bottom 790`, fonts 88/74. The TikTok right rail starts at x≈800 and the platforms' bottom limit is y≈1250.
+  - Check result: 0 layout, contrast and motion warnings. The remaining `line_unread` comes from the VO: "Sorry?" is spoken at 66.1 s in a 67.3 s film.
+- **Finishing:** the HyperFrames render came out at −20.6 LUFS. It was remuxed with `loudnorm=I=-15:TP=-1.5` (video stream copied) to −15.5 LUFS / −1.5 dBTP. The word aligner splits "Mmm-hmm." into `Mmm` + `-hmm.`; the builder now glues hyphen-led fragments back together and sets `.w` to nowrap.
+- **Outputs:** `renders/twix_parts/P08–P10_plate.mp4`, `renders/twix_overnight_full.mp4`, `renders/twix_parts/twix_overnight_contact_sheet.png`.
+
 ## Pending / ideas
 - Caveman "How Blocking Your Ex Was Invented" (script ready).
 - A NuRise-style recurring nemesis series.
