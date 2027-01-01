@@ -31,6 +31,7 @@ Each minute is better than the last. An approved part is not touched again.
 - [ ] Dark shots checked brightened (average 45 or more)
 - [ ] Real objects right for the year
 - [ ] After every small fix, the frames looked at again
+- Look at every shot as a large crop (not only on a sheet) and count hands, feet and heads. Check the first and the last frame of each shot too.
 
 ## 3. Audit B: story and creativity
 - [ ] **Each scene moves the goal. Say how in one sentence**
@@ -69,6 +70,7 @@ Do the audits separately: a clean shot can still be boring. With a reference, co
 | `tools/captions.py` | Captions |
 | `tools/encode.sh` | Final file (one, full quality) |
 | `tools/quiet_music.py` | The low music under everything: `under()` and `holes()` |
+- `joint_check.py SEGDIR times.js`: is any piece of voice played twice? Must say `repeated 0`.
 
 ## 6. Technical traps
 - Write poses in screen pixels at the frame where they are held. `actor()` turns them into a place in the room.

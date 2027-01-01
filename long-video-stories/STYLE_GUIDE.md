@@ -92,6 +92,17 @@ Share of the picture that changes per drawing: quiet shot 25-40 %, talking 40-55
 - **Order of things:** furniture a person stands in front of is drawn before the legs (a toilet was in front of them). **(owner)**
 - Nobody stands under a wall object: it grows out of the head.
 - Keep the joke readable: no hand over a stamp, and no person in front of a sign until it has been read.
+**Checklist from minute 10 (owner sent nine bad shots):**
+- **Count the hands in every shot.** Two arms, two hands, each from its own shoulder. An arm with no hand, or a second arm drawn because the first was only "hidden", is a fault. Use `hide:1`, never `h:"none"` alone.
+- **Sitting at a table:** forearms crossed flat on the table, one hand visible at the end of each sleeve. Under the table: lap, knees over the edge of the seat, shins, shoes. Never tubes hanging from the table.
+- **Sitting on the floor:** whole body, knees up, arms round the shins, hands clasped in front, shoes flat. Nobody cut by the frame, and the adult beside them keeps their head in the picture.
+- **Holding a paper:** hands at the two side edges, thumbs in front, fingers behind, elbows visible. The paper ends above the table.
+- **Opening a letter:** one hand holds the envelope down, the other tears the end off and pulls the letter out. One letter at a time, drawn big. Never a row of fists.
+- **Waving from a truck:** the face is in the side window, the elbow on the door, the hand outside the window. Nothing grows out of the roof.
+- **Boots on somebody:** the trouser leg falls over the top of the boot. A dark opening means an empty boot.
+- **Hand on a child's head:** one arm, from the near shoulder, fingers in the hair.
+- **Hand on the heart:** one hand on the chest, the other arm resting on the table. Not two fists on top of each other.
+- **Buttons, cords and badges never cross fingers.**
 
 ## 9. Props
 - **Look up every real object people know, in the right year, then redraw it by hand (owner).** Money, newspapers, radios, machines. Then give it life: the face on the note looks around.
@@ -162,3 +173,4 @@ Ten good seconds and then weak ones is a failure. Same light level, line weight 
 - **No back view of a sad child.** Front view, hidden face, then the reveal.
 - **Hands on a table are visible.** Arms that go behind the table edge look cut off.
 - **An empty board or wall for a second is dead time.** Start close on the detail, then pull back.
+- **Wall phone (2010):** the handset hangs down the side of the body on its hook. The curly cord leaves the bottom of the handset, makes one loop and goes back into the base. Off the hook, it runs from the base to the handset at the ear, touching both.

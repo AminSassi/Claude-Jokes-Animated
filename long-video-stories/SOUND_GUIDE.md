@@ -19,6 +19,8 @@ Sound matters as much as the picture. Rules marked **(owner)** come from the own
 - After a picture change, read the script and the sound list again. The voice must describe this picture.
 - **If the speech reader hears a wrong or doubled word, the voice says it (owner heard "radio" twice).** Never fix only the caption. Reword the line, record again, and listen to the reader once more.
 - No boring silences. A pause needs a reason.
+- **A word must never be heard twice (owner, minute 10: "it repeated twice and it got cut in the middle").** Cause: one long recording was cut into phrases, and the end of one phrase and the start of the next were found separately, so both kept the same half word. Rule: one cut point per joint, used by both phrases, in a real silence. If there is no silence, record the two sentences separately.
+- **Run `tools/joint_check.py SEGDIR times.js` before every mix.** It compares the sound of neighbouring phrases. A speech reader does not notice a repeated half word, so it is not enough alone.
 
 ## 3. The steady sound
 Choose one before writing: a fridge, rails, a radio hum. It is there from the first scene. When it stops, something has happened, and nobody has to say so.
