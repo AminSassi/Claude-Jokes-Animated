@@ -131,3 +131,18 @@ Ten good seconds and then weak ones is a failure. Same light level, line weight 
 - **A counting number must arrive.** Check the last frame: all the digits are there and nothing touches the tags.
 - **A covered head** (towel, hood, helmet) is the real head drawn first with the cover on top and a hole cut in it, never a new shape.
 - **After editing a shot, delete its old frames before looking.** A crash leaves the old picture there and it looks as if nothing changed.
+
+## 14. Every object from a real photo **(owner, minute 7)**
+"Each frame should you put max effort on each frame, so the viewer can see the efforts made." An audit that only checks that things touch is not enough. Crop each hand, garment and prop at full size, put the photo beside it, and ask: can a stranger name this in one second?
+
+- **Before drawing a shot, list its objects, clothes and holds and look each one up**, in the right year. One second on screen is no excuse.
+- **Paper, letter, phone:** palm and four fingers, then the object, then the thumb on top (`holdA`, object, `holdB` in m19.js). Never a fist in front.
+- **Umbrella:** the shaft goes through the fist at chest height, the hook comes out under it, the ribbed canopy is over the head.
+- **Clothes are garments:** own collar, sleeves, seams, closing and shoes. Winter is a quilted coat, knitted hat, mittens and a scarf wound twice with a hanging end.
+- **Money:** the real note of the year, redrawn by hand (`one` in m19.js, `twenty` in bill.js). Open close enough for the viewer to see the work. The portrait may move its eyes.
+- **Work clothes:** a barber wears a white smock with a band collar, closed at the side. Draw the body and its hem as one shape, never a second piece glued on.
+- **Hot towel:** round chin, mouth and cheeks, ends crossed on the chest; eyes, forehead and hair stay free. No lamp, hat or glasses left on.
+- **A crowd is people:** heads, caps, raised arms, each on its own timing. Never dots.
+- **No back view of a sad child.** Front view, hidden face, then the reveal.
+- **Hands on a table are visible.** Arms that go behind the table edge look cut off.
+- **An empty board or wall for a second is dead time.** Start close on the detail, then pull back.
