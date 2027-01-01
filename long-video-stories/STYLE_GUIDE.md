@@ -65,12 +65,15 @@ Share of the picture that changes per drawing: quiet shot 25-40 %, talking 40-55
 4. The hand and the object move on the same curve, or the hand slides.
 5. Things come from hands and leave from fingers. Every event has a hand on it.
 6. An arm stays joined to its shoulder after every small fix. Look again.
-7. Count what you draw. Our first "sixteen" showed twenty fingers and toes.
-8. Close to the camera, people still have the right size: no giant radio between two people.
+7. **Two hands per person, always (owner).** A body already draws its own hands. To draw a special grip, hide the body's arms first (`hide:1`) and draw sleeve, fingers, object, thumb. An action done twice is one arm on one path: reach, grip, lift, carry off, come back. Count the hands on a large crop of every shot.
+8. Count what you draw. Our first "sixteen" showed twenty fingers and toes.
+9. Close to the camera, people still have the right size: no giant radio between two people.
 
 **Holds that work:**
 - A cap is lifted by the **brim**: hand on the brim, arm from below and beside. Never let the arm cross the cap or the owner's face. Start the lifted cap exactly where it sat on the head.
 - A bottle or a magnifying glass: draw the object, then the fingers over it, and move both together with the body.
+- The fist must not hide the thing: grip at the base, so it sticks out of the hand.
+- **Banknotes in two hands:** one hand at each side edge, fingers behind, thumbs on top, the portrait free.
 - A hand always continues the line of the forearm. Turn it with the arm; a fist hanging back over the sleeve looks broken.
 - A newspaper: arms behind the paper, only the fingers in front of its edge.
 - **Anything in a fist (owner):** palm behind, then the thing, then four fingers **over** it, and the forearm in line. The thing comes out on both sides of the fist. Helper: `grip()` in the film's m15.js. A thing drawn beside a closed fist is floating.
@@ -87,6 +90,7 @@ Share of the picture that changes per drawing: quiet shot 25-40 %, talking 40-55
 - Props act: a page curls, bends and shows its back while a hand pulls it. A blank card sliding away looks like no effort. **(owner)**
 - Pay a prop twice. Give objects a life: radios that follow him home like ducklings.
 - When one prop is corrected, search the whole film for it.
+- Falling or flying things (leaves, paper, bands) go **behind** faces and signs. A red leaf on a nose reads as a red nose.
 - Dust and smoke: one shared ink outline round all puffs, curls inside.
 
 ## 10. Creative shots **(owner: always creative, redo what is boring)**
@@ -99,6 +103,8 @@ Draw what the line **means**:
 | He dies this winter | It snows on him in his own kitchen and he does not notice |
 | A secret told by a child | His shadow on the wall is a grown man |
 | A dry fact | A machine: buying coins is a gumball machine |
+| Money that grows too slowly | The chart lines grow out of the newspaper, he measures them with a ruler, then pulls them out like carrots |
+| One company beats the others | A race: a pizza slice outruns an apple, a magnifying glass and a parcel |
 | A big number | A million windows go dark, and one small one at the end |
 | Weeks pass | One shot, no cut: day and night change, he walks past with a new object each time |
 | A memory with exact dates | A filing cabinet with one drawer per date |
@@ -108,7 +114,7 @@ Draw what the line **means**:
 | He searches | We look from inside the piano, inside the freezer |
 | The story turns | The picture turns: the letter is upside down until the camera rolls |
 
-Also: giant hero over a toy world, a cinema in his head, a map that becomes the sea, dashed outlines for what is missing. A joke gets its own cut.
+Also: giant hero over a toy world, a cinema in his head, a map that becomes the sea, dashed outlines for what is missing. A joke gets its own cut: split a last shot longer than 3.5 s into the feeling (close), then the payoff (wide).
 
 ## 11. Transitions
 1. **Fly through** something: a dial, a window, a keyhole.
@@ -146,12 +152,3 @@ Ten good seconds and then weak ones is a failure. Same light level, line weight 
 - **No back view of a sad child.** Front view, hidden face, then the reveal.
 - **Hands on a table are visible.** Arms that go behind the table edge look cut off.
 - **An empty board or wall for a second is dead time.** Start close on the detail, then pull back.
-
-## 15. Learned in minute 8
-
-- **One person, one arm.** An action done twice (pull, pull again) is ONE arm on one path with waypoints: reach, grip, lift, carry off, come back. Two copies of the same move overlap and he gets a third hand.
-- **The fist must not hide the thing.** Grip at the base, so the object sticks out of the hand.
-- **Falling or flying things go behind faces and signs**, or the screen turns to noise. Only a few low ones in front.
-- **A joke in the ending gets its own shot.** Split a shot longer than 3.5 s: close on one feeling, then wide for the payoff.
-- **Money growing is drawn as an object:** chart lines that grow out of the newspaper, are measured with a ruler, then get pulled out like carrots.
-- **After a fact, one funny picture:** a pizza slice that outruns an apple, a magnifying glass and a parcel.

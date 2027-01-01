@@ -13,7 +13,7 @@
    4. Draw. Look at a sheet of every shot while building.
    5. Sound, captions.
    6. Audit A, fix, audit B, fix.
-   7. Render, encode, check the finished file, put it on the Desktop.
+   7. Render, encode, check the finished file, put it in the `WATCH HERE` folder of the project on D.
 7. The owner watches. Fix every note, log it, write the lesson into the right guide. Then the next minute.
 
 Each minute is better than the last. An approved part is not touched again.
@@ -22,6 +22,7 @@ Each minute is better than the last. An approved part is not touched again.
 
 **First, the holds sheet (owner):** crop every held object and every shoe at full size, one tile each, and name what you see. If you can't name it, or the fingers don't cross it, redraw it. A whole-frame sheet hides this.
 - [ ] Every shot on a sheet at start, middle and end, and in-between frames of busy shots (one frame every 0.7 s shows gaps and flashes)
+- [ ] **Count the hands of every person, large, in every shot (owner)**. A small sheet hides a second pair
 - [ ] Every contact looked at close up: hands, chairs, doors, cloth
 - [ ] Whole bodies, whole props, nothing floating, nothing disappearing
 - [ ] Faces and scene alive, no freeze longer than half a second by accident
@@ -42,7 +43,7 @@ Each minute is better than the last. An approved part is not touched again.
 Do the audits separately: a clean shot can still be boring. With a reference, compare the picture first, then movement, then sound: good timing hides a bad drawing. **Passing numbers is not proof that it is good.**
 
 ## 4. Finished file
-- [ ] One file per part on the Desktop, same name, overwritten **(owner)**
+- [ ] One file per part in `WATCH HERE` on D, same name, overwritten, nothing on the Desktop **(owner)**
 - [ ] Plays to the end, right length, 1920x1080, 30 fps, -15 LUFS
 - [ ] Captions read once from top to bottom
 - [ ] A small phone copy
@@ -79,16 +80,12 @@ Do the audits separately: a clean shot can still be boring. With a reference, co
 - Speech reader: it writes numbers as digits ("26", "75") and "gonna". Map them to words before matching lines, and fix them in the captions.
 - Shot names and recording names must not share one table in the mix script ("bell" and "swing" were both).
 - A close-up of something that bounces: shrink the bounce as the camera comes in, or the head leaves the picture. Look at the top and bottom of each bounce.
-- Check a fast action (a grab, a catch) on 8 to 12 pictures in a row, not on three.
+- Check a fast action (a grab, a catch) on 8 to 12 pictures in a row, not on three. Same for any repeated hand action.
+- A failed render leaves the old contact sheet on disk. New sheet name each time, and read the page error first.
+- Two drawing files that wait for each other at load never start. Load the second one from the entry file.
 
 ## 7. Working with the owner
 - Say the plan in a sentence or two, then work without questions until the part is done.
 - Show finished things, never drafts with known mistakes.
 - Log every correction the same day, in the mistakes ledger and here.
 - Stop when told to stop, and close everything you started.
-
-## Traps found in minute 8
-
-- A failed render leaves the OLD contact sheet on disk. New sheet name each time, and read the page error before reading the picture.
-- Two drawing files that wait for each other at load never start. Load the second one from the entry file.
-- Look at any repeated hand action every 2 or 3 frames, not at one frame per shot: the double arm was invisible on the normal sheet.
