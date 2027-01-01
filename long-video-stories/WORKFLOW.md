@@ -74,6 +74,11 @@ Do the audits separately: a clean shot can still be boring. With a reference, co
 - A black tile on a sheet means a wrong folder, not a black shot.
 - Cuts on exact frames, not rounded seconds.
 
+- Speech reader: it writes numbers as digits ("26", "75") and "gonna". Map them to words before matching lines, and fix them in the captions.
+- Shot names and recording names must not share one table in the mix script ("bell" and "swing" were both).
+- A close-up of something that bounces: shrink the bounce as the camera comes in, or the head leaves the picture. Look at the top and bottom of each bounce.
+- Check a fast action (a grab, a catch) on 8 to 12 pictures in a row, not on three.
+
 ## 7. Working with the owner
 - Say the plan in a sentence or two, then work without questions until the part is done.
 - Show finished things, never drafts with known mistakes.

@@ -3,6 +3,14 @@
 The story is the most important part. Good drawing cannot save a story without a goal.
 Rules marked **(owner)** come straight from the owner's notes. The study behind the rest is in `REFERENCE.md`.
 
+## 0. What the film is for **(owner, 2027-01-01, above every other rule)**
+> The real goal is that the viewer has fun and feels something. Fast pace, sadness and happiness in turn, and an ending that makes them say "wow".
+
+1. **Live the wish first.** If people dream about the idea (being ten again at 26), show them the joy of it: play, lunch, running, and putting old mistakes right. A plot about money must never push that out.
+2. **The hero's goal (section 1) still drives the scenes,** but it is a human one: fix what you got wrong, get one more evening with somebody. Not a debt.
+3. **The ending is the strongest scene.** One big turn that changes what the viewer thought they were watching, built only from things planted earlier, then one quiet last image. Design it first. If it only ties up the plot, it is boring: start again.
+4. **Test:** tell the last minute to somebody in two sentences. If they do not want to see the film again to spot the clues, it is not wow enough.
+
 ## 1. The goal **(owner, 2027-01-01)**
 > The film goes forward towards a goal. Obstacles, falls and plot twists are welcome. Wandering is not.
 

@@ -68,6 +68,13 @@ Share of the picture that changes per drawing: quiet shot 25-40 %, talking 40-55
 7. Count what you draw. Our first "sixteen" showed twenty fingers and toes.
 8. Close to the camera, people still have the right size: no giant radio between two people.
 
+**Holds that work:**
+- A cap is lifted by the **brim**: hand on the brim, arm from below and beside. Never let the arm cross the cap or the owner's face. Start the lifted cap exactly where it sat on the head.
+- A bottle or a magnifying glass: draw the object, then the fingers over it, and move both together with the body.
+- A hand always continues the line of the forearm. Turn it with the arm; a fist hanging back over the sleeve looks broken.
+- A newspaper: arms behind the paper, only the fingers in front of its edge.
+- Keep the joke readable: no hand over a stamp, and no person in front of a sign until it has been read.
+
 ## 9. Props
 - **Look up every real object people know, in the right year, then redraw it by hand (owner).** Money, newspapers, radios, machines. Then give it life: the face on the note looks around.
 - **Nothing floats and nothing disappears (owner).** Things stand, hang or lie on something. Spilled money stays on the floor.
