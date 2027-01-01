@@ -86,3 +86,9 @@ Do the audits separately: a clean shot can still be boring. With a reference, co
 - Show finished things, never drafts with known mistakes.
 - Log every correction the same day, in the mistakes ledger and here.
 - Stop when told to stop, and close everything you started.
+
+## Traps found in minute 8
+
+- A failed render leaves the OLD contact sheet on disk. New sheet name each time, and read the page error before reading the picture.
+- Two drawing files that wait for each other at load never start. Load the second one from the entry file.
+- Look at any repeated hand action every 2 or 3 frames, not at one frame per shot: the double arm was invisible on the normal sheet.

@@ -146,3 +146,12 @@ Ten good seconds and then weak ones is a failure. Same light level, line weight 
 - **No back view of a sad child.** Front view, hidden face, then the reveal.
 - **Hands on a table are visible.** Arms that go behind the table edge look cut off.
 - **An empty board or wall for a second is dead time.** Start close on the detail, then pull back.
+
+## 15. Learned in minute 8
+
+- **One person, one arm.** An action done twice (pull, pull again) is ONE arm on one path with waypoints: reach, grip, lift, carry off, come back. Two copies of the same move overlap and he gets a third hand.
+- **The fist must not hide the thing.** Grip at the base, so the object sticks out of the hand.
+- **Falling or flying things go behind faces and signs**, or the screen turns to noise. Only a few low ones in front.
+- **A joke in the ending gets its own shot.** Split a shot longer than 3.5 s: close on one feeling, then wide for the payoff.
+- **Money growing is drawn as an object:** chart lines that grow out of the newspaper, are measured with a ruler, then get pulled out like carrots.
+- **After a fact, one funny picture:** a pizza slice that outruns an apple, a magnifying glass and a parcel.
