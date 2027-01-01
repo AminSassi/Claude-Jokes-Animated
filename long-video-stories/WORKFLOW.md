@@ -7,13 +7,14 @@
 4. **Characters:** one moving close-up of each, holding their own object. Owner approves.
 5. **Ten finished seconds** beside a reference shot. Owner judges. Only then a full minute.
 6. **One minute at a time,** built ten seconds by ten seconds:
+   0. **Watch his videos first, every minute, again and again (owner).** One whole video as contact sheets plus a part of Titanic. Note two or three methods (a camera idea, a transition, a way to show time), never his people or jokes, and use them in the shot table.
    1. Shot table: line, what it means, picture idea, camera move, feeling, **how it moves the goal**. No row twice.
    2. Look up real objects, grips and dates.
    3. Voices, then real word times. The drawing follows the voice.
    4. Draw. Look at a sheet of every shot while building.
    5. Sound, captions.
    6. Audit A, fix, audit B, fix.
-   7. Render, encode, check the finished file, put it in the `WATCH HERE` folder of the project on D.
+   7. Render, encode, check the finished file, put it in the story's own folder directly on D (`D:\<Story name>`), no subfolders.
 7. The owner watches. Fix every note, log it, write the lesson into the right guide. Then the next minute.
 
 Each minute is better than the last. An approved part is not touched again.
@@ -43,10 +44,10 @@ Each minute is better than the last. An approved part is not touched again.
 Do the audits separately: a clean shot can still be boring. With a reference, compare the picture first, then movement, then sound: good timing hides a bad drawing. **Passing numbers is not proof that it is good.**
 
 ## 4. Finished file
-- [ ] One file per part in `WATCH HERE` on D, same name, overwritten, nothing on the Desktop **(owner)**
+- [ ] One file per part in `D:\<Story name>`, same name, overwritten. No subfolders, no phone copy, nothing on the Desktop **(owner)**
 - [ ] Plays to the end, right length, 1920x1080, 30 fps, -15 LUFS
 - [ ] Captions read once from top to bottom
-- [ ] A small phone copy
+- [ ] Nothing ever fully silent: measure every half second, the quietest about -37 dB **(owner)**
 - [ ] Say what was measured and what nobody has listened to yet
 
 ## 5. Tools
@@ -66,7 +67,8 @@ Do the audits separately: a clean shot can still be boring. With a reference, co
 | `tools/voice_timing_example.py` | Takes to phrases, pauses and word times |
 | `tools/voice_levels.py`, `mix_real.py` | Voice balance, the mix from real recordings |
 | `tools/captions.py` | Captions |
-| `tools/encode.sh` | Final file and phone copy |
+| `tools/encode.sh` | Final file (one, full quality) |
+| `tools/quiet_music.py` | The low music under everything: `under()` and `holes()` |
 
 ## 6. Technical traps
 - Write poses in screen pixels at the frame where they are held. `actor()` turns them into a place in the room.
@@ -84,6 +86,8 @@ Do the audits separately: a clean shot can still be boring. With a reference, co
 - On a shot's first frame the time can be a hair below zero. Clamp it (`Math.max(0,t-start)`) before using it to pick from a list, or a whole tenth of the render stops. Count the frames after every render.
 - In the jump report, a jump that repeats at a steady beat is a thing that teleports. Look at those frames one by one.
 - A failed render leaves the old contact sheet on disk. New sheet name each time, and read the page error first.
+- A crashed render process leaves old frames that look fine. `render.sh` now counts frames older than its start: wait for "every frame is new".
+- A file pattern that misses some recordings looks like "no take". Count files per line before recording again.
 - Two drawing files that wait for each other at load never start. Load the second one from the entry file.
 
 ## 7. Working with the owner

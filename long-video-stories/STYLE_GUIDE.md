@@ -60,12 +60,13 @@ Share of the picture that changes per drawing: quiet shot 25-40 %, talking 40-55
 - Use `kit/face.js`, `faceAt()`. Check with `tools/face_motion.py`.
 
 ## 8. Bodies and hands **(owner, corrected many times)**
-1. **Whole bodies.** A head always has neck, shoulders and body, in every angle, upside down and from above too. When a chair moves, somebody sits on it. No half coats, no missing legs or shoes.
+1. **Whole bodies.** A head always has neck, shoulders and body, in every angle, upside down and from above too. When a chair moves, somebody sits on it. No half coats, no missing legs or shoes. People in the background and guests in one short shot too **(owner, several times)**.
 2. **Look at real photos before drawing any grip.** A glass: one hand wrapped round it, four fingers across the front. A shoe: fingers hooked inside the opening. Paper: thumb in front, fingers behind. Phone: in front of the face.
 3. **Nothing goes through anything.** Look close up at every contact: hand and shirt, hand and shoulder, ball and goalkeeper, lid and money, hand and notebook.
 4. The hand and the object move on the same curve, or the hand slides.
 5. Things come from hands and leave from fingers. Every event has a hand on it.
-6. An arm stays joined to its shoulder after every small fix. Look again.
+6. **Hands never come into the picture without their person (owner).** Two long arms from the top edge look like a tree. Show the whole person: to receive a child, kneel (one foot flat, one knee down), chest low, one arm each side. Cut arms are fine only from above, over a table, coming from the picture's edge.
+6b. An arm stays joined to its shoulder after every small fix. Look again.
 7. **Two hands per person, always (owner).** A body already draws its own hands. To draw a special grip, hide the body's arms first (`hide:1`) and draw sleeve, fingers, object, thumb. An action done twice is one arm on one path: reach, grip, lift, carry off, come back. Count the hands on a large crop of every shot.
 8. Count what you draw. Our first "sixteen" showed twenty fingers and toes.
 9. Close to the camera, people still have the right size: no giant radio between two people.
@@ -79,9 +80,17 @@ Share of the picture that changes per drawing: quiet shot 25-40 %, talking 40-55
 - A newspaper: arms behind the paper, only the fingers in front of its edge.
 - **Anything in a fist (owner):** palm behind, then the thing, then four fingers **over** it, and the forearm in line. The thing comes out on both sides of the fist. Helper: `grip()` in the film's m15.js. A thing drawn beside a closed fist is floating.
 - The thing must be recognisable alone: a flashlight has a barrel, a wide head, a lens and a **beam**.
+- **Carried boxes:** arms and shoulders behind the stack, only the fingers in front, under the lowest box. **(owner)**
+- **Blanket edge:** four fingers folded over the hem, thumb hidden, both hands apart. **(owner)**
+- **Modern phone:** chest height, screen to the face, back to us, fingers wrapped across the back. Never a crowd holding nothing. **(owner)**
+- **Receiver:** at the ear, four fingers round the front, thumb behind, the cord really joined to the wall phone.
+- **Plate:** thumb on the rim, fingers under it.
+- **Child on a lap:** small enough that the parent's face stays free, a hand at each hip.
 - A tray: palms under, fingers over the front edge. A pencil: two fingers across it, the tip on the line. Scissors: dark outline, or they vanish on a mirror.
 - **Shoes change with the camera (owner):** side, front (laces and toe cap) and sole are three drawings. A blank white shape with stripes is not a shoe.
 - **No body part turned into an object (owner).** Springs for young knees read as weird shoes. Act it: he jumps, bends his knees twice, and listens.
+- **Order of things:** furniture a person stands in front of is drawn before the legs (a toilet was in front of them). **(owner)**
+- Nobody stands under a wall object: it grows out of the head.
 - Keep the joke readable: no hand over a stamp, and no person in front of a sign until it has been read.
 
 ## 9. Props

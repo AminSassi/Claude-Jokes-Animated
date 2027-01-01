@@ -177,6 +177,9 @@ Twelve different ways he shows a thought: giant hero over a toy ship, a statue, 
 4. **Light change without a cut:** day, sunset and night in about 2 seconds while the hero sits still (3:46).
 5. **Hard cut on the joke's last word.** The normal one.
 6. **Object becomes place:** map to sea, tea to ocean, hand to window.
+7. **The locked thing:** one object stays in the exact centre while years, light and people change round it. We used it for a chair.
+8. **Locked camera, time runs:** the same frame, things pile up, the clock jumps. We used it for 51 minutes on hold.
+9. **One machine for a big fact:** a desk, a belt, a rail yard; it runs, then it stops.
 No whooshes, no wipes, no flashes, no zoom blur.
 
 ## B5. Sound: the most important part

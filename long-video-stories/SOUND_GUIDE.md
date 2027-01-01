@@ -17,6 +17,7 @@ Sound matters as much as the picture. Rules marked **(owner)** come from the own
 - Very short lines come out wrong. Record a longer sentence and cut the words out.
 - Record 3-4 takes, read each one back as text, pick the one with every word right.
 - After a picture change, read the script and the sound list again. The voice must describe this picture.
+- **If the speech reader hears a wrong or doubled word, the voice says it (owner heard "radio" twice).** Never fix only the caption. Reword the line, record again, and listen to the reader once more.
 - No boring silences. A pause needs a reason.
 
 ## 3. The steady sound
@@ -26,6 +27,8 @@ Choose one before writing: a fridge, rails, a radio hum. It is there from the fi
 - One tune can carry a film: as the score, from a small radio (only 380-2900 Hz), backwards, and in full. The owner picks it by ear.
 - **One long take per minute** that steps back and returns. Do not chop it at every scene.
 - **It stops for a reason:** a door shuts, the wrong paper, everybody holds their breath. It returns on the good news or the kind gesture.
+- **Never an empty moment (owner).** A quiet real piece lies under the whole part, about 17 dB below the voice, 3 dB higher where nobody talks. It gives way while the main tune plays. Even a dramatic silence keeps a trace of it. Tool: `tools/quiet_music.py`.
+- Change the quiet piece with the feeling: a waltz for home, a slow piano for the sad part, a hopeful one when somebody wins.
 - Compare its level with the last approved part, under words and in the gaps.
 
 - **The big tune is earned.** Before the emotional peak, thin it out (one instrument, filtered, with wrong notes), then silence, then the full piece with no voice over it. Measure: the peak must be at least as loud as the talking before it.
@@ -39,7 +42,7 @@ Choose one before writing: a fridge, rails, a radio hum. It is there from the fi
 
 ## 6. Silence
 - A beat of silence after a joke, and before a turn.
-- When everything depends on a look, take the music away and leave the room.
+- When everything depends on a look, take the main music away and leave the room, with the quiet piece barely there.
 - A sudden turn: a small sound that is wrong, the tune, one heavy hit, true silence, then the tune backwards.
 
 ## 7. Captions **(owner: on everything)**
