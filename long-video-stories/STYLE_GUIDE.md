@@ -123,3 +123,11 @@ No wipes, flashes or zoom blur.
 
 ## 12. Same quality everywhere **(owner)**
 Ten good seconds and then weak ones is a failure. Same light level, line weight and amount of movement in every shot. Put the reference sheet beside ours all the time.
+
+## 13. Learned in minute 7
+- **A giant beside a small hero:** put the hero at the side. In front of the giant's face he only looks like a mistake.
+- **Any shot with a floor shows legs.** Cropping an adult at the waist is fine only when a table, counter or the frame edge hides the cut.
+- **A word like "an app for photos" needs the result in the picture:** the phone, a push in, and the photo popping out of it.
+- **A counting number must arrive.** Check the last frame: all the digits are there and nothing touches the tags.
+- **A covered head** (towel, hood, helmet) is the real head drawn first with the cover on top and a hole cut in it, never a new shape.
+- **After editing a shot, delete its old frames before looking.** A crash leaves the old picture there and it looks as if nothing changed.

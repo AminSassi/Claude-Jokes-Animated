@@ -137,3 +137,11 @@ Do not write the script until 1, 2, 7, 10, 11 and 15 are good.
 - The hero is an adult, so his plans must be clever. Give a money goal several different ideas, each with real progress, a price and a turn. One idea (Bitcoin) is not enough.
 - The viewer should leave with something useful for their own life, shown in the story and never preached.
 - Silly jokes are seasoning. If a stretch is only silly, it feels like a children's video.
+
+## The informative half (owner, 2027-01-01)
+- The viewer should say "wow, I learned something". Use many true things that changed between then and now, famous ones and half-forgotten ones, each in one or two lines.
+- Fact, then the plan built on it, then the thing that stops it. A fact without a plan is a lecture.
+- Check every date, price and number against a source before recording. Write it the way a person says it.
+- The second half runs faster than the first: a new idea about every 15 seconds.
+- After the big turn, let the viewer see what it was worth: back in the present, the same rooms and people, visibly better. Fade out on a happy picture.
+- Two children are never a couple. If they end up married, show it only as adults.
