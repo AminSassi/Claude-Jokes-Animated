@@ -1,6 +1,6 @@
 # is any sound played twice? compares the start of every phrase with the end of the phrase before it.  python joint_check.py SEGDIR times.js
 import json,sys,numpy as np,soundfile as sf
-d,t=sys.argv[1:3];T=json.loads(open(t).read().split("=",1)[1].rstrip(";\n "));K=sorted([k for k in T if k!="end" and not k.endswith("_w")],key=lambda k:T[k][0]);bad=0
+d,t=sys.argv[1:3];T=json.loads(open(t).read().split("=",1)[1].rstrip(";\n "));K=sorted([k for k in T if isinstance(T[k],list) and not k.endswith("_w")],key=lambda k:T[k][0]);bad=0
 for i,b in enumerate(K):
     y,sr=sf.read(f"{d}/{b}.wav");q=int(.01*sr);e=np.sqrt(np.convolve(y**2,np.ones(q)/q,"same"));o=int(np.argmax(e>e.max()*.1));h=y[o:o+int(.07*sr)]
     for a in K[max(0,i-3):i]:
