@@ -260,3 +260,6 @@ The first version was one kitchen for a whole minute. The second had 15 places a
 7. **The hand moves with the object, on the same curve.** Two different curves and the hand slides across the note.
 8. **After every small fix, look at the frames again.** Lengthening a sleeve pulled it off the hand.
 9. **Music stops for a reason:** a door shuts, a mountain shuts, the wrong paper. It returns on the good news.
+10. **Real grips only.** Look at a photo of a hand holding that exact thing first. A glass: one hand wrapped round, four fingers across the front.
+11. **A head always has its body,** in every angle, upside down and from above too.
+12. **Voice balance:** narrator x1.27, characters x1.08, voices 12 dB or more over the sounds, film at -15 LUFS.
