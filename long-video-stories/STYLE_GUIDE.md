@@ -249,3 +249,14 @@ The first version was one kitchen for a whole minute. The second had 15 places a
 7. **Give an action its time:** four slaps of money need 2 seconds. If the line is shorter, lengthen the pause after it, not the line.
 8. **Characters about 3 dB louder than the narrator. Captions on everything** (one line, white / warm yellow).
 9. **Before joining, one sheet with a frame every 0.7 s:** black gaps at the edge of a set, flashes when a shelf crosses the camera and crowded faces show there at once.
+
+## Lessons from minute 4 (about 25 places in 79 seconds)
+1. **Look up every real object people know, then redraw it by hand** (owner rule). Money, newspapers, radios, famous notes. Check the year too: the $100 with the blue stripe only came out in 2013, so a 2010 story needs the older one. Then give it life: the face on the note looks around.
+2. **When one prop is corrected, search the whole film for it.** The same lazy note was hiding in two other minutes.
+3. **Turn a dry fact into a machine.** Buying coins = a gumball machine and a bucket that fills. A key = a vault door seen from inside.
+4. **Two stories, one object.** The miners' paper comes up; his own paper turns out to be a shopping list. Cut from one to the other on the same pose.
+5. **Look from inside the thing he opens:** inside the piano, inside the freezer. His face fills the hole.
+6. **Show weeks in one shot:** the camera never cuts, day and night change, and he walks past with a different object each time.
+7. **The hand moves with the object, on the same curve.** Two different curves and the hand slides across the note.
+8. **After every small fix, look at the frames again.** Lengthening a sleeve pulled it off the hand.
+9. **Music stops for a reason:** a door shuts, a mountain shuts, the wrong paper. It returns on the good news.
