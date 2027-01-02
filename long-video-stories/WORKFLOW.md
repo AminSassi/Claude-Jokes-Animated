@@ -101,6 +101,8 @@ Do the audits separately: a clean shot can still be boring. With a reference, co
 
 - **Strict audit:** look at every shot of the finished frames, three across, also the ones nobody marked. Count heads, arms, hands, legs and feet. Fix, render again, look again.
 - A shot can be redrawn in a later file. Find the last version (`rep("name"`) before changing it.
+- **Line endings:** some film and sound files use Windows line ends. An edit that spans two lines then finds nothing. Read its error before rendering; don't encode until the change is in the file.
+- After the encode, measure the true peak again. AAC can push a spike over the limit; trim only the sound and copy the picture.
 
 ## 7. Working with the owner
 - Say the plan in a sentence or two, then work without questions until the part is done.

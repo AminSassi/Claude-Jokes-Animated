@@ -197,3 +197,20 @@ Ten good seconds and then weak ones is a failure. Same light level, line weight 
 - **The light and the clock follow the story:** evening window, evening hour.
 - **Keep our side of the table in reverse shots,** with one prop on it, so a chair is never lost in an empty room.
 - **No still last second.** After the action, the arm comes down, the eyes move, the weight shifts.
+
+## 16. From the audits of minutes 4 and 5 (2027-01-02)
+- **Imagined people are see-through** (about two thirds) and fade where they sit. They never walk off.
+- **Somebody who runs faces the way he runs.** What he carries is in the front hand, ahead of his face, never across it.
+- **An arm keeps its length.** When the hand can't reach, move the body or the object nearer.
+- **Count the arms after every reach.** Two for each person, both starting at a shoulder.
+- **Whoever opens a door is in the picture,** hand on the knob, and the knob sits on the edge that swings.
+- **Looking into something: turn the body to it.** From behind, with one hand on the lid and the other clear of the head. A hand drawn over the hair reads as holding the head.
+- **A screen seen from behind is turned 30 to 40 degrees,** with the keyboard and mouse in front of whoever uses it.
+- **Printed lists never give away later events.** Show only the line the story is on.
+- **The number tag is right on the first frame.**
+- **Tally marks can be counted at phone size:** groups of five, wide apart, nothing in front.
+- **Clothes follow the place.** School and street: the plain hoodie (`p.day=1`). Dinosaur pajamas only at home.
+- **One kitchen in every kind of shot,** also the flat ones: green boards, big table, white pipe.
+- **Every picture on a wall is different.**
+- **Front rows have legs,** also when somebody is only in the background.
+- **Small bright dots near a caption read as punctuation.** When print scrolls behind a caption, let the bottom of the page fall into shadow.
