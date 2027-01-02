@@ -45,6 +45,7 @@ Each minute is better than the last. An approved part is not touched again.
 Do the audits separately: a clean shot can still be boring. With a reference, compare the picture first, then movement, then sound: good timing hides a bad drawing. **Passing numbers is not proof that it is good.**
 
 ## 4. Finished file
+- [ ] **Corrections come back minute by minute. Never join the full film until the owner says every minute is 100% right (owner, 2027-01-02)**
 - [ ] One file per part in `D:\<Story name>`, same name, overwritten. No subfolders, no phone copy, nothing on the Desktop **(owner)**
 - [ ] Plays to the end, right length, 1920x1080, 30 fps, -15 LUFS
 - [ ] Captions read once from top to bottom

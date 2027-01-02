@@ -103,6 +103,7 @@ Before drawing a section, answer:
 - An object that matters keeps its place in the set for the whole film.
 - **Somebody missing is a question the viewer already has (owner asked "where is the dad?").** List the hero's family before writing. Each missing person gets a small true story, planted in an object (the fourth chair, the boots by the door), told in under a minute, and then it *changes the plot*: the mother says "He died" on the phone for the first time, and that gets them the extra days.
 - **Big events arrive gradually, never suddenly (owner).** Before drawing a part, read every scene that comes after it and list its big turns. Each turn needs two or three small signs in earlier parts, each a little stronger than the last. If the script already has them, leave the script alone and add signs in the picture only: a hidden thing nudged out of sight with a foot, a message on a screen, a hand on a chest for one breath. The narrator never points at a sign; one character may notice it.
+- **Every accident needs a cause (owner, 2027-01-02: "you had no reason to spill it").** Nothing falls because the plot needs it. Show the object first, then what takes the person's mind off it, then the slow mistake, then the late reaction. Test: cover the accident and ask "why now?". If the answer is not on screen, write it.
 
 ## 10. Worksheet: fill this in before writing a word
 1. **The goal in one sentence,** with number, deadline and who loses what:

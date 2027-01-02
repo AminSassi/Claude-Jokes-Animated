@@ -22,6 +22,7 @@ Rules marked **(owner)** come from the owner's notes. Sound is in `SOUND_GUIDE.m
 - Windows stay inside their building. Doors have normal sizes, and people fit them. **(owner)**
 - An important object keeps its place in every shot of that set.
 - Signs stay out of the top-left corner, where the counters hang.
+- **A flight needs something to see every metre (owner, the city: "make it more detailed").** Never boxes with yellow squares. Layers, far to near: roofs (ledge, tank, smoke, dish, lit board), walls (sills, bars, flower boxes, coolers, fire escapes, balconies), lives in the windows, shops with names, awnings and people, pavement (trees, bins, benches, walkers, dogs), road (real cars, a bus, crossings, steam), and things across the street (lights, washing, pigeons that fly off). Draw the small things only when near. Fly low between the traffic, then climb along a wall. Long things like a bus are sorted by their near end, or a far lamp post is drawn over them.
 
 ## 4. Camera
 - **It always moves, and it goes somewhere:** in through a dial, round a counter, up to the one thing that matters. One main move per place.
@@ -49,6 +50,7 @@ Share of the picture that changes per drawing: quiet shot 25-40 %, talking 40-55
 - Leave 2 seconds for a face after a big moment.
 - Never put a yes/no value inside smooth keys without `> .5`. Give an arm a middle pose when it goes from high to low, or it jumps.
 - **Nobody changes place in one frame.** Hands on a piano lift, travel and land. Somebody who gets into a car runs to it, ducks in and comes up in the window. The way there is often the joke.
+- **A shock has steps (owner, the coffee):** freeze, eyes search (thing, memory, thing), the body forgets what it holds, the consequence comes late, then the big reaction. One shot for each step, each from a new place, never one front view for all of it. Two to ten seconds, and the laugh is in the delay.
 
 ## 7. Faces never stand still **(owner)**
 - Eyebrows, eyes and mouth always move, also when nobody speaks, and **one after another, not together**.
