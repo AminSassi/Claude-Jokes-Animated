@@ -33,6 +33,8 @@ Each minute is better than the last. An approved part is not touched again.
 - [ ] After every small fix, the frames looked at again
 - Look at every shot as a large crop (not only on a sheet) and count hands, feet and heads. Check the first and the last frame of each shot too.
 
+**Continuity pass (added 2027-01-02), one sheet per scene:** seats and sides, shelf props, door, clock hour, window light, number tags on the first frame, captions against printed words, every moved object has its hand, neck from behind, last second of every shot still alive.
+
 ## 3. Audit B: story and creativity
 - [ ] **Each scene moves the goal. Say how in one sentence**
 - [ ] Every shot has an idea, and no idea comes twice

@@ -164,3 +164,6 @@ Read the finished script once for each of these, all the way through:
 6. **The expert.** Would a doctor, a bank clerk or a lawyer laugh?
 7. **Pronouns.** "Half of it": half of what?
 8. **Titles.** Each chapter title fits its own chapter, and no title is used twice.
+9. **The important object.** Is it in its place from the first shot, and does somebody show what it does before the story needs it?
+10. **The feeling.** Does each face fit what just happened to that person? A man who loses a perfect game does not grin.
+11. **Numbers.** A number on a tag says what it counts (212 DAYS, $50,000,000).

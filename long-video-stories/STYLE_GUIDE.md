@@ -182,3 +182,18 @@ Ten good seconds and then weak ones is a failure. Same light level, line weight 
 - **Follow every arm from shoulder to hand.** No empty sleeve, no arm that ends inside the picture, no lump where it joins the shoulder. A hand round a mug comes from the same side as its elbow. Arms reach out of the frame by a wide margin.
 - **Heads and raised hands stay inside the frame,** unless it is a close-up on purpose. No window bar or lamp across a face.
 - **Flashing changes:** three a second at most.
+
+## 15. From the audits of minutes 1 to 3 (2027-01-02)
+- **A hand moves every object.** Money, checkers, letters: fingers in front of the object, palm under it, released only when it touches. Never a pile that grows by itself.
+- **A palm that receives is flat and turned up,** with the thumb over the edge of the pile.
+- **The body leans when the arm is too short.** Never a longer arm.
+- **From behind there is a neck.** Collar, neck, then hair.
+- **From straight above, a person starts at the table's far edge:** head, shoulders, hands. No legs on the wood.
+- **A reading or pointing hand comes from the side where its owner stands,** and only after the head has left the picture.
+- **A kick or a throw is two drawings at least:** back, then through. The ball leaves the foot. Then arms up.
+- **Teams are told apart by shorts, socks and a big sign on the shirt,** not by the shirt colour alone.
+- **Doors, clocks, shelf props and seats are drawn once per film** and shared. A door keeps its colour, its glass and its knob side from both rooms.
+- **No round thing behind a round thing:** a wall clock never stands behind a head or a head mirror.
+- **The light and the clock follow the story:** evening window, evening hour.
+- **Keep our side of the table in reverse shots,** with one prop on it, so a chair is never lost in an empty room.
+- **No still last second.** After the action, the arm comes down, the eyes move, the weight shifts.
