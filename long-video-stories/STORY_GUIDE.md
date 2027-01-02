@@ -150,3 +150,16 @@ Do not write the script until 1, 2, 7, 10, 11 and 15 are good.
 - After the big turn, let the viewer see what it was worth: back in the present, the same rooms and people, visibly better. Fade out on a happy picture.
 - Two children are never a couple. If they end up married, show it only as adults.
 - **The camera and the staging carry the feeling too.** Before each round watch the reference again, write down five ideas (camera, staging, transition) and mark the shot where each one is used (owner: "I don't see you using them").
+
+## Continuity pass, before any drawing (owner, 2027-01-02)
+
+Read the finished script once for each of these, all the way through:
+
+1. **Who knows what.** A table of every secret and the scene where each person learns it. Nobody confesses the same thing twice.
+2. **Where is it.** Every important prop, scene by scene: where it is, who has it, who moved it.
+3. **The rules of the magic**, in three lines. Test every twist against them. A broken rule needs one short line that admits it.
+4. **The sums.** Money, days, ages. Say the total the way the viewer hears it ("that makes eight thousand in the can").
+5. **The place.** Words from the right country (vacation, apartment, in line).
+6. **The expert.** Would a doctor, a bank clerk or a lawyer laugh?
+7. **Pronouns.** "Half of it": half of what?
+8. **Titles.** Each chapter title fits its own chapter, and no title is used twice.
