@@ -214,3 +214,16 @@ Ten good seconds and then weak ones is a failure. Same light level, line weight 
 - **Every picture on a wall is different.**
 - **Front rows have legs,** also when somebody is only in the background.
 - **Small bright dots near a caption read as punctuation.** When print scrolls behind a caption, let the bottom of the page fall into shadow.
+
+## 17. From the owner's screenshots of minutes 2 to 5 (2027-01-02)
+- **Gate before every export:** redraw the whole minute, `stale.py N` says `old shots: 0`, then `check_corrections.py N` on the FINISHED video and look at every picture. Old versions go out of the working folder. A bad drawing never comes back.
+- **Write the correction down first** (CORRECTIONS.json), then look for the same mistake in the whole film, then fix.
+- **Closed solids.** A box has front, side and top. A house has walls, both roof slopes, gable, chimney, porch.
+- **Paper faces whoever reads or writes it.** We read over his shoulder.
+- **To show the face after a note, the camera moves:** round him and up. The note stays in his hands, seen from its back with the writing shining through.
+- **Held food and boxes:** two hands at the sides, fingers behind, thumbs in front, the word free.
+- **Thrown things start at somebody:** hand takes the hat off, bare head while it flies, hand catches it.
+- **A prop close to the lens shows what it lies on too.**
+- **Big events have depth:** near backs, curved stands, boards, flags, players who move.
+- **No loose face parts, and count the hands** whenever a prop is moved.
+- **Cut the voice only in silence.** Measure the level at the cut; a pause inside a word is always heard.

@@ -14,6 +14,7 @@
    4. Draw. Look at a sheet of every shot while building.
    5. Sound, captions.
    6. Audit A, fix, audit B, fix.
+   6b. **Export gate:** redraw the whole minute; `stale.py N` says `old shots: 0`; export; `check_corrections.py N` on the finished video and look at every picture. Old versions leave the working folder.
    7. Render, encode, check the finished file, put it in the story's own folder directly on D (`D:\<Story name>`), no subfolders.
 7. The owner watches. Fix every note, log it, write the lesson into the right guide. Then the next minute.
 
