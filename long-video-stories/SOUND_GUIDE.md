@@ -62,3 +62,9 @@ Choose one before writing: a fridge, rails, a radio hum. It is there from the fi
 
 ## 8. Order of work
 Voice, steady sound, room, actions, music, silences. Measure. Then a person listens once with the picture off: numbers do not show whether a sound is good.
+
+## Every word, not only every line (owner, 2027-01-02)
+
+- After the mix, run `tools/voice_lift.py`. It raises quiet words (sentence ends, a first "And", whispers, the radio voice) and lowers the music only under them.
+- Check: no word more than 7 dB under the film's middle, and the voice at least about 11 dB over everything else.
+- Run it again after any new mix of a minute, because a new mix brings the quiet words back.
