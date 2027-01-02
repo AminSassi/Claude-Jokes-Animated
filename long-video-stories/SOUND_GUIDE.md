@@ -47,6 +47,13 @@ Choose one before writing: a fridge, rails, a radio hum. It is there from the fi
 - When everything depends on a look, take the main music away and leave the room, with the quiet piece barely there.
 - A sudden turn: a small sound that is wrong, the tune, one heavy hit, true silence, then the tune backwards.
 
+## 6b. Cutting voices **(owner: twice, "the same old mistake")**
+- Word times from a speech reader are wrong by up to 0.3 s. Never cut on them alone.
+- If a line has no clear silence before and after it, record it again alone and use the whole file (`tools/voice_alone_check.py` picks the good takes).
+- Keep the natural tail, about 0.2 s, then a soft fade. Never stop on the last sound.
+- Start a character's line at the first real sound: breath or hiss before it makes the voice late against the mouth.
+- `tools/voice_ends.py` lists every phrase that is still loud just before its fade, or that stops hard.
+
 ## 7. Captions **(owner: on everything)**
 - One short line at a time, on the word. Simple, good looking, moderate size.
 - Narrator white, characters warm yellow, dark outline.

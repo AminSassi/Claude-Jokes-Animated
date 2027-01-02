@@ -149,3 +149,4 @@ Do not write the script until 1, 2, 7, 10, 11 and 15 are good.
 - The second half runs faster than the first: a new idea about every 15 seconds.
 - After the big turn, let the viewer see what it was worth: back in the present, the same rooms and people, visibly better. Fade out on a happy picture.
 - Two children are never a couple. If they end up married, show it only as adults.
+- **The camera and the staging carry the feeling too.** Before each round watch the reference again, write down five ideas (camera, staging, transition) and mark the shot where each one is used (owner: "I don't see you using them").

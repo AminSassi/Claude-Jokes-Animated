@@ -175,3 +175,8 @@ Ten good seconds and then weak ones is a failure. Same light level, line weight 
 - **Hands on a table are visible.** Arms that go behind the table edge look cut off.
 - **An empty board or wall for a second is dead time.** Start close on the detail, then pull back.
 - **Wall phone (2010):** the handset hangs down the side of the body on its hook. The curly cord leaves the bottom of the handset, makes one loop and goes back into the base. Off the hook, it runs from the base to the handset at the ear, touching both.
+- **Age is drawn (owner, grandpa at 97).** Wisps of white hair, spots, bigger ears and nose, sunk cheeks, round glasses, stoop, smaller body. Compare both ages side by side.
+- **People in a window keep their size.** When the camera pulls out of the house, heads stay at least a fifth of the window's height and the table sits at the sill. Never tiny figures on a far floor.
+- **Follow every arm from shoulder to hand.** No empty sleeve, no arm that ends inside the picture, no lump where it joins the shoulder. A hand round a mug comes from the same side as its elbow. Arms reach out of the frame by a wide margin.
+- **Heads and raised hands stay inside the frame,** unless it is a close-up on purpose. No window bar or lamp across a face.
+- **Flashing changes:** three a second at most.

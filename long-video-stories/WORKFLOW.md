@@ -96,6 +96,9 @@ Do the audits separately: a clean shot can still be boring. With a reference, co
 - After cutting a voice, measure the first 40 ms and last 60 ms of each phrase. Louder than about -10 dB there means a word was clipped. Use another take, or record again with a blank line between the sentences.
 - Captions take their words from the script, not from the speech reader (`caption_words.py`): it heard "waltz" for "Walt's" and "you attend" for "you were ten".
 
+- **Strict audit:** look at every shot of the finished frames, three across, also the ones nobody marked. Count heads, arms, hands, legs and feet. Fix, render again, look again.
+- A shot can be redrawn in a later file. Find the last version (`rep("name"`) before changing it.
+
 ## 7. Working with the owner
 - Say the plan in a sentence or two, then work without questions until the part is done.
 - Show finished things, never drafts with known mistakes.
